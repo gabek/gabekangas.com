@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/09/im-moving-to-jesusland/"
 layout: post
 title: I'm moving to Jesusland :(
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/important-by-default/"
 layout: post
 title: Important by default
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/08/ice-ice-baby.-too-cold./"
 layout: post
 title: Ice, Ice, Baby.  Too cold.
 categories:

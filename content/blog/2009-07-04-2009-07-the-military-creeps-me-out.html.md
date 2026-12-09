@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/07/the-military-creeps-me-out/"
 layout: post
 title: The military creeps me out
 categories:

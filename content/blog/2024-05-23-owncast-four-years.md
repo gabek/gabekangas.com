@@ -1,10 +1,10 @@
 ---
+permalink: "/blog/2024/05/today-marks-four-years-of-owncast/"
 title: "Today marks four years of Owncast"
 description: "May 23rd, 2024 marks the 4th anniversary of the first commit of Owncast"
 date: 2024-05-23
 draft: false
 ---
-
 May 23rd, 2024 marks the 4th anniversary of the first commit of Owncast, aptly titled: “WIP”.
 
 ## WIP

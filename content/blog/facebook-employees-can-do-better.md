@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/02/can-we-encourage-facebook-employees-to-go-elsewhere/"
 title: 'Can we encourage Facebook employees to go elsewhere?'
 description: "They're talented, so why not put that talent to good use?"
 date: '2019-02-01'
@@ -20,7 +21,6 @@ images: ["/blog/images/facbook-watching-you.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 I was walking to work this morning past a group of Facebook employees waiting for their bus.  I wanted to say something to them.  While I didn't, it got me thinking, what if?
 
 What if I actually stopped to say something?  Would it turn confrontational?  Would they ignore me?  What if I had an encouraging, positive, standardized statement that said "Hey, you're really fucking good at your job.  You have options.  You can do what you do anywhere".  What if it were printed on a little card that I could just give people so they don't try and hit me.  What if the card had statements from people smarter, and more influential than I encouraging these talented people to put their skills to use elsewhere?

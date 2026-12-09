@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/11/omaha-meetup.com-email-i-just-got/"
 layout: post
 title: Omaha meetup.com email I just got
 categories:

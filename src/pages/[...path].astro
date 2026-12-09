@@ -1,0 +1,97 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { render } from 'astro:content'
+import { TOC } from 'astro-pure/components/pages'
+import { FormattedDate } from 'astro-pure/user'
+import Appearances from '../components/Appearances.astro'
+import EntryList from '../components/EntryList.astro'
+import EntryTags from '../components/EntryTags.astro'
+import ProjectGallery from '../components/ProjectGallery.astro'
+import SoundCloudTracks from '../components/SoundCloudTracks.astro'
+import { archivePath, archives, entries, entryPath, pageSize, routeParam } from '../content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import ContentLayout from '../layouts/ContentLayout.astro'
+import ProjectLayout from '../layouts/ProjectLayout.astro'
+
+export const getStaticPaths = (() => [
+  ...entries.map((entry) => ({ params: { path: routeParam(entryPath(entry)) }, props: { entry } })),
+  ...[
+    ['/project/thecabin-web/', '/project/thecabin/#web-chat'],
+    ['/project/thecabin-for-ios/', '/project/thecabin/#ios'],
+    ['/project/thecabin-for-android/', '/project/thecabin/#android']
+  ].map(([path, redirect]) => ({ params: { path: routeParam(path) }, props: { redirect } })),
+  ...archives.flatMap((archive) => archive.path === '/mixes/'
+    ? ['/mixes/', '/mixes/page/1/'].map((path) => ({
+        params: { path: routeParam(path) }, props: { redirect: '/music/' }
+      }))
+    : [
+        { params: { path: routeParam(archive.path + 'page/1/') }, props: { redirect: archive.path } },
+        ...Array.from({ length: Math.max(1, Math.ceil(archive.entries.length / pageSize)) }, (_, i) => ({
+          params: { path: routeParam(archivePath(archive, i + 1)) }, props: { archive, page: i + 1 }
+        }))
+      ])
+]) satisfies GetStaticPaths
+
+const props = Astro.props
+if (props.redirect) return Astro.redirect(props.redirect, 301)
+const { entry, archive, page = 1 } = props
+const rendered = entry && await render(entry)
+const Content = rendered && rendered.Content
+const title = entry?.data.title ?? archive!.title
+const tags = entry?.data.tags ?? []
+const meta = { title, description: entry?.data.description ?? undefined, articleDate: entry?.data.date?.toISOString() }
+const isProjectArchive = archive?.path === '/project/'
+const archiveEntries = archive && (isProjectArchive
+  ? archive.entries.toSorted((a, b) =>
+      (b.data.featured ?? 0) - (a.data.featured ?? 0) ||
+      Number(Boolean(b.data.cardthumbimage)) - Number(Boolean(a.data.cardthumbimage))
+    )
+  : archive.entries).slice((page - 1) * pageSize, page * pageSize)
+---
+
+{entry && Content && entry.id.startsWith('project/') && (
+  <ProjectLayout {meta} project={entry.data}>
+    <Content />
+  </ProjectLayout>
+)}
+{entry && Content && !entry.id.startsWith('project/') && (
+  <ContentLayout {meta} back={entry.id.startsWith('blog/') ? '/blog/' : '/'}>
+    <Fragment slot="header">
+      <h1 class="text-3xl font-medium mb-5">{title}</h1>
+      {entryPath(entry) === '/music/' && entry.data.description && (
+        <p class="max-w-prose text-muted-foreground">{entry.data.description}</p>
+      )}
+      {entry.data.date && <FormattedDate class="text-sm text-muted-foreground" date={entry.data.date} />}
+    </Fragment>
+    {rendered?.headings.length ? <TOC headings={rendered.headings} slot="sidebar" /> : null}
+    {entry.data.soundcloud?.length ? <SoundCloudTracks tracks={entry.data.soundcloud} /> : null}
+    <Content />
+    {entryPath(entry) === '/appearances/' && <Appearances />}
+    <EntryTags {tags} />
+  </ContentLayout>
+)}
+{archive && (
+  <BaseLayout {meta}>
+    <main>
+      <h1 class="text-3xl font-medium mb-5">{title}</h1>
+      {archive.topics ? (
+        <ul class="flex flex-wrap gap-x-5 gap-y-3">
+          {archive.topics.map(({ path, title }) => <li><a class="underline underline-offset-4" href={path}>{title}</a></li>)}
+        </ul>
+      ) : (
+        <>
+          {isProjectArchive
+            ? <ProjectGallery entries={archiveEntries!} />
+            : <EntryList entries={archiveEntries!} />}
+          {archive.entries.length > pageSize && (
+            <nav aria-label="Pagination" class="mt-8 flex flex-wrap gap-5">
+              {page > 1 && <a rel="prev" href={archivePath(archive, page - 1)}>← Newer</a>}
+              <span class="text-muted-foreground">Page {page} of {Math.ceil(archive.entries.length / pageSize)}</span>
+              {page * pageSize < archive.entries.length && <a rel="next" href={archivePath(archive, page + 1)}>Older →</a>}
+            </nav>
+          )}
+        </>
+      )}
+    </main>
+  </BaseLayout>
+)}

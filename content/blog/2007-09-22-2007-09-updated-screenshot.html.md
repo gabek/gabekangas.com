@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/09/updated-screenshot/"
 layout: post
 title: Updated screenshot
 categories:

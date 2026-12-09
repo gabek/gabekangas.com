@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2006/12/over-1000000-tracks-played-through-pandorafm/"
 layout: post
 title: Over 1,000,000 tracks played through PandoraFM
 categories:

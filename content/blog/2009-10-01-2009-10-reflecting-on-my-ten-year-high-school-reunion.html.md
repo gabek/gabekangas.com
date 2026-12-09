@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/10/reflecting-on-my-ten-year-high-school-reunion/"
 layout: post
 title: Reflecting on my ten year High School reunion
 categories:

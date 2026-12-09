@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2022/08/decentralized-discovery/"
 title: Decentralized discovery
 description: Discussion and brainstorming around exploring decentralized discovery.
 date: "2022-08-09"
@@ -13,7 +14,6 @@ tags:
   - activitypub
 author: "Gabe Kangas"
 ---
-
 Often the first thing brought up when discussing decentralized content is the difficulty of discovery. Big Tech has all these data points combining the content on their platform with all the consumers so they can make educated guesses to route people to content that benefit the platform, data brokers, advertisers, governments, and lastly somewhere down the line the consumers. How can those who want to opt out of those networks compete in this game? I argue that we don't. **We play a different game.**
 
 ---

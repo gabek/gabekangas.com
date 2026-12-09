@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2013/12/building-tastemakerx-for-ios/"
 layout: post
 title: Building TastemakerX for iOS
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2020/12/a-brief-update-on-owncast/"
 title: 'A brief update on Owncast'
 description: "I haven't made an update about Owncast on my own site for a while, so I wanted to do that.  In short, things are super exciting!"
 date: '2020-12-23'
@@ -20,7 +21,6 @@ images: ["/blog/images/owncast-logo.png"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 I [made a post](/blog/2020/06/owncast-a-project-to-take-control-over-your-own-live-streaming/) when I pushed up my initial idea of [Owncast](https://owncast.online) to GitHub, but I haven't posted any status updates to my own website since then.  There's been some significant traction lately, so I wanted to take a moment to write an update.
 
 We've been making steady progress under the radar with a fantastic group of people who have discovered the project.  We knew that once we completed our Owncast web admin feature that we'd let a few more people know about the status of things, since it's an added level of polish and ease of use that might appeal to people.  Little did I know how this would explode.

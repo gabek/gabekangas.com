@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/09/ten-year-class-reunion/"
 layout: post
 title: Ten year class reunion
 categories:

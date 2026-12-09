@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/10/hello-from-marquette-michigan/"
 layout: post
 title: Hello from Marquette, Michigan
 categories:

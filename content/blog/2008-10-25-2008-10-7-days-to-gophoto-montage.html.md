@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/10/7-days-to-go/photo-montage/"
 layout: post
 title: 7 days to go/Photo montage
 categories:

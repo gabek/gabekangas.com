@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/03/ruby-on-rails-.net-and-other-frameworks-in-life/"
 layout: post
 title: Ruby on Rails, .NET and other Frameworks in life
 categories:

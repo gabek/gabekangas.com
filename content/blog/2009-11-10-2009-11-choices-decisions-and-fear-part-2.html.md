@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/11/choices-decisions-and-fear-part-2./"
 layout: post
 title: 'Choices, decisions and fear: Part 2.'
 categories:

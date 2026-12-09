@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2021/06/an-exciting-update-about-owncast/"
 title: An exciting update about Owncast
 description: Some news to share about Owncast
 date: '2021-06-24'
@@ -11,7 +12,6 @@ tags:
   - 'blog'
   - work
 ---
-
 Today in our periodic team sync-up call I announced to the Owncast team that we have been awarded a grant by the [NLnet Foundation](https://nlnet.nl/) to support work around federation and  ActivityPub.
 
 This is super exciting, as NLnet have proven to be a steward of openness, standards and open source. Having approval from NLnet and allowing Owncast to join that community of [fantastic projects](https://nlnet.nl/project/current.html) really makes me believe that Owncast is going the right direction and caring about the right things.

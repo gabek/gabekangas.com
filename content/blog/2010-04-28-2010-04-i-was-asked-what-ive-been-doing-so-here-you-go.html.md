@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/04/i-was-asked-what-ive-been-doing.-so-here-you-go/"
 layout: post
 title: I was asked what I've been doing.  So here you go!
 categories:

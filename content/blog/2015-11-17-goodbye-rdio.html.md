@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2015/11/goodbye-rdio/"
 layout: post
 title: Goodbye, Rdio
 description: I chronicle my time as a user and employee of the much-loved music streaming service.

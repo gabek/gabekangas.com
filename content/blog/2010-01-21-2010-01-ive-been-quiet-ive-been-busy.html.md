@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/01/ive-been-quiet-ive-been-busy/"
 layout: post
 title: I've been quiet!  I've been busy!
 categories:

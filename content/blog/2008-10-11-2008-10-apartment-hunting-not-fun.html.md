@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/10/apartment-hunting-not-fun/"
 layout: post
 title: Apartment hunting == not fun
 categories:

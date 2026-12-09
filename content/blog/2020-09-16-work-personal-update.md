@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2020/09/personal-update/"
 title: 'Personal update'
 description: 'When everything is taken away except for your job, you better really, really love your job.'
 date: '2020-09-16'
@@ -23,7 +24,6 @@ images: ["/blog/images/at-least-we-have-our-job-and-can-work-from-home.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 I had promised a more encompassing update about what I've been up to.  This is that update.
 
 [I had previously written about my initial discomforts around working from home during the early days of COVID lockdown](/blog/2020/03/when-work-becomes-life-a-pandemic-story).  It wasn't long after that when I realized that the indefinite work-from-home for a role I was increasingly no longer compatible with needed to end.

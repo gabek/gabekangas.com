@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/03/alright-ill-blog.-leave-me-alone-about-it./"
 layout: post
 title: Alright, I'll blog.  Leave me alone about it.
 categories:

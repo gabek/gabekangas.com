@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/11/gabes-tools-of-the-trade/"
 layout: post
 title: Gabe's tools of the trade
 categories:

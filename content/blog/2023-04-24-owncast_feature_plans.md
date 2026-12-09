@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2023/04/upcoming-owncast-features/"
 title: Upcoming Owncast features
 description: When the housekeeping rewrite and refactoring is done, I'm looking forward to building some new features.
 date: "2023-04-24"
@@ -12,7 +13,6 @@ tags:
   - activitypub
 author: "Gabe Kangas"
 ---
-
 While I try to keep a [public roadmap](https://owncast.online/roadmap), and keep a reasonable plan for Owncast, I rarely have an opportunity to gush to anybody (other than my therapist, and he doesn't get it) about features I’m looking forward to building. So I thought I’d write a quick blog post to share some of my personal thoughts on my vision of future Owncast features from a high level.
 
 ## The frontend rewrite

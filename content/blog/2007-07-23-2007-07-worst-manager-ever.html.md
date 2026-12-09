@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/worst.-manager.-ever./"
 layout: post
 title: Worst.  Manager.  Ever.
 categories:

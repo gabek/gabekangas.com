@@ -1,0 +1,161 @@
+---
+import AshburyShows from '../components/AshburyShows.astro'
+import ProfileLinks from '../components/ProfileLinks.astro'
+import RecentlyPlayed from '../components/RecentlyPlayed.astro'
+import RecentlyWatched from '../components/RecentlyWatched.astro'
+import { getGitHubProjects } from '../github-projects.mjs'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import config from '../site.config'
+
+const { workingOn, releases } = await getGitHubProjects()
+
+const projects = [
+  {
+    name: 'Owncast',
+    url: 'https://owncast.online/',
+    detail: { url: '/project/owncast/', label: 'About the project' },
+    icon: 'owncast-icon.png',
+    description: 'An open-source server for hosting a live stream and chat on your own site.'
+  },
+  {
+    name: 'Ashbury',
+    url: 'https://ashbury.app/',
+    icon: 'ashbury-icon.png',
+    description: 'Forward your concert ticket confirmations to keep your shows in one place.'
+  },
+  {
+    name: 'Resume Rebel',
+    url: 'https://resumerebel.biz/',
+    detail: { url: '/project/resume-rebel/#launch-video', label: 'Watch the launch video' },
+    icon: 'resume-rebel-icon.png',
+    description: 'Tailor your résumé to each job using your real experience.'
+  },
+  {
+    name: 'Sweat Equity',
+    url: 'https://drinksweatequity.wtf/',
+    icon: 'sweat-equity.webp',
+    description: 'A lightly caffeinated citrus drink mix with electrolytes and L-theanine.'
+  }
+]
+---
+
+<BaseLayout meta={{ title: config.title }}>
+  <main class="home-layout">
+    <div class="flex flex-wrap gap-6 items-center">
+      <img src={config.logo.src} alt={config.logo.alt} width="112" height="112" class="rounded-xl" />
+      <div>
+        <h1 class="text-4xl font-medium tracking-tight">{config.title}</h1>
+        <p class="mt-3 text-muted-foreground max-w-prose">{config.description}</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="about-me" class="border-t pt-7">
+      <h2 id="about-me" class="mb-3 text-xl font-medium">About me</h2>
+      <p class="text-muted-foreground">
+        I’m Gabe. I build software for things I care about, like running your own livestream or remembering which shows you have tickets for. I also make ’90s dance mixes and once wrote an investor pitch for a drink mix I made in my kitchen.
+      </p>
+      <a href="/about/" class="mt-3 inline-block text-sm underline underline-offset-4">More about me</a>
+    </section>
+
+    <section aria-labelledby="projects" class="border-t pt-7 pb-10">
+      <h2 id="projects" class="text-xl font-medium mb-5">Things I've been working on</h2>
+      <ul class="grid grid-cols-2 gap-3 sm:gap-4">
+        {projects.map(({ name, url, icon, description, detail }) => (
+          <li class="relative min-w-0 rounded-md border p-3 sm:p-4">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+              {icon && <img src={`/project/${icon}`} alt="" width="48" height="48" class="size-10 shrink-0 rounded-md object-contain sm:size-12" />}
+              <h3 class="break-words text-lg font-medium sm:text-xl"><a href={url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{name}</a></h3>
+            </div>
+            <p class="mt-3 text-muted-foreground">{description}</p>
+            {detail && (
+              <a href={detail.url} class="relative z-1 inline-block mt-3 text-sm underline-offset-4 hover:underline focus-visible:underline">{detail.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a href="/project/" class="inline-block mt-4 text-sm underline underline-offset-4">All projects</a>
+    </section>
+
+    <ProfileLinks />
+
+    <AshburyShows />
+
+    <RecentlyPlayed />
+
+    <RecentlyWatched />
+
+    {(workingOn.length > 0 || releases.length > 0) && (
+      <section id="github-activity" aria-label="GitHub activity" class="border-t pt-7 pb-10">
+        <div class:list={['grid gap-6', workingOn.length > 0 && releases.length > 0 && 'sm:grid-cols-2']}>
+          {workingOn.length > 0 && (
+            <div>
+              <h2 class="mb-2 font-medium">Working on</h2>
+              <ul class="space-y-2">
+                {workingOn.map(({ nameWithOwner, url, description }) => (
+                  <li class="relative break-words">
+                    <a href={url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{nameWithOwner}</a>
+                    {description && <p class="text-sm text-muted-foreground">{description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {releases.length > 0 && (
+            <div>
+              <h2 class="mb-2 font-medium">Recent releases</h2>
+              <ul class="space-y-2">
+                {releases.map(({ nameWithOwner, url, tag }) => (
+                  <li class="relative break-words"><a href={url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{nameWithOwner} {tag}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .home-layout {
+    display: grid;
+    row-gap: 2rem;
+  }
+  .home-layout > section {
+    min-width: 0;
+    margin-top: 0;
+    scroll-margin-top: 5rem;
+    padding-bottom: 0;
+  }
+  .home-layout .item-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 0.375rem;
+  }
+  .home-layout .item-link:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  @media (min-width: 64rem) {
+    .home-layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+    .home-layout > * {
+      grid-column: 1 / -1;
+    }
+    .home-layout > section[aria-labelledby='projects'] {
+      grid-column: 1 / 8;
+    }
+    .home-layout > section[aria-labelledby='elsewhere'] {
+      grid-column: 8 / -1;
+    }
+    .home-layout:has(> section[aria-labelledby='recently-played']) > section[aria-labelledby='shows'] {
+      grid-column: 1 / 6;
+    }
+    .home-layout:has(> section[aria-labelledby='shows']) > section[aria-labelledby='recently-played'] {
+      grid-column: 6 / -1;
+    }
+  }
+</style>

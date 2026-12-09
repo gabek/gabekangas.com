@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/10/good-morning-omaha/"
 layout: post
 title: Good morning, Omaha
 categories:

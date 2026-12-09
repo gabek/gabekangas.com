@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2018/02/why-your-tech-stack-matters-its-not-why-you-think/"
 layout: post
 title: Why your tech stack matters (It's not why you think)
 description: My thoughts on cross-platform development solutions given the rise in popularity of React Native.

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/07/equilibrium-had-it-right/"
 layout: post
 title: Equilibrium had it right
 categories:

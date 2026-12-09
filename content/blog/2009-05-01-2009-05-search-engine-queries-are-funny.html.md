@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/05/search-engine-queries-are-funny/"
 layout: post
 title: Search engine queries are funny
 categories:

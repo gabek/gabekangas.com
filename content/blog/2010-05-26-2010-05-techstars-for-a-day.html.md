@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/05/techstars-for-a-day-startup-culture-and-my-comparisons-to-omaha/"
 layout: post
 title: TechStars for a Day, startup culture, and my comparisons to Omaha
 categories:

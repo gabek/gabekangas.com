@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/06/we-may-be-extraterrestrials-after-all/"
 layout: post
 title: We may be extraterrestrials after all
 categories:

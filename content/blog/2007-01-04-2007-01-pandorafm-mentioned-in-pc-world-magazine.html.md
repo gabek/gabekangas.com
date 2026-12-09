@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/01/pandorafm-mentioned-in-pc-world-magazine/"
 layout: post
 title: PandoraFM mentioned in PC World Magazine
 categories:

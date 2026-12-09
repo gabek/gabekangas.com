@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/06/closest-friends-of-gabe-%23tweetdinner/"
 layout: post
 title: 'Closest friends of Gabe #tweetdinner'
 categories:

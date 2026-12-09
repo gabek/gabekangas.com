@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/03/happy-friday-everyone/"
 layout: post
 title: Happy Friday, everyone
 categories:

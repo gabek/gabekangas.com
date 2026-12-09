@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2022/06/ship-software-not-code/"
 title: Ship software, not code
 description: Software and code are different things. I want to discuss why this matters and why we need to get more software in more people's hands.
 date: "2022-06-10"
@@ -8,7 +9,6 @@ categories:
 tags:
   - "open source"
 ---
-
 **Note from the editor. That's me, Gabe. I'm the editor.** I've had this blog post in draft status for a while, originally creating the outline for a possible conference talk. I didn't write it to
 be negative about any particular software, language, or approach. However, in the past day I've done some software installing and found myself experiencing much of what I wrote below. However, it's still only a coincidence and I didn't write this to be on the offensive against any one project.
 

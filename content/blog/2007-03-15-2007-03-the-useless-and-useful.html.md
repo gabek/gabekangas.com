@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/03/the-useless-and-useful/"
 layout: post
 title: The useless and useful
 categories:

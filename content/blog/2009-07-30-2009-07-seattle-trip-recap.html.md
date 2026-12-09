@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/07/seattle-trip-recap/"
 layout: post
 title: Seattle trip recap
 categories:

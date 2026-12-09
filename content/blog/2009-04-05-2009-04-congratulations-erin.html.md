@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/04/congratulations-erin/"
 layout: post
 title: Congratulations Erin!
 categories:

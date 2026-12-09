@@ -1,0 +1,214 @@
+---
+interface Props { tracks: { title: string; url: string }[] }
+const { tracks } = Astro.props
+---
+
+<ul class="track-list" aria-label="SoundCloud tracks">
+  {tracks.map(({ title, url }) => (
+    <li data-soundcloud-track data-title={title}>
+      <button type="button" aria-label={`Play ${title}`} hidden>
+        <img class="artwork" alt="" width="56" height="56" hidden />
+        <span class="play-icon" aria-hidden="true"></span>
+      </button>
+      <div class="track-info">
+        <a href={url}>{title}</a>
+        <p class="track-description" hidden></p>
+      </div>
+      <div class="seek" hidden>
+        <input type="range" min="0" value="0" aria-label={`Seek in ${title}`} />
+        <span class="time" aria-hidden="true"></span>
+      </div>
+      <iframe
+        title={`${title} SoundCloud player`}
+        src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=false`}
+        allow="autoplay"
+        tabindex="-1"
+        hidden
+      ></iframe>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .track-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    border-block: 1px solid hsl(var(--border));
+  }
+  .track-list > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .25rem .75rem;
+    padding: .5rem 0;
+    margin: 0;
+  }
+  li + li { border-top: 1px solid hsl(var(--border)); }
+  .track-info { grid-column: 2; min-width: 0; }
+  button[hidden] + .track-info { grid-column: 1 / -1; }
+  .track-info .track-description {
+    margin: .2rem 0 0;
+    color: hsl(var(--muted-foreground));
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  button {
+    grid-column: 1;
+    position: relative;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+    cursor: pointer;
+  }
+  button:hover { border-color: hsl(var(--muted-foreground)); }
+  button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+  .artwork {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .play-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    margin: auto;
+    border-radius: 50%;
+    background: #141414;
+    color: #fff;
+  }
+  .play-icon::before {
+    content: '';
+    border-block: .3125rem solid transparent;
+    border-inline-start: .5rem solid currentColor;
+    margin-inline-start: .125rem;
+  }
+  button[data-playing] .play-icon::before {
+    width: .5rem;
+    height: .625rem;
+    margin: 0;
+    border: 0;
+    border-inline: .1875rem solid currentColor;
+  }
+  .seek {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+  }
+  .seek[hidden] { display: none; }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 1.5rem;
+    accent-color: hsl(var(--primary));
+  }
+  .time {
+    color: hsl(var(--muted-foreground));
+    font-size: .75rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<script>
+  interface Widget {
+    bind(event: string, callback: (event: { currentPosition: number }) => void): void
+    getDuration(callback: (duration: number) => void): void
+    getCurrentSound(callback: (sound: { artwork_url?: string | null; description?: string | null } | null) => void): void
+    toggle(): void
+    pause(): void
+    seekTo(position: number): void
+  }
+  type WidgetFactory = ((frame: HTMLIFrameElement) => Widget) & {
+    Events: Record<'READY' | 'PLAY' | 'PAUSE' | 'FINISH' | 'PLAY_PROGRESS' | 'ERROR', string>
+  }
+
+  function formatTime(seconds: number) {
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+  }
+
+  const api = document.createElement('script')
+  api.src = 'https://w.soundcloud.com/player/api.js'
+  api.addEventListener('load', () => {
+    const createWidget = (window as Window & { SC?: { Widget: WidgetFactory } }).SC?.Widget
+    if (!createWidget) return
+    const events = createWidget.Events
+    let active: Widget | undefined
+
+    for (const row of document.querySelectorAll<HTMLElement>('[data-soundcloud-track]')) {
+      const widget = createWidget(row.querySelector('iframe')!)
+      const button = row.querySelector('button')!
+      const artwork = button.querySelector('img')!
+      const description = row.querySelector<HTMLParagraphElement>('.track-description')!
+      artwork.addEventListener('load', () => { artwork.hidden = false })
+      artwork.addEventListener('error', () => { artwork.hidden = true })
+      const seek = row.querySelector<HTMLElement>('.seek')!
+      const slider = seek.querySelector('input')!
+      const time = seek.querySelector<HTMLElement>('.time')!
+      let duration = 0
+
+      function updateProgress(seconds: number) {
+        seconds = Math.min(seconds, duration)
+        const label = `${formatTime(seconds)} / ${formatTime(duration)}`
+        if (time.textContent === label && slider.valueAsNumber === seconds) return
+        slider.value = String(seconds)
+        slider.setAttribute('aria-valuetext', label)
+        time.textContent = label
+      }
+
+      function setPlaying(playing: boolean) {
+        const action = playing ? 'Pause' : 'Play'
+        button.toggleAttribute('data-playing', playing)
+        button.setAttribute('aria-label', `${action} ${row.dataset.title}`)
+      }
+
+      widget.bind(events.READY, () => {
+        button.hidden = false
+        widget.getCurrentSound((sound) => {
+          if (sound?.artwork_url) artwork.src = sound.artwork_url
+          const notes = sound?.description?.trim()
+          if (notes) {
+            description.textContent = notes
+            description.hidden = false
+          }
+        })
+      })
+      widget.bind(events.PLAY, () => {
+        if (active !== widget) active?.pause()
+        active = widget
+        setPlaying(true)
+        widget.getDuration((milliseconds) => {
+          duration = Math.max(0, Math.floor(milliseconds / 1000))
+          slider.max = String(duration)
+          seek.hidden = duration === 0
+          updateProgress(slider.valueAsNumber)
+        })
+      })
+      widget.bind(events.PAUSE, () => setPlaying(false))
+      widget.bind(events.FINISH, () => {
+        setPlaying(false)
+        updateProgress(0)
+      })
+      widget.bind(events.PLAY_PROGRESS, ({ currentPosition }) => {
+        if (duration && !slider.matches(':active')) updateProgress(Math.floor(currentPosition / 1000))
+      })
+      widget.bind(events.ERROR, () => { button.hidden = seek.hidden = true })
+      button.addEventListener('click', () => widget.toggle())
+      slider.addEventListener('change', () => {
+        widget.seekTo(slider.valueAsNumber * 1000)
+        updateProgress(slider.valueAsNumber)
+      })
+    }
+  }, { once: true })
+  document.head.append(api)
+</script>

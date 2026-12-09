@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/05/welcome-back-my-friends-to-the-show-that-never-ends./"
 layout: post
 title: Welcome back my friends, to the show that never ends.
 categories:

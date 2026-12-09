@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/03/man-its-sxsw-time-already-how-time-flies.-ill-sure-not-be-busy./"
 layout: post
 title: Man, it's SXSW time already?  How time flies.  I'll sure not be busy.
 categories:

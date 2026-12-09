@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2012/09/respect-for-gender-goes-both-ways.-a-rant-from-a-modern-male./"
 layout: post
 title: Respect for gender goes both ways. A rant from a modern male.
 categories:

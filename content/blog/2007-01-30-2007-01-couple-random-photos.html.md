@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/01/couple-random-photos/"
 layout: post
 title: Couple random photos
 categories:

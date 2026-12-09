@@ -1,0 +1,13 @@
+---
+import { PFSearch } from 'astro-pure/components/pages'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout meta={{ title: 'Search' }}>
+  <h1 class="text-3xl font-medium mb-5">Search</h1>
+  {import.meta.env.DEV ? (
+    <p class="text-muted-foreground">Search is available in the production build and its local preview.</p>
+  ) : (
+    <PFSearch />
+  )}
+</BaseLayout>

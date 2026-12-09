@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/12/radvent-dec-2-organize/"
 layout: post
 title: Radvent Dec 2 - Organize
 categories:

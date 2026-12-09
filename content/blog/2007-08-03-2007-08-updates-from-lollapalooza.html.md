@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/08/updates-from-lollapalooza/"
 layout: post
 title: Updates from Lollapalooza
 categories:

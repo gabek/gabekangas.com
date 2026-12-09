@@ -1,0 +1,38 @@
+---
+import { profileLinks } from '../site.config'
+---
+
+<section aria-labelledby="elsewhere" class="border-t pt-7">
+  <h2 id="elsewhere" class="mb-3 text-xl font-medium">Find me elsewhere</h2>
+  <ul class="divide-y divide-border">
+    {profileLinks.map(({ name, handle, url, icon }) => (
+      <li class="min-w-0">
+        <a href={url} rel="me" class="profile-link flex items-center gap-3 rounded-md px-1 py-1.5">
+          <span aria-hidden="true" class="profile-mark grid size-8 shrink-0 place-items-center rounded-md font-semibold">
+            {icon ? <svg width="18" height="18" fill="currentColor"><use href={`/images/profile-icons.svg#${icon}`} /></svg> : name.slice(0, 1)}
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block font-medium">{name}</span>
+            <span class="profile-handle block text-sm text-muted-foreground">{handle}</span>
+          </span>
+          <span aria-hidden="true" class="shrink-0">↗&#xFE0E;</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .profile-mark {
+    background: #efd58a;
+    color: #2c2415;
+  }
+  .profile-handle {
+    overflow-wrap: anywhere;
+  }
+  .profile-link:hover,
+  .profile-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+</style>

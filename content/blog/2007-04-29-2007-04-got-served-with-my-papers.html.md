@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/04/got-served-with-my-papers/"
 layout: post
 title: Got served with my papers
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2022/12/common-sense-doesnt-scale/"
 title: Common sense doesn't scale
 description:
 date: "2022-12-16"
@@ -10,7 +11,6 @@ tags:
   - fediverse
   - big tech
 ---
-
 Imagine you were hired as a babysitter by some parents for their child. They are usually pretty casual about things, but they mentioned the kid has to go to bed at 8pm.
 
 8pm comes around and the movie the kid is watching has 5 minutes left. And while I've never been a babysitter, and I know nothing about children, I would like to think that I, and probably most people, would let the kid watch that 5 minutes. Common sense says if they are a good kid who isn't actively trying to break the rules it's probably fine and doesn't hurt anybody.

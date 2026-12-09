@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/07/my-interview-about-retweet-thursday/"
 layout: post
 title: My interview about Retweet Thursday
 categories:

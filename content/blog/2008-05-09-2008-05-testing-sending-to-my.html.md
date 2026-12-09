@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/05/testing-sending-to-my.../"
 layout: post
 title: Testing sending to my...
 categories:

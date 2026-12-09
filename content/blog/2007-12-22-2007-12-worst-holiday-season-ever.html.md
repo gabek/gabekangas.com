@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/12/worst.-holiday.-season.-ever./"
 layout: post
 title: Worst.  Holiday.  Season.  Ever.
 categories:

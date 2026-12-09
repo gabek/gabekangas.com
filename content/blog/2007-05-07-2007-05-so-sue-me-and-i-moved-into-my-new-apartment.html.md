@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/05/so-sue-me-and-i-moved-into-my-new-apartment/"
 layout: post
 title: So sue me and I moved into my new apartment
 categories:

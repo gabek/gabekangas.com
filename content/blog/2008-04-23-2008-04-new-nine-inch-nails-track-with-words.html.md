@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/04/new-nine-inch-nails-track-with-words/"
 layout: post
 title: New Nine Inch Nails Track (with words)
 categories:

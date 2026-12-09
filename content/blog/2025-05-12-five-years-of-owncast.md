@@ -1,11 +1,11 @@
 ---
+permalink: "/blog/2025/05/five-years-of-owncast/"
 title: Five Years of Owncast
 description:
 date: 2025-05-12
 images: ["/blog/images/5-years-of-owncast-owncat.png"]
 draft: false
 ---
-
 <center>
 <img src="/blog/images/5-years-of-owncast-owncat.webp" alt="Five years of Owncast" width="40%"/>
 </center>

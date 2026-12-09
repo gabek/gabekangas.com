@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/11/barcamp-omaha-2010-was-rad-and-the-jam-was-fun/"
 layout: post
 title: Barcamp Omaha 2010 was rad (and the jam was fun)
 categories:

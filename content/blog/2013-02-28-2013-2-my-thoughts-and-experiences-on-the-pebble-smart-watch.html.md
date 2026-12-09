@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2013/02/my-thoughts-and-experiences-on-the-pebble-smart-watch/"
 layout: post
 title: My thoughts and experiences on the Pebble Smart Watch
 categories:

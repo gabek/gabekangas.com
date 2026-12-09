@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/08/interactions-with-people-and-communities-while-not-having-an-important-common-bond./"
 layout: post
 title: Interactions with people and communities, while not having an important common
   bond.

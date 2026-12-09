@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/02/things-and-stuff-a-real-post-in-the-spirit-of-a-blog/"
 layout: post
 title: Things and stuff, a real post in the spirit of a "blog"
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/08/the-social-experiment-%231-peter-cales/"
 layout: post
 title: 'The social experiment: #1 Peter Cales'
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/03/so-yeah-life-sucks./"
 layout: post
 title: So yeah, life sucks.
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2014/06/seeing-my-first-drum-corps-show-in-10-years/"
 layout: post
 title: Seeing my first Drum Corps show in 10 years
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/01/updating-my-site-content/"
 layout: post
 title: Updating my site content
 categories:

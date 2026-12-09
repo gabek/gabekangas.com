@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/09/the-freedom-of-choice.-the-fear-of-making-the-wrong-ones./"
 layout: post
 title: The freedom of choice.  The fear of making the wrong ones.
 categories:

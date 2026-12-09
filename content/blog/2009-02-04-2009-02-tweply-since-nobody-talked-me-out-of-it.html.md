@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/02/tweply-since-nobody-talked-me-out-of-it/"
 layout: post
 title: Tweply - since nobody talked me out of it
 categories:

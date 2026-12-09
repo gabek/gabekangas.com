@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/06/an-update-now-that-things-are-done/"
 layout: post
 title: An update now that things are done
 categories:

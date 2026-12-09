@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/05/where-friendship-and-responsibility-collides-in-a-community/"
 layout: post
 title: Where friendship and responsibility collides in a community
 categories:

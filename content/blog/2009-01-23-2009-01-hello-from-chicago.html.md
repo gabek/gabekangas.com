@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/01/hello-from-chicago/"
 layout: post
 title: Hello from Chicago
 categories:

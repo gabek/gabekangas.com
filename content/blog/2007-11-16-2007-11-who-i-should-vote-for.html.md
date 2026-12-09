@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/11/who-i-should-vote-for/"
 layout: post
 title: Who I should vote for
 categories:

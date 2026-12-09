@@ -1,0 +1,22 @@
+---
+import media from '../../data/gabemedia.json'
+
+function videoUrls({ type, id, host }: (typeof media)[number]) {
+  if (type === 'peertube') return { embed: `${host}/videos/embed/${id}`, watch: `${host}/w/${id}` }
+  if (type === 'vimeo') return { embed: `https://player.vimeo.com/video/${id}`, watch: `https://vimeo.com/${id}` }
+  return { embed: `https://www.youtube-nocookie.com/embed/${id}`, watch: `https://www.youtube.com/watch?v=${id}` }
+}
+---
+
+<div class="grid gap-8 sm:grid-cols-2">
+  {media.map((item) => {
+    const { embed, watch } = videoUrls(item)
+    return (
+      <section>
+        <iframe src={embed} title={item.title} loading="lazy" allowfullscreen class="aspect-video w-full" />
+        <h2 class="text-lg font-medium mt-3"><a href={watch}>{item.title}</a></h2>
+        <p class="text-sm text-muted-foreground mt-1">{item.description}</p>
+      </section>
+    )
+  })}
+</div>

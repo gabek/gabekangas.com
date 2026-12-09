@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/obligatory-simpsons-avatar/"
 layout: post
 title: Obligatory Simpsons Avatar
 categories:

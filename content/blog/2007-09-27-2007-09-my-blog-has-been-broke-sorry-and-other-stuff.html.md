@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/09/my-blog-has-been-broke-sorry.-and-other-stuff./"
 layout: post
 title: My blog has been broke, sorry.  And other stuff.
 categories:

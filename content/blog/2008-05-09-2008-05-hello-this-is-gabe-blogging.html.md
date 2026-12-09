@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/05/hello-this-is-gabe-blogging.../"
 layout: post
 title: Hello this is Gabe blogging...
 categories:

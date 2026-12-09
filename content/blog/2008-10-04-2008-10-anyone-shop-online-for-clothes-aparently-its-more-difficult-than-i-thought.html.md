@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/10/anyone-shop-online-for-clothes-aparently-its-more-difficult-than-i-thought./"
 layout: post
 title: Anyone shop online for clothes?  Aparently it's more difficult than I thought.
 categories:

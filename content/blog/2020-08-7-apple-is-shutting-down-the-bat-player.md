@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2020/08/apple-has-shut-down-the-bat-player/"
 title: "Apple Has Shut Down The Bat Player"
 date: 2020-08-07T09:41:48-07:00
 draft: false
@@ -22,7 +23,6 @@ images: ["/blog/images/thebatplayer.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 Today [The Bat Player on AppleTV](https://apps.apple.com/us/app/the-bat-player-radio/id1050517930) was shut down.  I wanted to document a bit about the history of the application, and why it's being rejected from the Apple AppStore.
 
 I started The Bat Player in 2014.  I wanted a better Internet Radio experience on the TV.  I dreamt of artist info, album details and photos.  At the time most Internet Radio apps [just showed text of the currently playing track](/blog/2014/12/developing-for-roku/) and I wanted more.

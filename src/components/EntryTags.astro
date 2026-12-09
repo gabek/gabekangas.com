@@ -1,0 +1,11 @@
+---
+import { topicSlug } from '../content'
+interface Props { tags: string[] }
+const { tags } = Astro.props
+---
+
+{tags.length > 0 && (
+  <ul class="mt-8 flex flex-wrap gap-3 text-sm" aria-label="Tags">
+    {tags.map((tag) => <li><a class="underline underline-offset-4" href={`/tags/${encodeURIComponent(topicSlug(tag))}/`}>{tag}</a></li>)}
+  </ul>
+)}

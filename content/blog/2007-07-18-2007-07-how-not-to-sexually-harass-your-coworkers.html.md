@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/how-not-to-sexually-harass-your-coworkers./"
 layout: post
 title: How not to sexually harass your coworkers.
 categories:

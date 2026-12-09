@@ -1,0 +1,63 @@
+import { getCollection, type CollectionEntry } from 'astro:content'
+import config from './site.config'
+
+export type Entry = CollectionEntry<'entries'>
+
+const sections = {
+  blog: 'Blog', project: 'Projects', mixes: 'Mixes', junk: 'Junk',
+  pages: 'Pages', attachments: 'Attachments', tags: 'Tags', categories: 'Categories', authors: 'Authors'
+}
+
+export const pageSize = config.content.blogPageSize ?? 10
+
+export const entries = (await getCollection('entries', ({ data }) => !data.draft &&
+  (!data.date || data.date.getTime() <= Date.now())))
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0) || a.id.localeCompare(b.id))
+
+export const sectionOf = (entry: Entry) => entry.id.split('/').slice(0, -1)[0]
+export const topicSlug = (title: string) => title.trim().toLowerCase().replace(/\s+/g, '-')
+
+export function entryPath({ id, data }: Entry) {
+  if (data.permalink) return data.permalink
+  const name = id.split('/').map(encodeURIComponent).join('/')
+  if (name.startsWith('blog/')) {
+    if (!data.date) throw new Error(`Blog post requires a date: ${id}`)
+    return `/blog/${data.date.toISOString().slice(0, 7).replace('-', '/')}/${name.slice(5)}/`
+  }
+  return `/${name}/`
+}
+
+export type Archive = {
+  path: string
+  title: string
+  entries: Entry[]
+  topics?: Archive[]
+}
+
+export const archives: Archive[] = Object.entries(sections).map(([key, title]) => ({
+  path: `/${key}/`, title, entries: entries.filter((entry) => sectionOf(entry) === key)
+}))
+
+for (const key of ['tags', 'categories'] as const) {
+  const parent = archives.find(({ path }) => path === `/${key}/`)!
+  const topics = new Map<string, Archive>()
+  for (const entry of entries) {
+    for (const label of entry.data[key] ?? []) {
+      const slug = topicSlug(label)
+      if (!slug) continue
+      let topic = topics.get(slug)
+      if (!topic) {
+        topic = { path: `/${key}/${encodeURIComponent(slug)}/`, title: label, entries: [] }
+        topics.set(slug, topic)
+      }
+      if (topic.entries.at(-1) !== entry) topic.entries.push(entry)
+    }
+  }
+  parent.topics = [...topics.values()].sort((a, b) => a.title.localeCompare(b.title))
+  archives.push(...parent.topics)
+}
+
+export const blog = archives[0]
+export const routeParam = (path: string) => decodeURIComponent(path.slice(1, -1))
+export const archivePath = (archive: Archive, page: number) =>
+  page === 1 ? archive.path : `${archive.path}page/${page}/`

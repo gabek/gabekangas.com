@@ -1,0 +1,34 @@
+---
+import { getRecentMovies } from '../letterboxd.mjs'
+
+const movies = await getRecentMovies()
+const star = 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2 1.2-6.8-5-4.9 6.9-1L12 2Z'
+---
+
+{movies.length > 0 && (
+  <section aria-labelledby="recently-watched" class="border-t pt-7 pb-10">
+    <h2 id="recently-watched" class="mb-4 text-xl font-medium">Recently watched movies</h2>
+    <ul class="grid grid-cols-3 gap-3 sm:gap-4">
+      {movies.map(({ title, url, poster, rating }) => (
+        <li class="relative flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:gap-3">
+          {poster && <img src={poster} alt="" width="80" height="120" loading="lazy" referrerpolicy="no-referrer" class="h-30 w-20 shrink-0 rounded-md object-cover" />}
+          <div class="min-w-0 break-words">
+            <a href={url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{title}</a>
+            {rating !== undefined && (
+              <div role="img" aria-label={`${rating} out of 5 stars`} class="mt-1 flex gap-0.5 text-muted-foreground">
+                {[0, 1, 2, 3, 4].map((index) => (
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24">
+                    <path d={star} fill={rating >= index + 1 ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                    {rating > index && rating < index + 1 && (
+                      <path d={star} fill="currentColor" style={`clip-path: inset(0 ${(index + 1 - rating) * 100}% 0 0)`} />
+                    )}
+                  </svg>
+                ))}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

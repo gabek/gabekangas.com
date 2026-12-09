@@ -1,4 +1,5 @@
 ---
+permalink: "/mixes/shelter-in-place-at-the-bat-station-2-may-13-2020/shelter-in-place-at-the-bat-station-2/"
 title: 'Shelter in Place at The Bat Station #2'
 description: May 13, 2020.  Another live stream mix on The Bat Station!  This was
   my first time doing a mix using Rekordbox, so I’m a little rusty with it.  I tried

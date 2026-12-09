@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/04/and-things-got-worse/"
 layout: post
 title: And things got worse
 categories:

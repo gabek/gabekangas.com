@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/05/breaking-news-big-omaha-proves-how-awesome-gabe-is/"
 layout: post
 title: 'Breaking news: Big Omaha proves how awesome Gabe is'
 categories:

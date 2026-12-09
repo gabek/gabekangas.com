@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2012/07/ive-lived-in-san-francisco-for-a-while/"
 layout: post
 title: I've lived in San Francisco for a while
 categories:

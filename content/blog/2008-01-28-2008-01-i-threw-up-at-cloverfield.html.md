@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/01/i-threw-up-at-cloverfield/"
 layout: post
 title: I threw up at Cloverfield
 categories:

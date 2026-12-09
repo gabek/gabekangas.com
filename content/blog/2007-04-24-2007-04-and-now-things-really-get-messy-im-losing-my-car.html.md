@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/04/and-now-things-really-get-messy.-im-losing-my-car./"
 layout: post
 title: And now things really get messy.  I'm losing my car.
 categories:
