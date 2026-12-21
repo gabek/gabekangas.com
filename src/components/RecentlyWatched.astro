@@ -8,9 +8,9 @@ const star = 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2 1.2-6.8-5-4.9 6.
 {movies.length > 0 && (
   <section aria-labelledby="recently-watched" class="border-t pt-7 pb-10">
     <h2 id="recently-watched" class="mb-4 text-xl font-medium">Recently watched movies</h2>
-    <ul class="grid grid-cols-3 gap-3 sm:gap-4">
+    <ul class="grid grid-cols-3 gap-3">
       {movies.map(({ title, url, poster, rating }) => (
-        <li class="relative flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:gap-3">
+        <li class="relative flex min-w-0 flex-col items-start gap-2">
           {poster && <img src={poster} alt="" width="80" height="120" loading="lazy" referrerpolicy="no-referrer" class="h-30 w-20 shrink-0 rounded-md object-cover" />}
           <div class="min-w-0 break-words">
             <a href={url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{title}</a>

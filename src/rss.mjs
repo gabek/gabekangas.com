@@ -2,6 +2,7 @@ import { XMLParser, XMLValidator } from 'fast-xml-parser'
 
 const parser = new XMLParser({
   ignoreAttributes: false,
+  htmlEntities: true,
   parseTagValue: false,
   isArray: (_name, path) => path === 'rss.channel.item'
 })

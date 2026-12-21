@@ -2,16 +2,29 @@ import { copyFile, mkdir } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import AstroPure from 'astro-pure'
+import react from '@astrojs/react'
 import { defineConfig } from 'astro/config'
 import config from './src/site.config'
 
 export default defineConfig({
   site: 'https://gabekangas.com',
   publicDir: './static',
+  // Keep Vite's publicDir slash-free; Astro's trailing slash breaks public-file lookup.
+  vite: {
+    publicDir: fileURLToPath(new URL('./static', import.meta.url)),
+    resolve: {
+      // Normalize Astro's malformed SSR content-map ID to the project-generated map.
+      alias: [{
+        find: /^.*node_modules\/astro\/dist\/content\/\.astro\/content-assets\.mjs$/,
+        replacement: fileURLToPath(new URL('./.astro/content-assets.mjs', import.meta.url))
+      }]
+    }
+  },
   // Astro Pure links to Search and Pagefind results without trailing slashes.
   trailingSlash: 'ignore',
   integrations: [
     AstroPure(config),
+    react(),
     {
       name: 'github-pages-legacy-paths',
       hooks: {

@@ -8,6 +8,12 @@ const mediaFields = {
   anchor: z.string().regex(/^[a-z0-9-]+$/).optional()
 }
 
+const soundcloudTracks = z.array(z.object({
+  title: z.string().min(1),
+  artwork: z.string().startsWith('/images/music/').optional(),
+  url: z.url({ protocol: /^https$/, hostname: /^(?:www\.)?soundcloud\.com$/ })
+})).optional()
+
 const entries = defineCollection({
   loader: glob({
     base: './content',
@@ -30,10 +36,8 @@ const entries = defineCollection({
       z.object({ ...mediaFields, kind: z.literal('video'), src: mediaPath, poster: mediaPath.optional() }),
       z.object({ ...mediaFields, kind: z.literal('vimeo'), id: z.string().regex(/^\d+$/) })
     ])).optional(),
-    soundcloud: z.array(z.object({
-      title: z.string().min(1),
-      url: z.url({ protocol: /^https$/, hostname: /^(?:www\.)?soundcloud\.com$/ })
-    })).optional()
+    soundcloud: soundcloudTracks,
+    oldSoundcloud: soundcloudTracks
   })
 })
 

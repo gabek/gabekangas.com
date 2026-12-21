@@ -1,15 +1,20 @@
 ---
-interface Props { tracks: { title: string; url: string }[] }
-const { tracks } = Astro.props
+interface Props {
+  tracks: { title: string; url: string; artwork?: string }[]
+  compact?: boolean
+}
+const { tracks, compact = false } = Astro.props
 ---
 
-<ul class="track-list" aria-label="SoundCloud tracks">
-  {tracks.map(({ title, url }) => (
+<ul class:list={['track-list', { compact }]} aria-label={compact ? 'Older SoundCloud tracks' : 'SoundCloud tracks'}>
+  {tracks.map(({ title, url, artwork }) => (
     <li data-soundcloud-track data-title={title}>
-      <button type="button" aria-label={`Play ${title}`} hidden>
-        <img class="artwork" alt="" width="56" height="56" hidden />
-        <span class="play-icon" aria-hidden="true"></span>
-      </button>
+      <div class="cover">
+        <img class="artwork" src={artwork} alt="" width="500" height="500" hidden={!artwork} />
+        <button type="button" aria-label={`Play ${title}`} hidden>
+          <span class="play-icon" aria-hidden="true"></span>
+        </button>
+      </div>
       <div class="track-info">
         <a href={url}>{title}</a>
         <p class="track-description" hidden></p>
@@ -33,20 +38,44 @@ const { tracks } = Astro.props
   .track-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 1.25rem;
-    border-block: 1px solid hsl(var(--border));
+    margin: 0 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(.75rem, 3vw, 1.5rem);
   }
   .track-list > li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: .25rem .75rem;
-    padding: .5rem 0;
+    min-width: 0;
     margin: 0;
   }
-  li + li { border-top: 1px solid hsl(var(--border)); }
-  .track-info { grid-column: 2; min-width: 0; }
-  button[hidden] + .track-info { grid-column: 1 / -1; }
+  @media (min-width: 48rem) {
+    .track-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .track-list.compact {
+    display: block;
+    max-width: 42rem;
+  }
+  .compact > li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: .875rem;
+    padding-block: .625rem;
+  }
+  .compact > li + li { border-top: 1px solid hsl(var(--border)); }
+  .compact .cover { grid-row: span 2; align-self: start; }
+  .compact .track-info { margin-top: 0; }
+  .compact .seek { grid-column: 2; }
+  .compact .play-icon { inset: 0; margin: auto; }
+  .cover {
+    position: relative;
+    aspect-ratio: 1;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(var(--muted));
+  }
+  .track-info { margin-top: .6rem; overflow-wrap: anywhere; }
+  .track-info a { font-weight: 600; text-underline-offset: 3px; }
+  .track-info a:hover, .track-info a:focus-visible { text-decoration: underline; }
   .track-info .track-description {
     margin: .2rem 0 0;
     color: hsl(var(--muted-foreground));
@@ -55,34 +84,35 @@ const { tracks } = Astro.props
     white-space: pre-line;
   }
   button {
-    grid-column: 1;
-    position: relative;
-    width: 3.5rem;
-    height: 3.5rem;
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    background: hsl(var(--muted));
-    color: hsl(var(--foreground));
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-radius: inherit;
     cursor: pointer;
   }
-  button:hover { border-color: hsl(var(--muted-foreground)); }
+  button:hover .play-icon, button:focus-visible .play-icon {
+    background: hsl(var(--primary));
+    color: hsl(var(--background));
+  }
   button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
   .artwork {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
     border-radius: inherit;
   }
+  .artwork[hidden] { display: none; }
   .play-icon {
     position: absolute;
-    inset: 0;
+    right: .5rem;
+    bottom: .5rem;
     display: grid;
     place-items: center;
-    width: 1.875rem;
-    height: 1.875rem;
-    margin: auto;
+    width: 2rem;
+    height: 2rem;
     border-radius: 50%;
-    background: #141414;
+    background: #141414ed;
     color: #fff;
   }
   .play-icon::before {
@@ -99,15 +129,16 @@ const { tracks } = Astro.props
     border-inline: .1875rem solid currentColor;
   }
   .seek {
-    grid-column: 2;
+    margin-top: .5rem;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: .5rem;
+    gap: 0 .5rem;
     min-width: 0;
   }
   .seek[hidden] { display: none; }
   input {
-    flex: 1;
+    flex: 1 1 4rem;
     min-width: 0;
     min-height: 1.5rem;
     accent-color: hsl(var(--primary));
@@ -148,7 +179,7 @@ const { tracks } = Astro.props
     for (const row of document.querySelectorAll<HTMLElement>('[data-soundcloud-track]')) {
       const widget = createWidget(row.querySelector('iframe')!)
       const button = row.querySelector('button')!
-      const artwork = button.querySelector('img')!
+      const artwork = row.querySelector('img')!
       const description = row.querySelector<HTMLParagraphElement>('.track-description')!
       artwork.addEventListener('load', () => { artwork.hidden = false })
       artwork.addEventListener('error', () => { artwork.hidden = true })
@@ -175,7 +206,7 @@ const { tracks } = Astro.props
       widget.bind(events.READY, () => {
         button.hidden = false
         widget.getCurrentSound((sound) => {
-          if (sound?.artwork_url) artwork.src = sound.artwork_url
+          if (!artwork.hasAttribute('src') && sound?.artwork_url) artwork.src = sound.artwork_url
           const notes = sound?.description?.trim()
           if (notes) {
             description.textContent = notes

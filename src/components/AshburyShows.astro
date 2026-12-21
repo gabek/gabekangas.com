@@ -22,7 +22,7 @@ const formatDate = (date: string) => dateFormat.format(new Date(date))
               <p class="text-lg font-medium">
                 {next.url ? <a href={next.url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{next.title}</a> : next.title}
               </p>
-              <p class="text-sm text-muted-foreground">{next.content_text}</p>
+              <p class="text-sm text-muted-foreground line-clamp-3">{next.content_text}</p>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@ const formatDate = (date: string) => dateFormat.format(new Date(date))
                 <div class="min-w-0">
                   <time datetime={show._ashbury.event_date} class="text-sm text-muted-foreground">{formatDate(show._ashbury.event_date)}</time>
                   <p>{show.url ? <a href={show.url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{show.title}</a> : show.title}</p>
-                  <p class="text-sm text-muted-foreground">{show.content_text}</p>
+                  <p class="text-sm text-muted-foreground line-clamp-2">{show.content_text}</p>
                 </div>
               </li>
             ))}

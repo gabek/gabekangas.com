@@ -10,6 +10,8 @@ categories:
 tags:
   - "bio"
 ---
+![Gabe smiling in sunglasses and a black denim jacket on a San Francisco sidewalk](/images/gabe-street.webp)
+
 Gabe Kangas is a founder, full-stack client engineer and developer of products across multiple platforms with a history in media technology companies.
 
 Gabe is currently focused on [Owncast](https://owncast.online), a self-hosted, open source live streaming and chat server allowing people to build their own live streaming sites without handing control over to the large social media companies.

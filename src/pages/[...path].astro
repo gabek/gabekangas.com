@@ -4,10 +4,11 @@ import { render } from 'astro:content'
 import { TOC } from 'astro-pure/components/pages'
 import { FormattedDate } from 'astro-pure/user'
 import Appearances from '../components/Appearances.astro'
-import EntryList from '../components/EntryList.astro'
-import EntryTags from '../components/EntryTags.astro'
-import ProjectGallery from '../components/ProjectGallery.astro'
+import EntryList from '../components/EntryList.tsx'
+import EntryTags from '../components/EntryTags.tsx'
+import ProjectGallery from '../components/ProjectGallery.tsx'
 import SoundCloudTracks from '../components/SoundCloudTracks.astro'
+import RecentlyPlayed from '../components/RecentlyPlayed.astro'
 import { archivePath, archives, entries, entryPath, pageSize, routeParam } from '../content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import ContentLayout from '../layouts/ContentLayout.astro'
@@ -54,21 +55,44 @@ const archiveEntries = archive && (isProjectArchive
     <Content />
   </ProjectLayout>
 )}
-{entry && Content && !entry.id.startsWith('project/') && (
+{entry && Content && entryPath(entry) === '/appearances/' && (
+  <BaseLayout {meta}>
+    <main data-pagefind-body class="mt-6">
+      <h1 class="mb-4 text-3xl font-medium">{title}</h1>
+      <div class="mb-8 max-w-prose text-muted-foreground"><Content /></div>
+      <Appearances />
+    </main>
+  </BaseLayout>
+)}
+{entry && Content && !entry.id.startsWith('project/') && entryPath(entry) !== '/appearances/' && (
+  entryPath(entry) === '/music/' ? (
+    <BaseLayout {meta}>
+      <main data-pagefind-body class="mt-6">
+        <h1 class="mb-4 text-3xl font-medium">{title}</h1>
+        {entry.data.description && <p class="mb-8 max-w-prose text-muted-foreground">{entry.data.description}</p>}
+        {!!entry.data.soundcloud?.length && <SoundCloudTracks tracks={entry.data.soundcloud} />}
+        {!!entry.data.oldSoundcloud?.length && (
+          <section class="border-t pt-6" aria-labelledby="old-stuff">
+            <h2 id="old-stuff" class="mb-3 text-xl font-medium">Old stuff</h2>
+            <SoundCloudTracks tracks={entry.data.oldSoundcloud} compact />
+          </section>
+        )}
+        <div class="prose text-base"><Content /></div>
+        <RecentlyPlayed />
+      </main>
+    </BaseLayout>
+  ) : (
   <ContentLayout {meta} back={entry.id.startsWith('blog/') ? '/blog/' : '/'}>
     <Fragment slot="header">
       <h1 class="text-3xl font-medium mb-5">{title}</h1>
-      {entryPath(entry) === '/music/' && entry.data.description && (
-        <p class="max-w-prose text-muted-foreground">{entry.data.description}</p>
-      )}
       {entry.data.date && <FormattedDate class="text-sm text-muted-foreground" date={entry.data.date} />}
     </Fragment>
     {rendered?.headings.length ? <TOC headings={rendered.headings} slot="sidebar" /> : null}
     {entry.data.soundcloud?.length ? <SoundCloudTracks tracks={entry.data.soundcloud} /> : null}
     <Content />
-    {entryPath(entry) === '/appearances/' && <Appearances />}
     <EntryTags {tags} />
   </ContentLayout>
+  )
 )}
 {archive && (
   <BaseLayout {meta}>

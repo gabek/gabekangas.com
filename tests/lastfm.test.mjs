@@ -22,6 +22,14 @@ test('reads up to nine distinct RSS plays and decodes artist names and cover art
   assert.equal(tracks[1].art, undefined)
 })
 
+test('decodes numeric character references in Last.fm track titles', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(
+    `<rss xmlns:lfm="https://www.last.fm/api"><channel>${track('Me, I&#39;m Not')}${track('It&#x2019;s Late')}</channel></rss>`
+  ))
+  const tracks = await getRecentTracks()
+  assert.deepEqual(tracks.map(({ name }) => name), ["Me, I'm Not", 'It’s Late'])
+})
+
 test('an unavailable or malformed feed leaves the section empty', async (t) => {
   t.mock.method(console, 'warn', () => {})
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 503 }))
