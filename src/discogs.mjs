@@ -12,6 +12,7 @@ const itemSchema = z.object({
     title: z.string().min(1),
     year: z.number().optional(),
     cover_image: z.string().startsWith('https://').optional().catch(undefined),
+    thumb: z.string().startsWith('https://').optional().catch(undefined),
     artists: z.array(z.object({ name: z.string() })).default([])
   })
 })
@@ -25,13 +26,14 @@ export function toRecords(items, limit = 12) {
     })
     .sort((a, b) => b.date_added.localeCompare(a.date_added))
     .slice(0, limit)
-    .map(({ id, basic_information: { title, year, cover_image, artists } }) => ({
+    .map(({ id, basic_information: { title, year, cover_image, thumb, artists } }) => ({
       title,
       // Discogs numbers same-named artists, e.g. "Ministry (2)".
       artist: artists.map(({ name }) => name.replace(/ \(\d+\)$/, '')).join(', '),
       year: year || undefined,
       // The placeholder shown for releases without art is not worth a tile.
       cover: cover_image && !cover_image.includes('spacer.gif') ? cover_image : undefined,
+      thumb: thumb && !thumb.includes('spacer.gif') ? thumb : undefined,
       url: `https://www.discogs.com/release/${id}`
     }))
 }

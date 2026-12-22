@@ -38,12 +38,56 @@ test('an unavailable or malformed feed leaves the section empty', async (t) => {
   assert.deepEqual(await getRecentTracks(), [])
 })
 
-test('toTopArtists keeps ranked artists with play counts and drops malformed rows', async () => {
+test('toTopArtists keeps artists in rank order and drops malformed rows', async () => {
   const { toTopArtists } = await import('../src/lastfm.mjs')
   assert.deepEqual(toTopArtists({ topartists: { artist: [
     { name: 'Nine Inch Nails', playcount: '412', url: 'https://www.last.fm/music/Nine+Inch+Nails' },
-    { name: 'No plays', playcount: '0', url: 'https://www.last.fm/music/x' },
     { name: 'Elsewhere', playcount: '3', url: 'https://example.com/' }
-  ] } }), [{ name: 'Nine Inch Nails', plays: 412, url: 'https://www.last.fm/music/Nine+Inch+Nails' }])
+  ] } }), [{ name: 'Nine Inch Nails', url: 'https://www.last.fm/music/Nine+Inch+Nails' }])
   assert.deepEqual(toTopArtists({ error: 10 }), [])
+})
+
+test('findArtistPhoto tells same-named artists apart by album', async () => {
+  const { findArtistPhoto } = await import('../src/deezer.mjs')
+  const photo = (id) => `https://cdn-images.dzcdn.net/images/artist/${id}/250x250-000000-80-0-0.jpg`
+  const result = (title, name, id) => ({ title, artist: { name, picture_medium: photo(id) } })
+  const payload = { data: [
+    result('Blue Sky', 'Iris', 'aaa'), result('Wrath', 'Someone Else', 'bbb'), result('Wrath (Deluxe Edition)', 'IRIS', 'ccc')
+  ] }
+  assert.equal(findArtistPhoto(payload, 'Iris', 'Wrath'), photo('ccc'))
+  assert.equal(findArtistPhoto(payload, 'Iris', 'Radiant'), undefined)
+  assert.equal(findArtistPhoto({ data: [result('Wrath', 'Iris', '')] }, 'Iris', 'Wrath'), undefined)
+  assert.equal(findArtistPhoto({ error: {} }, 'Iris', 'Wrath'), undefined)
+})
+
+test('findTrack prefers the exact version of a song and ignores punctuation', async () => {
+  const { findTrack } = await import('../src/deezer.mjs')
+  const preview = (id) => `https://cdnt-preview.dzcdn.net/api/1/${id}.mp3?hdnea=x`
+  const result = (title, name, id) => ({ title, artist: { name }, preview: id && preview(id) })
+  const payload = { data: [
+    result('Me, I’m Not (Remix)', 'Nine Inch Nails', 'remix'), result("Me, I'm Not", 'A Cover Band', 'cover'),
+    result("Me, I'm Not", 'Nine Inch Nails', 'original'), result('A Day In The Life (Remastered 2009)', 'The Beatles', 'day'),
+    result('Silent', 'Nine Inch Nails', '')
+  ] }
+  assert.equal(findTrack(payload, 'Nine Inch Nails', "Me, I'm Not").preview, preview('original'))
+  assert.equal(findTrack(payload, 'Nine Inch Nails', "Me, I'm Not (Live)").preview, preview('remix'))
+  assert.equal(findTrack(payload, 'The Beatles', 'A Day in the Life - Remastered 2009').preview, preview('day'))
+  assert.equal(findTrack(payload, 'Nine Inch Nails', 'Silent').preview, undefined)
+  assert.deepEqual(findTrack(undefined, 'Nine Inch Nails', 'Silent'), { photo: undefined, cover: undefined, preview: undefined })
+})
+
+test('albums resolve to their own tracks, leaving out those without a clip', async () => {
+  const { albumTracksUrl, toAlbumTracks } = await import('../src/deezer.mjs')
+  const albums = { data: [
+    { id: 1, title: 'Year Zero', artist: { name: 'A Tribute Band' } },
+    { id: 2, title: 'Year Zero (Deluxe)', artist: { name: 'Nine Inch Nails' } }
+  ] }
+  assert.equal(albumTracksUrl(albums, 'Nine Inch Nails', 'Year Zero'), 'https://api.deezer.com/album/2/tracks?limit=100')
+  assert.equal(albumTracksUrl(albums, 'Nine Inch Nails', 'The Fragile'), undefined)
+  const preview = 'https://cdnt-preview.dzcdn.net/api/1/a.mp3?hdnea=x'
+  assert.deepEqual(toAlbumTracks({ data: [
+    { title: 'Survivalism', link: 'https://www.deezer.com/track/3', preview },
+    { title: 'No clip', link: 'https://www.deezer.com/track/4', preview: '' }
+  ] }), [{ name: 'Survivalism', url: 'https://www.deezer.com/track/3', preview }])
+  assert.deepEqual(toAlbumTracks({ error: {} }), [])
 })

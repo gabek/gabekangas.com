@@ -1,5 +1,6 @@
 ---
 import { embedUrl } from '../soundcloud'
+import ArtPlayButton from './ArtPlayButton.astro'
 
 interface Props {
   tracks: { title: string; url: string; artwork?: string }[]
@@ -12,10 +13,8 @@ const { tracks, compact = false } = Astro.props
   {tracks.map(({ title, url, artwork }) => (
     <li data-soundcloud-track data-title={title} data-url={url}>
       <div class="cover">
-        <img class="artwork" src={artwork} alt="" width="500" height="500" hidden={!artwork} />
-        <button type="button" aria-label={`Play ${title}`}>
-          <span class="play-icon" aria-hidden="true"></span>
-        </button>
+        <img data-fallback class="artwork" src={artwork} alt="" width="500" height="500" hidden={!artwork} />
+        <ArtPlayButton label={`Play ${title}`} />
       </div>
       <div class="track-info">
         <a href={url}>{title}</a>
@@ -57,7 +56,7 @@ const { tracks, compact = false } = Astro.props
   .compact > li + li { border-top: 1px solid hsl(var(--border)); }
   .compact .cover { grid-row: span 2; align-self: start; }
   .compact .track-info { margin-top: 0; }
-  .compact .play-icon { inset: 0; margin: auto; }
+  .compact :global(.play-icon) { inset: 0; margin: auto; }
   .cover {
     position: relative;
     aspect-ratio: 1;
@@ -75,18 +74,6 @@ const { tracks, compact = false } = Astro.props
     overflow-wrap: anywhere;
     white-space: pre-line;
   }
-  button {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    border-radius: inherit;
-    cursor: pointer;
-  }
-  button:hover .play-icon, button:focus-visible .play-icon {
-    background: hsl(var(--primary));
-    color: hsl(var(--background));
-  }
-  button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
   .artwork {
     width: 100%;
     height: 100%;
@@ -95,35 +82,11 @@ const { tracks, compact = false } = Astro.props
     border-radius: inherit;
   }
   .artwork[hidden] { display: none; }
-  .play-icon {
-    position: absolute;
-    right: .5rem;
-    bottom: .5rem;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: #141414ed;
-    color: #fff;
-  }
-  .play-icon::before {
-    content: '';
-    border-block: .3125rem solid transparent;
-    border-inline-start: .5rem solid currentColor;
-    margin-inline-start: .125rem;
-  }
-  button[data-playing] .play-icon::before {
-    width: .5rem;
-    height: .625rem;
-    margin: 0;
-    border: 0;
-    border-inline: .1875rem solid currentColor;
-  }
 </style>
 
 <script>
-  import { PLAY_EVENT, STATE_EVENT, playback, soundCloud } from '../soundcloud'
+  import { placeholder } from '../placeholder'
+  import { PLAY_EVENT, STATE_EVENT, headingAbove, playback, soundCloud } from '../soundcloud'
 
   const rows = () => document.querySelectorAll<HTMLElement>('[data-soundcloud-track]')
 
@@ -139,7 +102,8 @@ const { tracks, compact = false } = Astro.props
   const track = (row: HTMLElement) => ({
     url: row.dataset.url!,
     title: row.dataset.title!,
-    artwork: row.querySelector('img')!.getAttribute('src') ?? undefined
+    artwork: row.querySelector('img')!.getAttribute('src') ?? undefined,
+    list: headingAbove(row)
   })
 
   function setUp(row: HTMLElement) {
@@ -147,7 +111,6 @@ const { tracks, compact = false } = Astro.props
     const description = row.querySelector<HTMLParagraphElement>('.track-description')!
     const frame = row.querySelector<HTMLIFrameElement>('iframe')!
     artwork.addEventListener('load', () => { artwork.hidden = false })
-    artwork.addEventListener('error', () => { artwork.hidden = true })
     row.querySelector('button')!.addEventListener('click', () => {
       // The whole page's tracks ride along so the player can step through them.
       const detail = { track: track(row), queue: [...rows()].map(track) }
@@ -159,7 +122,7 @@ const { tracks, compact = false } = Astro.props
       const widget = createWidget(frame)
       widget.bind(createWidget.Events.READY, () => {
         widget.getCurrentSound((sound) => {
-          if (!artwork.hasAttribute('src') && sound?.artwork_url) artwork.src = sound.artwork_url
+          if (!artwork.hasAttribute('src')) artwork.src = sound?.artwork_url ?? placeholder
           const notes = sound?.description?.trim()
           if (notes) {
             description.textContent = notes

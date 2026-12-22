@@ -1,6 +1,7 @@
 ---
 import AshburyShows from "../components/AshburyShows.astro";
 import DrumMachine from "../components/DrumMachine.tsx";
+import NowPlaying from "../components/NowPlaying.astro";
 import ProfileLinks from "../components/ProfileLinks.tsx";
 import RecentlyPlayed from "../components/RecentlyPlayed.astro";
 import RecentlyWatched from "../components/RecentlyWatched.astro";
@@ -172,6 +173,7 @@ const projects = [
     </div>
 
     <div class="home-col">
+      <NowPlaying />
       <AshburyShows />
       <RecentlyPlayed limit={6} />
 
@@ -326,6 +328,7 @@ const projects = [
     .home-col > section[aria-labelledby="elsewhere"] {
       order: 6;
     }
+    .home-col > section[aria-labelledby="now-playing"],
     .home-col > section[aria-labelledby="shows"] {
       order: 8;
     }

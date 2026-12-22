@@ -5,7 +5,7 @@
 
 <template id="site-player-template">
   <div id="site-player" role="region" aria-label="Music player" hidden>
-    <img class="sp-art" alt="" width="44" height="44" hidden />
+    <img data-fallback class="sp-art" alt="" width="44" height="44" />
     <button type="button" class="sp-step sp-prev" aria-label="Previous track">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h2v10H3zM14 3v10L6 8z" /></svg>
     </button>
@@ -16,6 +16,7 @@
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 3h2v10h-2zM2 3v10l8-5z" /></svg>
     </button>
     <div class="sp-main">
+      <span class="sp-list" hidden></span>
       <a class="sp-title" href="/music/"></a>
       <div class="sp-seek">
         <input type="range" min="0" value="0" aria-label="Seek" />
@@ -51,7 +52,7 @@
   }
   #site-player[hidden],
   #site-player [hidden] { display: none; }
-  .has-site-player body { padding-bottom: 5rem; }
+  .has-site-player body { padding-bottom: 6rem; }
   #site-player .sp-art {
     width: 2.75rem;
     height: 2.75rem;
@@ -101,6 +102,15 @@
     text-overflow: ellipsis;
     text-underline-offset: 3px;
   }
+  #site-player .sp-list {
+    display: block;
+    overflow: hidden;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   #site-player .sp-title:hover { text-decoration: underline; }
   #site-player .sp-seek { display: flex; align-items: center; gap: 0.5rem; }
   #site-player input {
@@ -118,6 +128,7 @@
 </style>
 
 <script>
+  import { placeholder } from '../placeholder'
   import { PLAY_EVENT, STATE_EVENT, embedUrl, playback, soundCloud, type Track, type Widget } from '../soundcloud'
 
   const template = document.querySelector<HTMLTemplateElement>('#site-player-template')!
@@ -126,13 +137,20 @@
   const bar = document.querySelector<HTMLElement>('#site-player')!
   const art = bar.querySelector<HTMLImageElement>('.sp-art')!
   const toggle = bar.querySelector<HTMLButtonElement>('.sp-toggle')!
-  const title = bar.querySelector<HTMLElement>('.sp-title')!
+  const title = bar.querySelector<HTMLAnchorElement>('.sp-title')!
+  const list = bar.querySelector<HTMLElement>('.sp-list')!
   const slider = bar.querySelector<HTMLInputElement>('input')!
   const time = bar.querySelector<HTMLElement>('.sp-time')!
   const frame = bar.querySelector<HTMLIFrameElement>('iframe')!
   const previous = bar.querySelector<HTMLButtonElement>('.sp-prev')!
   const next = bar.querySelector<HTMLButtonElement>('.sp-next')!
   let widget: Widget | undefined
+  // Plays tracks that come with a clip; SoundCloud's widget plays the rest. Only one is in use at a time.
+  const audio = new Audio()
+  let usingClip = false
+  // Phones only let audio start from a tap. Playing this during the tap keeps the right to play
+  // a clip whose address is still being looked up.
+  const silence = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA=='
   let duration = 0
   // The tracks on the page playback started from, in page order.
   let queue: Track[] = []
@@ -161,21 +179,40 @@
     document.dispatchEvent(new CustomEvent(STATE_EVENT))
   }
 
+  function setDuration(seconds: number) {
+    duration = Math.max(0, Math.floor(seconds))
+    slider.max = String(duration)
+    showProgress(slider.valueAsNumber)
+  }
+
   function readDuration() {
-    widget?.getDuration((milliseconds) => {
-      duration = Math.max(0, Math.floor(milliseconds / 1000))
-      slider.max = String(duration)
-      showProgress(slider.valueAsNumber)
+    widget?.getDuration((milliseconds) => { if (!usingClip) setDuration(milliseconds / 1000) })
+  }
+
+  function toggleCurrent() {
+    if (!usingClip) widget?.toggle()
+    else if (audio.paused) playClip()
+    else audio.pause()
+  }
+
+  function playClip() {
+    audio.play().catch((error: DOMException) => {
+      // Being paused or replaced before it starts is not a failure.
+      if (usingClip && error.name !== 'AbortError') setState('', false)
     })
   }
 
-  async function play({ url, title: name, artwork }: Track, tracks?: Track[]) {
+  async function play({ url, title: name, artwork, clip, list: from = '', page = '/music/' }: Track, tracks?: Track[]) {
     if (tracks) queue = tracks
-    if (url === playback.url) return widget?.toggle()
+    if (url === playback.url) return toggleCurrent()
 
+    usingClip = !!clip
+    audio.pause()
     title.textContent = name
-    art.hidden = !artwork
-    if (artwork) art.src = artwork
+    title.href = page
+    list.textContent = from
+    list.hidden = !from
+    art.src = artwork ?? placeholder
     duration = 0
     slider.value = '0'
     showProgress(0)
@@ -183,6 +220,22 @@
     previous.disabled = !neighbour(-1)
     next.disabled = !neighbour(1)
 
+    if (clip) {
+      widget?.pause()
+      if (typeof clip === 'string') {
+        audio.src = clip
+        return playClip()
+      }
+      audio.src = silence
+      audio.play().catch(() => {})
+      setState(url, true)
+      const found = await clip()
+      // Something else may have been picked in the meantime, or the player closed.
+      if (playback.url !== url) return
+      if (!found) return setState('', false)
+      audio.src = found
+      return playClip()
+    }
     if (widget) return widget.load(url, { auto_play: true })
 
     frame.src = embedUrl(url, true)
@@ -190,30 +243,46 @@
     const events = createWidget.Events
     widget = createWidget(frame)
     widget.bind(events.READY, () => {
+      if (usingClip) return
       readDuration()
       widget!.getCurrentSound((sound) => {
-        if (art.hidden && sound?.artwork_url) {
-          art.src = sound.artwork_url
-          art.hidden = false
-        }
+        if (!artwork && sound?.artwork_url) art.src = sound.artwork_url
       })
     })
     widget.bind(events.PLAY, () => {
+      // It may only finish loading after a clip has taken over.
+      if (usingClip) return widget!.pause()
       setState(playback.url, true)
       readDuration()
     })
-    widget.bind(events.PAUSE, () => setState(playback.url, false))
+    widget.bind(events.PAUSE, () => { if (!usingClip) setState(playback.url, false) })
     widget.bind(events.FINISH, () => {
+      if (usingClip) return
       const following = neighbour(1)
       if (following) return void play(following)
       setState(playback.url, false)
       showProgress(0)
     })
     widget.bind(events.PLAY_PROGRESS, ({ currentPosition }) => {
-      if (duration && !slider.matches(':active')) showProgress(Math.floor(currentPosition / 1000))
+      if (!usingClip && duration && !slider.matches(':active')) showProgress(Math.floor(currentPosition / 1000))
     })
-    widget.bind(events.ERROR, () => setState('', false))
+    widget.bind(events.ERROR, () => { if (!usingClip) setState('', false) })
   }
+
+  const clipIsOn = () => usingClip && audio.src !== silence
+  audio.addEventListener('play', () => { if (clipIsOn()) setState(playback.url, true) })
+  // Also fires when another track takes over, by which time the clip's state no longer matters.
+  audio.addEventListener('pause', () => { if (clipIsOn()) setState(playback.url, false) })
+  audio.addEventListener('loadedmetadata', () => { if (clipIsOn()) setDuration(audio.duration) })
+  audio.addEventListener('timeupdate', () => {
+    if (clipIsOn() && !slider.matches(':active')) showProgress(Math.floor(audio.currentTime))
+  })
+  audio.addEventListener('ended', () => {
+    if (!clipIsOn()) return
+    const following = neighbour(1)
+    if (following) void play(following)
+    else showProgress(0)
+  })
 
   document.addEventListener(PLAY_EVENT, (event) => {
     const { track, queue: tracks } = (event as CustomEvent<{ track: Track; queue: Track[] }>).detail
@@ -221,13 +290,15 @@
   })
   previous.addEventListener('click', () => { const track = neighbour(-1); if (track) void play(track) })
   next.addEventListener('click', () => { const track = neighbour(1); if (track) void play(track) })
-  toggle.addEventListener('click', () => widget?.toggle())
+  toggle.addEventListener('click', toggleCurrent)
   slider.addEventListener('change', () => {
-    widget?.seekTo(slider.valueAsNumber * 1000)
+    if (usingClip) audio.currentTime = slider.valueAsNumber
+    else widget?.seekTo(slider.valueAsNumber * 1000)
     showProgress(slider.valueAsNumber)
   })
   bar.querySelector('.sp-close')!.addEventListener('click', () => {
     widget?.pause()
+    audio.pause()
     setState('', false)
   })
   document.addEventListener('astro:after-swap', () => {

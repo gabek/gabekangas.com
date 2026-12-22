@@ -1,32 +1,35 @@
 ---
 import AshburyShows from '../components/AshburyShows.astro'
+import NowPlaying from '../components/NowPlaying.astro'
+import PreviewArt from '../components/PreviewArt.astro'
 import RecentlyPlayed from '../components/RecentlyPlayed.astro'
 import RecordCrate from '../components/RecordCrate.tsx'
 import { getRecords } from '../discogs.mjs'
 import { getTopArtists } from '../lastfm.mjs'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { placeholder } from '../placeholder'
 
 const { collection, wants } = await getRecords()
 const topArtists = await getTopArtists()
 const hasRecords = collection.length + wants.length > 0
-const meta = { title: 'Listening', description: 'What Gabe has been playing, seeing live and buying on vinyl lately.' }
+const meta = { title: 'Lately', description: 'What Gabe has been playing, seeing live and buying on vinyl lately.' }
 ---
 
 <BaseLayout {meta}>
-  <main class="listening mt-6">
-    <h1 class="mb-4 text-3xl font-medium">Listening</h1>
-    <p class="mb-6 max-w-prose text-muted-foreground">What I've been playing, seeing live and buying lately. It all updates itself.</p>
-    <div class="listening-grid">
+  <main class="mt-6">
+    <h1 class="mb-4 text-3xl font-medium">Lately</h1>
+    <p class="mb-6 max-w-prose text-muted-foreground">What Gabe has been playing, seeing live and buying. It all updates itself.</p>
+    <div class="lately-grid">
+    <NowPlaying large />
     <RecentlyPlayed />
     {topArtists.length > 0 && (
       <section aria-labelledby="most-played" class="border-t pt-7 pb-10">
-        <h2 id="most-played" class="mb-4 text-xl font-medium">Most played this past year</h2>
-        <ol class="grid gap-y-2">
-          {topArtists.map(({ name, plays, url }, index) => (
-            <li class="relative flex items-baseline gap-3 border-b border-border pb-2">
-              <span class="w-5 text-sm text-muted-foreground tabular-nums">{index + 1}</span>
-              <a href={url} class="item-link min-w-0 flex-1 underline-offset-4 hover:underline focus-visible:underline">{name}</a>
-              <span class="text-sm text-muted-foreground tabular-nums">{plays.toLocaleString('en-US')} plays</span>
+        <h2 id="most-played" class="mb-4 text-xl font-medium">Gabe's most played this past year</h2>
+        <ol class="grid grid-cols-2 gap-x-4 gap-y-3">
+          {topArtists.map(({ name, url, photo, song }) => (
+            <li class="relative flex min-w-0 items-center gap-3">
+              <PreviewArt artist={name} art={photo} {song} />
+              <a href={url} class="item-link min-w-0 break-words underline-offset-4 hover:underline focus-visible:underline">{name}</a>
             </li>
           ))}
         </ol>
@@ -34,17 +37,19 @@ const meta = { title: 'Listening', description: 'What Gabe has been playing, see
     )}
     {collection.length > 0 && (
       <section aria-labelledby="records" class="border-t pt-7 pb-10">
-        <h2 id="records" class="text-xl font-medium">My record crate</h2>
+        <h2 id="records" class="text-xl font-medium">Gabe's record crate</h2>
+        <p class="mt-1 text-sm text-muted-foreground">The physical records in Gabe's collection, newest first.</p>
         <RecordCrate label="Record collection, newest first" records={collection} client:visible />
       </section>
     )}
+    <AshburyShows all />
     {wants.length > 0 && (
       <section aria-labelledby="records-wanted" class="border-t pt-7 pb-10">
-        <h2 id="records-wanted" class="mb-4 text-xl font-medium">Recently added to my wishlist</h2>
-        <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4">
-          {wants.map(({ title, artist, year, cover, url }) => (
+        <h2 id="records-wanted" class="mb-4 text-xl font-medium">Recently added to Gabe's wishlist</h2>
+        <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          {wants.map(({ title, artist, cover, url }) => (
             <li class="relative min-w-0">
-              {cover && <img src={cover} alt="" width="150" height="150" loading="lazy" referrerpolicy="no-referrer" class="mb-2 aspect-square w-full rounded-md object-cover" />}
+              <img data-fallback src={cover ?? placeholder} alt="" width="150" height="150" loading="lazy" referrerpolicy="no-referrer" class="mb-2 aspect-square w-full rounded-md object-cover" />
               <a href={url} class="item-link line-clamp-2 text-sm underline-offset-4 hover:underline focus-visible:underline">{title}</a>
               <p class="truncate text-sm text-muted-foreground">{artist}</p>
             </li>
@@ -52,7 +57,6 @@ const meta = { title: 'Listening', description: 'What Gabe has been playing, see
         </ul>
       </section>
     )}
-    <AshburyShows all />
     </div>
     <p class="mt-6 text-sm text-muted-foreground">
       From <a class="underline underline-offset-4" href="https://www.last.fm/user/Gabek">Last.fm</a>{hasRecords ? ',' : ' and'}
@@ -62,13 +66,13 @@ const meta = { title: 'Listening', description: 'What Gabe has been playing, see
 </BaseLayout>
 
 <style is:global>
-  /* Tiles like the home page's, but fewer and larger: two uneven rows, then shows across the full width. */
-  .listening-grid {
+  /* Tiles like the home page's, but fewer and larger: two uneven rows, then the wishlist across the full width. */
+  .lately-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
-  .listening-grid > section {
+  .lately-grid > section {
     min-width: 0;
     margin: 0;
     padding: 1.25rem;
@@ -76,24 +80,24 @@ const meta = { title: 'Listening', description: 'What Gabe has been playing, see
     border-radius: 0.75rem;
     background: hsl(var(--muted) / 0.12);
   }
-  .listening-grid .item-link::after {
+  .lately-grid .item-link::after {
     content: '';
     position: absolute;
     inset: 0;
   }
   @media (min-width: 64rem) {
-    .listening-grid {
+    .lately-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .listening-grid > section {
+    .lately-grid > section {
       grid-column: 1 / -1;
     }
-    .listening-grid > section[aria-labelledby='recently-played'],
-    .listening-grid > section[aria-labelledby='records'] {
+    .lately-grid > section[aria-labelledby='recently-played'],
+    .lately-grid > section[aria-labelledby='records'] {
       grid-column: span 7;
     }
-    .listening-grid > section[aria-labelledby='most-played'],
-    .listening-grid > section[aria-labelledby='records-wanted'] {
+    .lately-grid > section[aria-labelledby='most-played'],
+    .lately-grid > section[aria-labelledby='shows'] {
       grid-column: span 5;
     }
   }

@@ -68,3 +68,34 @@ a {
 header-component a[href='/search'] {
   display: none;
 }
+
+/* The round play/pause mark on artwork, inside a button that gets data-playing while its track is on. */
+.play-icon {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #141414ed;
+  color: #fff;
+}
+.play-icon::before {
+  content: '';
+  border-block: .3125rem solid transparent;
+  border-inline-start: .5rem solid currentColor;
+  margin-inline-start: .125rem;
+}
+button[data-playing] .play-icon::before {
+  width: .5rem;
+  height: .625rem;
+  margin: 0;
+  border: 0;
+  border-inline: .1875rem solid currentColor;
+}
+button:hover .play-icon, button:focus-visible .play-icon {
+  background: hsl(var(--primary));
+  color: hsl(var(--background));
+}

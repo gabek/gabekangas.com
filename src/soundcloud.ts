@@ -17,7 +17,18 @@ export type WidgetFactory = ((frame: HTMLIFrameElement) => Widget) & {
   Events: Record<'READY' | 'PLAY' | 'PAUSE' | 'FINISH' | 'PLAY_PROGRESS' | 'ERROR', string>
 }
 
-export interface Track { url: string; title: string; artwork?: string }
+export interface Track {
+  /** Identifies the track, and is its SoundCloud address unless there is a clip. */
+  url: string
+  title: string
+  artwork?: string
+  /** An audio file to play instead of SoundCloud, or how to find its address when it is time to play. */
+  clip?: string | (() => Promise<string | undefined>)
+  /** What the track is playing from, such as a record or "Recently played". */
+  list?: string
+  /** The page the player's title links to; the Music page unless given. */
+  page?: string
+}
 
 /** What the site player is doing now; track lists read it to mark the playing row. */
 export const playback = { url: '', playing: false }
@@ -42,4 +53,11 @@ export function soundCloud() {
     script.addEventListener('error', () => reject(new Error('SoundCloud player API did not load')))
     document.head.append(script)
   })
+}
+
+/** The heading a track is listed under, for the player to show: the last one before it on the page. */
+export function headingAbove(element: Element) {
+  const above = [...document.querySelectorAll('main h1, main h2, main h3')].filter((heading) =>
+    heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)
+  return above.at(-1)?.textContent?.trim()
 }

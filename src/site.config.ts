@@ -32,7 +32,7 @@ const theme: ThemeUserConfig = {
       { title: 'Blog', link: '/blog/' },
       { title: 'Projects', link: '/project/' },
       { title: 'Music', link: '/music/' },
-      { title: 'Listening', link: '/listening/' },
+      { title: 'Lately', link: '/lately/' },
       { title: 'Media', link: '/appearances/' },
       { title: 'About', link: '/about/' }
     ]

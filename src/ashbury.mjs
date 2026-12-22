@@ -13,7 +13,7 @@ const showSchema = z.object({
   content_text: z.string(),
   image: z.string().startsWith(origin).optional().catch(undefined),
   url: z.string().startsWith(origin).optional().catch(undefined),
-  _ashbury: z.object({ event_date: z.iso.date(), event_time: z.string().nullish() })
+  _ashbury: z.object({ artist_name: z.string().nullish(), event_date: z.iso.date(), event_time: z.string().nullish() })
 })
 
 /** @param {'history' | 'upcoming'} feed */

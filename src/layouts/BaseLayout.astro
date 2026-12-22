@@ -50,6 +50,29 @@ const {
     </div>
     <SitePlayer />
 
+    <script>
+      import { placeholder } from '@/placeholder'
+
+      function replaceIfBroken(image: HTMLImageElement) {
+        if (!('fallback' in image.dataset)) return
+        const fallback = image.dataset.fallback || placeholder
+        // If the named one fails as well, the usual placeholder is next.
+        image.dataset.fallback = ''
+        if (!image.src.endsWith(fallback)) image.src = fallback
+      }
+
+      // Error events do not bubble, but they can be caught on the way down.
+      document.addEventListener('error', ({ target }) => {
+        if (target instanceof HTMLImageElement) replaceIfBroken(target)
+      }, true)
+      // Images may already have failed before this script ran.
+      document.addEventListener('astro:page-load', () => {
+        for (const image of document.querySelectorAll<HTMLImageElement>('img[data-fallback][src]')) {
+          if (image.complete && image.naturalWidth === 0) replaceIfBroken(image)
+        }
+      })
+    </script>
+
     {/* Set highlight color */}
     <style define:vars={{ highlightColor }}>
       :global(.highlight) {
