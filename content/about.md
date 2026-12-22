@@ -13,7 +13,8 @@ categories:
 tags:
   - "bio"
 ---
-Gabe Kangas is a founder, full-stack client engineer and developer of products across multiple platforms with a history in media technology companies.
+
+Gabe Kangas is a founder, open-source maintainer, full-stack client engineer and product engineer across multiple platforms with a history in media technology companies.
 
 Gabe is currently focused on [Owncast](https://owncast.online), a self-hosted, open source live streaming and chat server allowing people to build their own live streaming sites without handing control over to the large social media companies.
 
@@ -27,9 +28,10 @@ In 2017 Gabe built Longtail Music out of his own passion for the deep world of m
 
 ## Career
 
-- **2020–present · [Owncast](https://owncast.online)**, founder and maintainer. An open-source live video streaming platform.
-- **2023–2026 · Keepsafe**, iOS team lead, then staff software engineer.
-- **2020–2023 · Software consultant** for clients including MasterClass and Rally, across iOS, Android and Roku.
-- **2017–2020 · Philo**, senior software engineer. Mobile and TV apps for a live TV streaming service, from before launch.
-- **2016 · Knit**, senior software engineer. The iOS app for a new credit card company.
-- **2014–2015 · Rdio**, senior software engineer. The iOS and Android apps, and lead for Rdio Live. Acquired by Pandora in December 2015.
+- **2026-present · VSCO**, building software for creative professionals.
+- **2020–present · [Owncast](https://owncast.online)**, founder and maintainer for the open-source live video streaming platform.
+- **2023–2026 · Keepsafe**, iOS Lead, Staff Software Engineer.
+- **2020–2023 · Software consultant** for clients including MasterClass and Rally.
+- **2017–2020 · Philo**, Mobile and TV apps for the live TV streaming service.
+- **2016 · Knit**, Worked on a new credit card company.
+- **2014–2015 · Rdio**, iOS and Android apps, and core audio playback.
