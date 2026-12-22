@@ -147,13 +147,12 @@ const projects = [
 
       <ProfileLinks />
 
-      <PhotoTile file="gabe-dj.webp" order={11} />
+      <PhotoTile file="gabe-next.webp" order={9} />
     </div>
 
     <div class="home-col">
       <NowPlaying />
       <AshburyShows />
-      <RecentlyPlayed limit={6} />
 
       {(workingOn.length > 0 || releases.length > 0) && (
         <section
@@ -211,7 +210,9 @@ const projects = [
 
       <RecentlyWatched />
 
-      <PhotoTile file="gabe-next.webp" order={9} />
+      <PhotoTile file="gabe-dj.webp" order={11} />
+
+      <RecentlyPlayed limit={6} />
     </div>
     <div class="home-col home-full">
       <DrumMachine client:visible />
