@@ -20,7 +20,6 @@ export default defineConfig({
       }]
     }
   },
-  // Astro Pure links to Search and Pagefind results without trailing slashes.
   trailingSlash: 'ignore',
   integrations: [
     AstroPure(config),

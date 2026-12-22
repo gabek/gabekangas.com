@@ -27,6 +27,34 @@ export function entryPath({ id, data }: Entry) {
   return `/${name}/`
 }
 
+/** Projects are active when featured unless their frontmatter says otherwise. */
+export const projectStatus = ({ data }: Entry) => data.projectStatus ?? (data.featured !== undefined ? 'active' : 'retired')
+
+/** Plain-text summary for link previews: the entry's description, else the start of its body. */
+export function entrySummary({ data, body }: Entry) {
+  if (data.description) return data.description
+  const text = (body ?? '')
+    .replace(/```[\s\S]*?```|<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\\(.)/g, '$1')
+    .replace(/[#>*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (!text) return undefined
+  return text.length <= 160 ? text : `${text.slice(0, 160).replace(/\s+\S*$/, '')}…`
+}
+
+/** Image for link previews: a project's video poster, else the first image in the body. */
+export function entryImage({ data, body }: Entry) {
+  for (const item of data.projectMedia ?? []) {
+    if (item.kind === 'video' && item.poster) return item.poster
+  }
+  const image = body?.match(/!\[[^\]]*\]\((\/[^)\s]+|https:\/\/[^)\s]+)/)?.[1] ??
+    body?.match(/<img[^>]+src=["'](\/[^"']+|https:\/\/[^"']+)["']/)?.[1]
+  // Some preview crawlers (LinkedIn among them) don't render WebP or GIF; those pages get the site card.
+  return image && !/\.(webp|gif)$/i.test(image) ? image : undefined
+}
+
 export type Archive = {
   path: string
   title: string

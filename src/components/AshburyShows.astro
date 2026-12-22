@@ -1,7 +1,11 @@
 ---
 import { getShows } from '../ashbury.mjs'
 
-const { next, recent } = await getShows()
+interface Props { all?: boolean }
+const { all = false } = Astro.props
+const shows = await getShows()
+const next = shows.next
+const recent = all ? shows.history : shows.recent
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const formatDate = (date: string) => dateFormat.format(new Date(date))
 ---
@@ -9,7 +13,7 @@ const formatDate = (date: string) => dateFormat.format(new Date(date))
 {(next || recent.length > 0) && (
   <section aria-labelledby="shows" class="border-t pt-7 pb-10">
     <h2 id="shows" class="text-xl font-medium mb-5">Live events</h2>
-    <div class:list={['grid gap-6', next && recent.length > 0 && 'md:grid-cols-2 lg:grid-cols-1']}>
+    <div class:list={['grid gap-6', !all && next && recent.length > 0 && 'md:grid-cols-2 lg:grid-cols-1']}>
       {next && (
         <div>
           <h3 class="font-medium mb-3">Next show</h3>
@@ -30,7 +34,7 @@ const formatDate = (date: string) => dateFormat.format(new Date(date))
       {recent.length > 0 && (
         <div>
           <h3 class="font-medium mb-3">Recently attended</h3>
-          <ul class:list={['grid gap-3', !next && recent.length > 1 && 'sm:grid-cols-3 lg:grid-cols-1']}>
+          <ul class:list={['grid gap-3', all ? 'sm:grid-cols-2 lg:grid-cols-3' : !next && recent.length > 1 && 'sm:grid-cols-3 lg:grid-cols-1']}>
             {recent.map((show) => (
               <li class="relative flex items-center gap-3 border-t pt-2">
                 {show.image && (

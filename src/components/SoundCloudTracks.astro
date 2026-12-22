@@ -1,4 +1,6 @@
 ---
+import { embedUrl } from '../soundcloud'
+
 interface Props {
   tracks: { title: string; url: string; artwork?: string }[]
   compact?: boolean
@@ -8,10 +10,10 @@ const { tracks, compact = false } = Astro.props
 
 <ul class:list={['track-list', { compact }]} aria-label={compact ? 'Older SoundCloud tracks' : 'SoundCloud tracks'}>
   {tracks.map(({ title, url, artwork }) => (
-    <li data-soundcloud-track data-title={title}>
+    <li data-soundcloud-track data-title={title} data-url={url}>
       <div class="cover">
         <img class="artwork" src={artwork} alt="" width="500" height="500" hidden={!artwork} />
-        <button type="button" aria-label={`Play ${title}`} hidden>
+        <button type="button" aria-label={`Play ${title}`}>
           <span class="play-icon" aria-hidden="true"></span>
         </button>
       </div>
@@ -19,17 +21,8 @@ const { tracks, compact = false } = Astro.props
         <a href={url}>{title}</a>
         <p class="track-description" hidden></p>
       </div>
-      <div class="seek" hidden>
-        <input type="range" min="0" value="0" aria-label={`Seek in ${title}`} />
-        <span class="time" aria-hidden="true"></span>
-      </div>
-      <iframe
-        title={`${title} SoundCloud player`}
-        src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=false`}
-        allow="autoplay"
-        tabindex="-1"
-        hidden
-      ></iframe>
+      {/* Never plays: it only supplies the track's notes and artwork. Playback is the site player's. */}
+      <iframe title={`${title} SoundCloud details`} data-src={embedUrl(url, false)} tabindex="-1" hidden></iframe>
     </li>
   ))}
 </ul>
@@ -64,7 +57,6 @@ const { tracks, compact = false } = Astro.props
   .compact > li + li { border-top: 1px solid hsl(var(--border)); }
   .compact .cover { grid-row: span 2; align-self: start; }
   .compact .track-info { margin-top: 0; }
-  .compact .seek { grid-column: 2; }
   .compact .play-icon { inset: 0; margin: auto; }
   .cover {
     position: relative;
@@ -128,83 +120,44 @@ const { tracks, compact = false } = Astro.props
     border: 0;
     border-inline: .1875rem solid currentColor;
   }
-  .seek {
-    margin-top: .5rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 .5rem;
-    min-width: 0;
-  }
-  .seek[hidden] { display: none; }
-  input {
-    flex: 1 1 4rem;
-    min-width: 0;
-    min-height: 1.5rem;
-    accent-color: hsl(var(--primary));
-  }
-  .time {
-    color: hsl(var(--muted-foreground));
-    font-size: .75rem;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
 </style>
 
 <script>
-  interface Widget {
-    bind(event: string, callback: (event: { currentPosition: number }) => void): void
-    getDuration(callback: (duration: number) => void): void
-    getCurrentSound(callback: (sound: { artwork_url?: string | null; description?: string | null } | null) => void): void
-    toggle(): void
-    pause(): void
-    seekTo(position: number): void
-  }
-  type WidgetFactory = ((frame: HTMLIFrameElement) => Widget) & {
-    Events: Record<'READY' | 'PLAY' | 'PAUSE' | 'FINISH' | 'PLAY_PROGRESS' | 'ERROR', string>
-  }
+  import { PLAY_EVENT, STATE_EVENT, playback, soundCloud } from '../soundcloud'
 
-  function formatTime(seconds: number) {
-    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-  }
+  const rows = () => document.querySelectorAll<HTMLElement>('[data-soundcloud-track]')
 
-  const api = document.createElement('script')
-  api.src = 'https://w.soundcloud.com/player/api.js'
-  api.addEventListener('load', () => {
-    const createWidget = (window as Window & { SC?: { Widget: WidgetFactory } }).SC?.Widget
-    if (!createWidget) return
-    const events = createWidget.Events
-    let active: Widget | undefined
-
-    for (const row of document.querySelectorAll<HTMLElement>('[data-soundcloud-track]')) {
-      const widget = createWidget(row.querySelector('iframe')!)
+  function markPlaying() {
+    for (const row of rows()) {
+      const playing = playback.playing && playback.url === row.dataset.url
       const button = row.querySelector('button')!
-      const artwork = row.querySelector('img')!
-      const description = row.querySelector<HTMLParagraphElement>('.track-description')!
-      artwork.addEventListener('load', () => { artwork.hidden = false })
-      artwork.addEventListener('error', () => { artwork.hidden = true })
-      const seek = row.querySelector<HTMLElement>('.seek')!
-      const slider = seek.querySelector('input')!
-      const time = seek.querySelector<HTMLElement>('.time')!
-      let duration = 0
+      button.toggleAttribute('data-playing', playing)
+      button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${row.dataset.title}`)
+    }
+  }
 
-      function updateProgress(seconds: number) {
-        seconds = Math.min(seconds, duration)
-        const label = `${formatTime(seconds)} / ${formatTime(duration)}`
-        if (time.textContent === label && slider.valueAsNumber === seconds) return
-        slider.value = String(seconds)
-        slider.setAttribute('aria-valuetext', label)
-        time.textContent = label
-      }
+  const track = (row: HTMLElement) => ({
+    url: row.dataset.url!,
+    title: row.dataset.title!,
+    artwork: row.querySelector('img')!.getAttribute('src') ?? undefined
+  })
 
-      function setPlaying(playing: boolean) {
-        const action = playing ? 'Pause' : 'Play'
-        button.toggleAttribute('data-playing', playing)
-        button.setAttribute('aria-label', `${action} ${row.dataset.title}`)
-      }
+  function setUp(row: HTMLElement) {
+    const artwork = row.querySelector<HTMLImageElement>('img')!
+    const description = row.querySelector<HTMLParagraphElement>('.track-description')!
+    const frame = row.querySelector<HTMLIFrameElement>('iframe')!
+    artwork.addEventListener('load', () => { artwork.hidden = false })
+    artwork.addEventListener('error', () => { artwork.hidden = true })
+    row.querySelector('button')!.addEventListener('click', () => {
+      // The whole page's tracks ride along so the player can step through them.
+      const detail = { track: track(row), queue: [...rows()].map(track) }
+      document.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail }))
+    })
 
-      widget.bind(events.READY, () => {
-        button.hidden = false
+    frame.src = frame.dataset.src!
+    void soundCloud().then((createWidget) => {
+      const widget = createWidget(frame)
+      widget.bind(createWidget.Events.READY, () => {
         widget.getCurrentSound((sound) => {
           if (!artwork.hasAttribute('src') && sound?.artwork_url) artwork.src = sound.artwork_url
           const notes = sound?.description?.trim()
@@ -214,32 +167,13 @@ const { tracks, compact = false } = Astro.props
           }
         })
       })
-      widget.bind(events.PLAY, () => {
-        if (active !== widget) active?.pause()
-        active = widget
-        setPlaying(true)
-        widget.getDuration((milliseconds) => {
-          duration = Math.max(0, Math.floor(milliseconds / 1000))
-          slider.max = String(duration)
-          seek.hidden = duration === 0
-          updateProgress(slider.valueAsNumber)
-        })
-      })
-      widget.bind(events.PAUSE, () => setPlaying(false))
-      widget.bind(events.FINISH, () => {
-        setPlaying(false)
-        updateProgress(0)
-      })
-      widget.bind(events.PLAY_PROGRESS, ({ currentPosition }) => {
-        if (duration && !slider.matches(':active')) updateProgress(Math.floor(currentPosition / 1000))
-      })
-      widget.bind(events.ERROR, () => { button.hidden = seek.hidden = true })
-      button.addEventListener('click', () => widget.toggle())
-      slider.addEventListener('change', () => {
-        widget.seekTo(slider.valueAsNumber * 1000)
-        updateProgress(slider.valueAsNumber)
-      })
-    }
-  }, { once: true })
-  document.head.append(api)
+    })
+  }
+
+  // Runs on first load and after every client-side navigation; each page brings fresh rows.
+  document.addEventListener('astro:page-load', () => {
+    for (const row of rows()) setUp(row)
+    markPlaying()
+  })
+  document.addEventListener(STATE_EVENT, markPlaying)
 </script>

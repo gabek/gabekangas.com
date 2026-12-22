@@ -33,7 +33,7 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
     >
     </div>
 
-    <article data-pagefind-body class='min-w-0 grow'>
+    <article class='min-w-0 grow'>
       {/* Content header */}
       <div id='content-header' class='animate'>
         <slot name='header' />
@@ -75,29 +75,20 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
 </PageLayout>
 
 <script>
-  // Toggle sidebar visibility on button click
-  const sidebarButton = document.getElementById('sidebar-btn')
-  const sidebar = document.getElementById('sidebar')
-  const sidebarShade = document.getElementById('sidebar-shade') as HTMLElement
+  // Runs on first load and after every client-side navigation.
+  document.addEventListener('astro:page-load', () => {
+    const sidebar = document.getElementById('sidebar')
+    const sidebarShade = document.getElementById('sidebar-shade')
+    if (!sidebar || !sidebarShade) return
 
-  if (sidebarShade) {
-    sidebarShade.addEventListener('click', () => {
-      toggleSidebar()
-    })
-  }
-
-  function toggleSidebar() {
-    if (sidebar && sidebar.classList.contains('show')) {
-      sidebar.classList.remove('show')
-      sidebarShade.style.display = 'none'
-    } else if (sidebar) {
-      sidebar.classList.add('show')
-      sidebarShade.style.display = 'block'
+    function toggleSidebar() {
+      const show = !sidebar!.classList.contains('show')
+      sidebar!.classList.toggle('show', show)
+      sidebarShade!.style.display = show ? 'block' : 'none'
     }
-  }
 
-  sidebarButton?.addEventListener('click', () => {
-    toggleSidebar()
+    sidebarShade.addEventListener('click', toggleSidebar)
+    document.getElementById('sidebar-btn')?.addEventListener('click', toggleSidebar)
   })
 </script>
 <style>

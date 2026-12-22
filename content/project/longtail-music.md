@@ -2,6 +2,7 @@
 permalink: "/project/longtail-music/"
 title: "Longtail Music"
 description: "Longtail Music was a loosely connected network of independent internet radio stations."
+years: "2017–2019"
 cardthumbimage: "/project/longtail-music.png" #optional: default solid color if unset
 projectMedia:
   - kind: vimeo

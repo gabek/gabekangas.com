@@ -2,7 +2,7 @@ import type { IntegrationUserConfig, ThemeUserConfig } from 'astro-pure/types'
 
 export const integ: IntegrationUserConfig = {
   links: { logbook: [], applyTip: [] },
-  pagefind: true,
+  pagefind: false,
   quote: { server: '', target: '' },
   typography: { class: 'prose text-base', blockquoteStyle: 'normal' },
   mediumZoom: { enable: false },
@@ -10,6 +10,7 @@ export const integ: IntegrationUserConfig = {
 }
 
 export const profileLinks: { name: string; handle: string; url: string; icon?: string }[] = [
+  { name: 'Email', handle: 'gabek@real-ity.com', url: 'mailto:gabek@real-ity.com', icon: 'email' },
   { name: 'Fediverse', handle: '@gabek@social.gabekangas.com', url: 'https://social.gabekangas.com/gabek', icon: 'activitypub' },
   { name: 'GitHub', handle: 'gabek', url: 'https://github.com/gabek', icon: 'github' },
   { name: 'LinkedIn', handle: 'Gabe Kangas', url: 'https://www.linkedin.com/in/gabek/', icon: 'linkedin' },
@@ -23,7 +24,7 @@ const theme: ThemeUserConfig = {
   author: 'Gabe Kangas',
   description: 'Building products you should use and listening to music you should probably hear.',
   favicon: '/favicon/favicon.ico',
-  socialCard: '/images/8bitgabe.png',
+  socialCard: '/images/social-card.png',
   logo: { src: '/images/8bitgabe.png', alt: 'Pixel portrait of Gabe' },
   locale: { lang: 'en-US', attrs: 'en_US', dateLocale: 'en-US', dateOptions: { timeZone: 'UTC' } },
   header: {
@@ -31,6 +32,7 @@ const theme: ThemeUserConfig = {
       { title: 'Blog', link: '/blog/' },
       { title: 'Projects', link: '/project/' },
       { title: 'Music', link: '/music/' },
+      { title: 'Listening', link: '/listening/' },
       { title: 'Media', link: '/appearances/' },
       { title: 'About', link: '/about/' }
     ]

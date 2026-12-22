@@ -6,10 +6,10 @@ import { FormattedDate } from 'astro-pure/user'
 import Appearances from '../components/Appearances.astro'
 import EntryList from '../components/EntryList.tsx'
 import EntryTags from '../components/EntryTags.tsx'
+import ProfileLinks from '../components/ProfileLinks.tsx'
 import ProjectGallery from '../components/ProjectGallery.tsx'
 import SoundCloudTracks from '../components/SoundCloudTracks.astro'
-import RecentlyPlayed from '../components/RecentlyPlayed.astro'
-import { archivePath, archives, entries, entryPath, pageSize, routeParam } from '../content'
+import { archivePath, archives, entries, entryImage, entryPath, entrySummary, pageSize, projectStatus, routeParam } from '../content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import ContentLayout from '../layouts/ContentLayout.astro'
 import ProjectLayout from '../layouts/ProjectLayout.astro'
@@ -40,7 +40,12 @@ const rendered = entry && await render(entry)
 const Content = rendered && rendered.Content
 const title = entry?.data.title ?? archive!.title
 const tags = entry?.data.tags ?? []
-const meta = { title, description: entry?.data.description ?? undefined, articleDate: entry?.data.date?.toISOString() }
+const meta = {
+  title,
+  description: entry && entrySummary(entry),
+  ogImage: entry && entryImage(entry),
+  articleDate: entry?.data.date?.toISOString()
+}
 const isProjectArchive = archive?.path === '/project/'
 const archiveEntries = archive && (isProjectArchive
   ? archive.entries.toSorted((a, b) =>
@@ -51,23 +56,37 @@ const archiveEntries = archive && (isProjectArchive
 ---
 
 {entry && Content && entry.id.startsWith('project/') && (
-  <ProjectLayout {meta} project={entry.data}>
+  <ProjectLayout {meta} project={entry.data} status={projectStatus(entry)}>
     <Content />
   </ProjectLayout>
 )}
 {entry && Content && entryPath(entry) === '/appearances/' && (
   <BaseLayout {meta}>
-    <main data-pagefind-body class="mt-6">
+    <main class="mt-6">
       <h1 class="mb-4 text-3xl font-medium">{title}</h1>
       <div class="mb-8 max-w-prose text-muted-foreground"><Content /></div>
       <Appearances />
     </main>
   </BaseLayout>
 )}
-{entry && Content && !entry.id.startsWith('project/') && entryPath(entry) !== '/appearances/' && (
+{entry && Content && entryPath(entry) === '/about/' && (
+  <BaseLayout {meta}>
+    <main class="about-page mt-6">
+      {entry.data.photo && (
+        <img class="about-photo" src={entry.data.photo.src} alt={entry.data.photo.alt} width="640" height="512" />
+      )}
+      <article class="about-text min-w-0">
+        <h1 class="mb-6 text-3xl font-medium">{title}</h1>
+        <div class="prose text-base max-w-none"><Content /></div>
+      </article>
+      <div class="about-links"><ProfileLinks /></div>
+    </main>
+  </BaseLayout>
+)}
+{entry && Content && !entry.id.startsWith('project/') && entryPath(entry) !== '/appearances/' && entryPath(entry) !== '/about/' && (
   entryPath(entry) === '/music/' ? (
     <BaseLayout {meta}>
-      <main data-pagefind-body class="mt-6">
+      <main class="mt-6">
         <h1 class="mb-4 text-3xl font-medium">{title}</h1>
         {entry.data.description && <p class="mb-8 max-w-prose text-muted-foreground">{entry.data.description}</p>}
         {!!entry.data.soundcloud?.length && <SoundCloudTracks tracks={entry.data.soundcloud} />}
@@ -78,7 +97,6 @@ const archiveEntries = archive && (isProjectArchive
           </section>
         )}
         <div class="prose text-base"><Content /></div>
-        <RecentlyPlayed />
       </main>
     </BaseLayout>
   ) : (
@@ -119,3 +137,36 @@ const archiveEntries = archive && (isProjectArchive
     </main>
   </BaseLayout>
 )}
+
+<style>
+  /* About: portrait and links in a side column, the writing beside them. */
+  .about-page {
+    display: grid;
+    gap: 2rem;
+  }
+  .about-photo {
+    width: 100%;
+    max-width: 24rem;
+    border-radius: 0.75rem;
+  }
+  @media (min-width: 48rem) {
+    .about-page {
+      grid-template-columns: 19rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 3rem;
+    }
+    .about-photo {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 60% 50%;
+    }
+    .about-text {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .about-links {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+</style>

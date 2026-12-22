@@ -38,8 +38,10 @@ const localStart = ({ _ashbury: { event_date, event_time } }) =>
 export async function getShows() {
   const [upcoming, history] = await Promise.all([readShows('upcoming'), readShows('history')])
   const next = upcoming.sort((a, b) => localStart(a).localeCompare(localStart(b)))[0]
+  history.sort((a, b) => localStart(b).localeCompare(localStart(a)))
   return {
     next: next && { ...next, url: next.url ?? (next.id && eventListings.get(next.id)) },
-    recent: history.sort((a, b) => localStart(b).localeCompare(localStart(a))).slice(0, 3)
+    recent: history.slice(0, 3),
+    history
   }
 }

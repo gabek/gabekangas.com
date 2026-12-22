@@ -1,13 +1,14 @@
 ---
 import { getRecentTracks } from '../lastfm.mjs'
 
-const tracks = await getRecentTracks()
+interface Props { limit?: number }
+const tracks = (await getRecentTracks()).slice(0, Astro.props.limit)
 ---
 
 {tracks.length > 0 && (
   <section aria-labelledby="recently-played" class="border-t pt-7 pb-10">
     <h2 id="recently-played" class="mb-4 text-xl font-medium">Recently played</h2>
-    <ul class="grid gap-4 sm:grid-cols-3">
+    <ul class:list={['grid gap-3', !Astro.props.limit && 'sm:grid-cols-2 lg:grid-cols-3']}>
       {tracks.map(({ name, artist, url, art }) => (
         <li class="relative flex min-w-0 items-center gap-3">
           {art && <img src={art} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" class="size-14 shrink-0 rounded-md object-cover" />}

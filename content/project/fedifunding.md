@@ -1,7 +1,7 @@
 ---
 title: FediFunding
 description: Track funding goals and monthly expenses for open-source Fediverse projects.
-featured: 4
+featured: 0
 cardthumbimage: /project/fedifunding-icon.svg
 projectLink: { label: Visit FediFunding, url: 'https://fedifunding.org/' }
 ---

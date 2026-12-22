@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions'
 import type { SiteMeta } from 'astro-pure/types'
 import config from 'virtual:config'
 
@@ -8,7 +9,8 @@ const { articleDate, description, ogImage, title } = Astro.props
 
 const siteTitle = title === config.title ? title : `${title} ${config.titleDelimiter} ${config.title}`
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
-const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url).href
+const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.site ?? Astro.url).href
+const socialImageAlt = ogImage ? title : `${config.title}: ${config.description}`
 ---
 
 <meta charset='utf-8' />
@@ -45,6 +47,13 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
 <meta content={config.title} property='og:site_name' />
 <meta content={config.locale.attrs} property='og:locale' />
 <meta content={socialImageURL} property='og:image' />
+<meta content={socialImageAlt} property='og:image:alt' />
+{!ogImage && (
+  <>
+    <meta content='1200' property='og:image:width' />
+    <meta content='630' property='og:image:height' />
+  </>
+)}
 {
   articleDate && (
     <>
@@ -54,12 +63,12 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
   )
 }
 
-{/* Twitter */}
-<meta content='summary_large_image' property='twitter:card' />
-<meta content={canonicalURL} property='twitter:url' />
-<meta content={title} property='twitter:title' />
-<meta content={description} property='twitter:description' />
-<meta content={socialImageURL} property='twitter:image' />
+{/* Twitter / X and others that read these names */}
+<meta content='summary_large_image' name='twitter:card' />
+<meta content={title} name='twitter:title' />
+<meta content={description} name='twitter:description' />
+<meta content={socialImageURL} name='twitter:image' />
+<meta content={socialImageAlt} name='twitter:image:alt' />
 
 {/* Sitemap */}
 <link href='/sitemap.xml' rel='sitemap' />
@@ -73,3 +82,6 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
 />
 
 <meta content={Astro.generator} name='generator' />
+
+{/* Client-side navigation, so the music player keeps playing between pages */}
+<ClientRouter />

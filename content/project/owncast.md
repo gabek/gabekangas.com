@@ -3,7 +3,8 @@ permalink: "/project/owncast/"
 title: 'Owncast'
 description: 'Owncast is a self-hosted live video and web chat server for use with existing popular broadcasting software. Point your live stream at a server you personally control and regain ownership over your content.'
 featured: 3
-cardthumbimage: '/project/owncast-icon.png'
+years: '2020–present'
+cardthumbimage: '/project/owncast-logo.svg'
 projectLink: { label: Visit Owncast, url: 'https://owncast.online/' }
 projectMedia:
   - kind: video

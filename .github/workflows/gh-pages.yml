@@ -23,6 +23,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN || github.token }}
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
       - run: npm test
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4

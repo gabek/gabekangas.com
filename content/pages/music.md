@@ -13,6 +13,9 @@ soundcloud:
   - title: I'll Take It (Demo)
     url: https://soundcloud.com/gabekangas/ill-take-it-demo
     artwork: /images/music/ill-take-it-demo.jpg
+  - title: Real-ity - Revolutions, Revelations
+    url: https://soundcloud.com/gabekangas/real-ity-revolutions-revelations
+    artwork: /images/music/real-ity-revolutions-revelations.jpg
 oldSoundcloud:
   # Add older tracks here in the order you want them displayed.
   - title: Real-ity - Live Life Drunk
@@ -24,9 +27,6 @@ oldSoundcloud:
   - title: Real-ity - Not for Me
     url: https://soundcloud.com/gabekangas/real-ity-not-for-me
     artwork: /images/music/real-ity-not-for-me.jpg
-  - title: Real-ity - Revolutions, Revelations
-    url: https://soundcloud.com/gabekangas/real-ity-revolutions-revelations
-    artwork: /images/music/real-ity-revolutions-revelations.jpg
   - title: Real-ity - Lexicon
     url: https://soundcloud.com/gabekangas/real-ity-lexicon
   - title: Real-ity - Train Song

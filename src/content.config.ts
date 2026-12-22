@@ -29,7 +29,11 @@ const entries = defineCollection({
     tags: z.array(z.string()).nullish(),
     categories: z.array(z.string()).nullish(),
     cardthumbimage: z.string().optional(),
+    photo: z.object({ src: z.string().startsWith('/images/'), alt: z.string().min(1) }).optional(),
     featured: z.number().optional(),
+    // Not `status`: the imported WordPress entries already use that key for their publish state.
+    projectStatus: z.enum(['active', 'retired']).optional(),
+    years: z.string().min(4).optional(),
     projectLink: z.object({ label: z.string().min(1), url: z.url({ protocol: /^https$/ }) }).optional(),
     projectMedia: z.array(z.discriminatedUnion('kind', [
       z.object({ ...mediaFields, kind: z.literal('image'), src: mediaPath }),

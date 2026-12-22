@@ -38,13 +38,15 @@ function videoUrls({ type, id, host }: (typeof media)[number]) {
 </dialog>
 
 <script>
-  const gallery = document.querySelector('[data-media-gallery]')
-  const dialog = document.querySelector<HTMLDialogElement>('#appearance-player')
-  const title = dialog?.querySelector('#appearance-title')
-  const player = dialog?.querySelector('[data-player]')
-  const watch = dialog?.querySelector<HTMLAnchorElement>('[data-watch]')
+  // Runs on first load and after every client-side navigation.
+  document.addEventListener('astro:page-load', () => {
+    const gallery = document.querySelector('[data-media-gallery]')
+    const dialog = document.querySelector<HTMLDialogElement>('#appearance-player')
+    const title = dialog?.querySelector('#appearance-title')
+    const player = dialog?.querySelector('[data-player]')
+    const watch = dialog?.querySelector<HTMLAnchorElement>('[data-watch]')
+    if (!gallery || !dialog || !title || !player || !watch) return
 
-  if (gallery && dialog && title && player && watch) {
     gallery.addEventListener('click', (event) => {
       if (!(event instanceof MouseEvent) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-embed]')
@@ -62,5 +64,5 @@ function videoUrls({ type, id, host }: (typeof media)[number]) {
       dialog.showModal()
     })
     dialog.addEventListener('close', () => player.replaceChildren())
-  }
+  })
 </script>

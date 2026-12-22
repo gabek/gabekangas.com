@@ -1,7 +1,8 @@
 ---
-import { Footer, Header, ThemeProvider } from 'astro-pure/components/basic'
+import { Footer, Header } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
+import SitePlayer from '@/components/SitePlayer.astro'
 import config from '@/site-config'
 
 // Import the global.css file here so that it is included on
@@ -21,10 +22,10 @@ const {
 } = Astro.props
 ---
 
-<html lang={config.locale.lang}>
+{/* Dark only: the class is fixed here and the theme's light/dark toggle is hidden in app.css. */}
+<html lang={config.locale.lang} class='dark'>
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
-    <ThemeProvider />
   </head>
 
   <body class='flex justify-center bg-background text-foreground font-sans' {...props}>
@@ -47,6 +48,7 @@ const {
       </div>
       <Footer />
     </div>
+    <SitePlayer />
 
     {/* Set highlight color */}
     <style define:vars={{ highlightColor }}>

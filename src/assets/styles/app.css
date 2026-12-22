@@ -62,3 +62,9 @@ a {
 .dark pre.astro-code span {
   color: var(--shiki-dark) !important;
 }
+
+/* The theme's header always renders these; the site is dark only and has no search. */
+#toggleDarkMode,
+header-component a[href='/search'] {
+  display: none;
+}
