@@ -28,7 +28,8 @@ In 2017 Gabe built Longtail Music out of his own passion for the deep world of m
 
 ## Career
 
-- **2026-present · VSCO**, building software for creative professionals.
+<!-- - **2026-present · VSCO**, building software for creative professionals. -->
+
 - **2020–present · [Owncast](https://owncast.online)**, founder and maintainer for the open-source live video streaming platform.
 - **2023–2026 · Keepsafe**, iOS Lead, Staff Software Engineer.
 - **2020–2023 · Software consultant** for clients including MasterClass and Rally.
