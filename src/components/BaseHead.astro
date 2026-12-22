@@ -3,9 +3,9 @@ import { ClientRouter } from 'astro:transitions'
 import type { SiteMeta } from 'astro-pure/types'
 import config from 'virtual:config'
 
-type Props = SiteMeta
+export type Props = SiteMeta & { noindex?: boolean }
 
-const { articleDate, description, ogImage, title } = Astro.props
+const { articleDate, description, noindex, ogImage, title } = Astro.props
 
 const siteTitle = title === config.title ? title : `${title} ${config.titleDelimiter} ${config.title}`
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
@@ -34,6 +34,7 @@ const socialImageAlt = ogImage ? title : `${config.title}: ${config.description}
 <meta content={siteTitle} name='title' />
 <meta content={description} name='description' />
 <meta content={config.author} name='author' />
+{noindex && <meta content='noindex' name='robots' />}
 
 {/* Theme Color */}
 {/* <meta content='' name='theme-color' /> */}

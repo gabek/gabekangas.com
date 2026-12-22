@@ -1,5 +1,7 @@
 ---
 permalink: "/blog/1/01/"
+# The same post is at /blog/2015/11/goodbye-rdio/. This one only keeps an old address working.
+unlisted: true
 title: Goodbye, Rdio
 description: I chronicle my time as a user and employee of the much-loved music streaming service.
 date: "2015-11-17T17:41:12Z"

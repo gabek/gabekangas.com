@@ -6,10 +6,11 @@ import { FormattedDate } from 'astro-pure/user'
 import Appearances from '../components/Appearances.astro'
 import EntryList from '../components/EntryList.tsx'
 import EntryTags from '../components/EntryTags.tsx'
+import PersonData from '../components/PersonData.astro'
 import ProfileLinks from '../components/ProfileLinks.tsx'
 import ProjectGallery from '../components/ProjectGallery.tsx'
 import SoundCloudTracks from '../components/SoundCloudTracks.astro'
-import { archivePath, archives, entries, entryImage, entryPath, entrySummary, pageSize, projectStatus, routeParam } from '../content'
+import { archivePath, archives, entries, entryImage, entryPath, entrySummary, isListed, listedArchives, pageSize, projectStatus, routeParam } from '../content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import ContentLayout from '../layouts/ContentLayout.astro'
 import ProjectLayout from '../layouts/ProjectLayout.astro'
@@ -40,12 +41,6 @@ const rendered = entry && await render(entry)
 const Content = rendered && rendered.Content
 const title = entry?.data.title ?? archive!.title
 const tags = entry?.data.tags ?? []
-const meta = {
-  title,
-  description: entry && entrySummary(entry),
-  ogImage: entry && entryImage(entry),
-  articleDate: entry?.data.date?.toISOString()
-}
 const isProjectArchive = archive?.path === '/project/'
 const archiveEntries = archive && (isProjectArchive
   ? archive.entries.toSorted((a, b) =>
@@ -53,6 +48,14 @@ const archiveEntries = archive && (isProjectArchive
       Number(Boolean(b.data.cardthumbimage)) - Number(Boolean(a.data.cardthumbimage))
     )
   : archive.entries).slice((page - 1) * pageSize, page * pageSize)
+const listed = entry ? isListed(entry) : listedArchives.includes(archive!) && archiveEntries!.some(isListed)
+const meta = {
+  title,
+  description: entry && entrySummary(entry),
+  ogImage: entry && entryImage(entry),
+  articleDate: entry?.data.date?.toISOString(),
+  noindex: !listed
+}
 ---
 
 {entry && Content && entry.id.startsWith('project/') && (
@@ -71,6 +74,7 @@ const archiveEntries = archive && (isProjectArchive
 )}
 {entry && Content && entryPath(entry) === '/about/' && (
   <BaseLayout {meta}>
+    <PersonData profile />
     <main class="about-page mt-6">
       {entry.data.photo && (
         <img class="about-photo" src={entry.data.photo.src} alt={entry.data.photo.alt} width="640" height="512" />

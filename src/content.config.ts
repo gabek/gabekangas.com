@@ -25,6 +25,8 @@ const entries = defineCollection({
     date: z.coerce.date().optional(),
     description: z.string().nullish(),
     draft: z.boolean().default(false),
+    // Stays online, but search engines are asked not to list it.
+    unlisted: z.boolean().default(false),
     permalink: z.string().regex(/^\/(?:[^/?#]+\/)+$/).optional(),
     tags: z.array(z.string()).nullish(),
     categories: z.array(z.string()).nullish(),

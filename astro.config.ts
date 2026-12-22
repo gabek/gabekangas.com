@@ -23,6 +23,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     AstroPure(config),
+    // Astro Pure adds its own sitemap unless one is present. src/pages/sitemap.xml.ts is the only one we want.
+    { name: '@astrojs/sitemap', hooks: {} },
     react(),
     {
       name: 'github-pages-legacy-paths',

@@ -2,7 +2,7 @@ import rss from '@astrojs/rss'
 import type { APIContext } from 'astro'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { render } from 'astro:content'
-import { blog, entryPath, type Archive, type Entry } from './content'
+import { blog, entryPath, isListed, type Archive, type Entry } from './content'
 import config from './site.config'
 
 function item(entry: Entry) {
@@ -21,7 +21,7 @@ export function archiveFeed(archive: Archive, site: URL) {
     title,
     description: `Recent content in ${title}`,
     site,
-    items: archive.topics?.map(({ title, path }) => ({ title, link: path })) ?? archive.entries.map(item)
+    items: archive.topics?.map(({ title, path }) => ({ title, link: path })) ?? archive.entries.filter(isListed).map(item)
   })
 }
 

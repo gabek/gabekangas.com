@@ -2,6 +2,7 @@
 import AshburyShows from "../components/AshburyShows.astro";
 import DrumMachine from "../components/DrumMachine.tsx";
 import NowPlaying from "../components/NowPlaying.astro";
+import PersonData from "../components/PersonData.astro";
 import PhotoSlideshow from "../components/PhotoSlideshow.astro";
 import PhotoTile from "../components/PhotoTile.astro";
 import ProfileLinks from "../components/ProfileLinks.tsx";
@@ -54,6 +55,7 @@ const projects = [
 ---
 
 <BaseLayout meta={{ title: config.title }}>
+  <PersonData />
   <main class="home-layout">
     <div class="home-col">
       <section class="home-hero" aria-labelledby="home-title">

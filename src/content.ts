@@ -15,6 +15,20 @@ export const entries = (await getCollection('entries', ({ data }) => !data.draft
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0) || a.id.localeCompare(b.id))
 
 export const sectionOf = (entry: Entry) => entry.id.split('/').slice(0, -1)[0]
+
+/** Blog posts from before this year stay online, but search engines are asked not to list them. */
+const firstListedYear = 2015
+
+/** Sections that are only kept online for old links. */
+const unlistedSections = ['attachments', 'junk', 'mixes']
+
+/** Whether search engines should list an entry. */
+export function isListed(entry: Entry) {
+  const section = sectionOf(entry)
+  if (entry.data.unlisted || unlistedSections.includes(section)) return false
+  return section !== 'blog' || entry.data.date!.getUTCFullYear() >= firstListedYear
+}
+
 export const topicSlug = (title: string) => title.trim().toLowerCase().replace(/\s+/g, '-')
 
 export function entryPath({ id, data }: Entry) {
@@ -86,6 +100,9 @@ for (const key of ['tags', 'categories'] as const) {
 }
 
 export const blog = archives[0]
+
+/** Archives worth listing in search engines; the others only repeat what these link to. */
+export const listedArchives = archives.filter(({ path }) => ['/blog/', '/project/'].includes(path))
 export const routeParam = (path: string) => decodeURIComponent(path.slice(1, -1))
 export const archivePath = (archive: Archive, page: number) =>
   page === 1 ? archive.path : `${archive.path}page/${page}/`

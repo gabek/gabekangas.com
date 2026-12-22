@@ -1,7 +1,7 @@
 ---
 permalink: "/about/"
 title: "About Gabe"
-description: "All About Gabe"
+description: "Gabe Kangas is a San Francisco software engineer at VSCO and the founder of Owncast, the open-source live streaming server. His background, career and projects."
 type: "about"
 photo:
   src: "/images/gabe-street.webp"
