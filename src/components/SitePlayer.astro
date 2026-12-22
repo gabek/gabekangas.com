@@ -155,6 +155,7 @@
     bar.hidden = !url
     // Navigation replaces <html>'s attributes, so this class is re-applied after each swap below.
     document.documentElement.classList.toggle('has-site-player', !!url)
+    document.documentElement.classList.toggle('is-playing', playing)
     toggle.toggleAttribute('data-playing', playing)
     toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${title.textContent}`)
     document.dispatchEvent(new CustomEvent(STATE_EVENT))
@@ -231,5 +232,6 @@
   })
   document.addEventListener('astro:after-swap', () => {
     document.documentElement.classList.toggle('has-site-player', !!playback.url)
+    document.documentElement.classList.toggle('is-playing', playback.playing)
   })
 </script>

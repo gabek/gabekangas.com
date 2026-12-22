@@ -37,3 +37,13 @@ test('an unavailable or malformed feed leaves the section empty', async (t) => {
   fetch.mock.mockImplementation(async () => new Response('<rss><channel></rss>'))
   assert.deepEqual(await getRecentTracks(), [])
 })
+
+test('toTopArtists keeps ranked artists with play counts and drops malformed rows', async () => {
+  const { toTopArtists } = await import('../src/lastfm.mjs')
+  assert.deepEqual(toTopArtists({ topartists: { artist: [
+    { name: 'Nine Inch Nails', playcount: '412', url: 'https://www.last.fm/music/Nine+Inch+Nails' },
+    { name: 'No plays', playcount: '0', url: 'https://www.last.fm/music/x' },
+    { name: 'Elsewhere', playcount: '3', url: 'https://example.com/' }
+  ] } }), [{ name: 'Nine Inch Nails', plays: 412, url: 'https://www.last.fm/music/Nine+Inch+Nails' }])
+  assert.deepEqual(toTopArtists({ error: 10 }), [])
+})

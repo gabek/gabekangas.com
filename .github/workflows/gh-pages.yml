@@ -24,6 +24,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN || github.token }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
       - run: npm test
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4

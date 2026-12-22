@@ -36,8 +36,8 @@ export function toRecords(items, limit = 12) {
     }))
 }
 
-/** @param {string} path @param {string} key */
-async function read(path, key) {
+/** @param {string} path @param {string} key @param {number} limit */
+async function read(path, key, limit) {
   if (!token) return []
   try {
     const response = await fetch(`https://api.discogs.com/users/${user}/${path}?per_page=100&sort=added&sort_order=desc`, {
@@ -45,7 +45,7 @@ async function read(path, key) {
       signal: AbortSignal.timeout(5000)
     })
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    return toRecords(z.object({ [key]: z.array(z.unknown()) }).parse(await response.json())[key])
+    return toRecords(z.object({ [key]: z.array(z.unknown()) }).parse(await response.json())[key], limit)
   } catch (error) {
     console.warn(`Discogs ${key} unavailable:`, error)
     return []
@@ -53,6 +53,6 @@ async function read(path, key) {
 }
 
 export async function getRecords() {
-  const [collection, wants] = await Promise.all([read('collection/folders/0/releases', 'releases'), read('wants', 'wants')])
+  const [collection, wants] = await Promise.all([read('collection/folders/0/releases', 'releases', 100), read('wants', 'wants', 12)])
   return { collection, wants }
 }

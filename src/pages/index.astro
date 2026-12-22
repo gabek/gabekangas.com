@@ -1,5 +1,6 @@
 ---
 import AshburyShows from "../components/AshburyShows.astro";
+import DrumMachine from "../components/DrumMachine.tsx";
 import ProfileLinks from "../components/ProfileLinks.tsx";
 import RecentlyPlayed from "../components/RecentlyPlayed.astro";
 import RecentlyWatched from "../components/RecentlyWatched.astro";
@@ -250,6 +251,9 @@ const projects = [
         />
       </figure>
     </div>
+    <div class="home-col home-full">
+      <DrumMachine client:visible />
+    </div>
   </main>
 </BaseLayout>
 
@@ -265,7 +269,9 @@ const projects = [
   .home-col > * {
     min-width: 0;
   }
-  .home-col > section {
+  /* A hydrated component arrives wrapped in an astro-island element. */
+  .home-col > section,
+  .home-col > astro-island > section {
     margin: 0;
     padding: 1.25rem;
     border: 1px solid hsl(var(--border));
@@ -329,8 +335,17 @@ const projects = [
     .home-col > section[aria-labelledby="recently-played"] {
       order: 13;
     }
+    .home-col > astro-island > section {
+      order: 30;
+    }
     .home-col > #github-activity {
       order: 12;
+    }
+  }
+  /* The drum machine's steps are too small for fingers on a phone. */
+  @media (max-width: 47.999rem) {
+    .home-layout > .home-full {
+      display: none;
     }
   }
   @media (min-width: 64rem) {
@@ -342,6 +357,21 @@ const projects = [
       grid-column: span 2;
       align-self: stretch;
       grid-template-rows: 1fr;
+    }
+    .home-layout > .home-full {
+      grid-column: 1 / -1;
+    }
+  }
+  /* The pixel portrait nods along while the site player is playing. Two stepped frames keep it 8-bit. */
+  @keyframes nod {
+    to {
+      transform: translateY(4px) rotate(2deg);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-playing .home-hero img {
+      transform-origin: bottom center;
+      animation: nod 0.48s steps(2, jump-none) infinite alternate;
     }
   }
 </style>

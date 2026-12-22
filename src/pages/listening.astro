@@ -1,48 +1,100 @@
 ---
 import AshburyShows from '../components/AshburyShows.astro'
 import RecentlyPlayed from '../components/RecentlyPlayed.astro'
+import RecordCrate from '../components/RecordCrate.tsx'
 import { getRecords } from '../discogs.mjs'
+import { getTopArtists } from '../lastfm.mjs'
 import BaseLayout from '../layouts/BaseLayout.astro'
 
 const { collection, wants } = await getRecords()
-const shelves = [
-  { id: 'records-added', title: 'Records I recently picked up', records: collection },
-  { id: 'records-wanted', title: 'Recently added to my wishlist', records: wants }
-].filter(({ records }) => records.length > 0)
+const topArtists = await getTopArtists()
+const hasRecords = collection.length + wants.length > 0
 const meta = { title: 'Listening', description: 'What Gabe has been playing, seeing live and buying on vinyl lately.' }
 ---
 
 <BaseLayout {meta}>
   <main class="listening mt-6">
     <h1 class="mb-4 text-3xl font-medium">Listening</h1>
-    <p class="mb-8 max-w-prose text-muted-foreground">What I've been playing, seeing live and buying lately. It all updates itself.</p>
+    <p class="mb-6 max-w-prose text-muted-foreground">What I've been playing, seeing live and buying lately. It all updates itself.</p>
+    <div class="listening-grid">
     <RecentlyPlayed />
-    <AshburyShows all />
-    {shelves.map(({ id, title, records }) => (
-      <section aria-labelledby={id} class="border-t pt-7 pb-10">
-        <h2 {id} class="mb-4 text-xl font-medium">{title}</h2>
-        <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-          {records.map(({ title, artist, year, cover, url }) => (
-            <li class="relative min-w-0 break-words">
+    {topArtists.length > 0 && (
+      <section aria-labelledby="most-played" class="border-t pt-7 pb-10">
+        <h2 id="most-played" class="mb-4 text-xl font-medium">Most played this past year</h2>
+        <ol class="grid gap-y-2">
+          {topArtists.map(({ name, plays, url }, index) => (
+            <li class="relative flex items-baseline gap-3 border-b border-border pb-2">
+              <span class="w-5 text-sm text-muted-foreground tabular-nums">{index + 1}</span>
+              <a href={url} class="item-link min-w-0 flex-1 underline-offset-4 hover:underline focus-visible:underline">{name}</a>
+              <span class="text-sm text-muted-foreground tabular-nums">{plays.toLocaleString('en-US')} plays</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    {collection.length > 0 && (
+      <section aria-labelledby="records" class="border-t pt-7 pb-10">
+        <h2 id="records" class="text-xl font-medium">My record crate</h2>
+        <RecordCrate label="Record collection, newest first" records={collection} client:visible />
+      </section>
+    )}
+    {wants.length > 0 && (
+      <section aria-labelledby="records-wanted" class="border-t pt-7 pb-10">
+        <h2 id="records-wanted" class="mb-4 text-xl font-medium">Recently added to my wishlist</h2>
+        <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4">
+          {wants.map(({ title, artist, year, cover, url }) => (
+            <li class="relative min-w-0">
               {cover && <img src={cover} alt="" width="150" height="150" loading="lazy" referrerpolicy="no-referrer" class="mb-2 aspect-square w-full rounded-md object-cover" />}
-              <a href={url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{title}</a>
-              <p class="text-sm text-muted-foreground">{artist}{year && ` · ${year}`}</p>
+              <a href={url} class="item-link line-clamp-2 text-sm underline-offset-4 hover:underline focus-visible:underline">{title}</a>
+              <p class="truncate text-sm text-muted-foreground">{artist}</p>
             </li>
           ))}
         </ul>
       </section>
-    ))}
-    <p class="border-t pt-6 text-sm text-muted-foreground">
-      From <a class="underline underline-offset-4" href="https://www.last.fm/user/Gabek">Last.fm</a>{shelves.length > 0 ? ',' : ' and'}
-      <a class="underline underline-offset-4" href="https://ashbury.app/">Ashbury</a>{shelves.length > 0 && <> and <a class="underline underline-offset-4" href="https://www.discogs.com/user/gabekangas">Discogs</a></>}.
+    )}
+    <AshburyShows all />
+    </div>
+    <p class="mt-6 text-sm text-muted-foreground">
+      From <a class="underline underline-offset-4" href="https://www.last.fm/user/Gabek">Last.fm</a>{hasRecords ? ',' : ' and'}
+      <a class="underline underline-offset-4" href="https://ashbury.app/">Ashbury</a>{hasRecords && <> and <a class="underline underline-offset-4" href="https://www.discogs.com/user/gabekangas">Discogs</a></>}.
     </p>
   </main>
 </BaseLayout>
 
-<style>
-  .listening :global(.item-link)::after {
+<style is:global>
+  /* Tiles like the home page's, but fewer and larger: two uneven rows, then shows across the full width. */
+  .listening-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .listening-grid > section {
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    background: hsl(var(--muted) / 0.12);
+  }
+  .listening-grid .item-link::after {
     content: '';
     position: absolute;
     inset: 0;
+  }
+  @media (min-width: 64rem) {
+    .listening-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .listening-grid > section {
+      grid-column: 1 / -1;
+    }
+    .listening-grid > section[aria-labelledby='recently-played'],
+    .listening-grid > section[aria-labelledby='records'] {
+      grid-column: span 7;
+    }
+    .listening-grid > section[aria-labelledby='most-played'],
+    .listening-grid > section[aria-labelledby='records-wanted'] {
+      grid-column: span 5;
+    }
   }
 </style>

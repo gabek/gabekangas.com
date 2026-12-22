@@ -1,5 +1,5 @@
 ---
-import { getRecentTracks } from '../lastfm.mjs'
+import { apiKey, getRecentTracks } from '../lastfm.mjs'
 
 interface Props { limit?: number }
 const tracks = (await getRecentTracks()).slice(0, Astro.props.limit)
@@ -8,7 +8,11 @@ const tracks = (await getRecentTracks()).slice(0, Astro.props.limit)
 {tracks.length > 0 && (
   <section aria-labelledby="recently-played" class="border-t pt-7 pb-10">
     <h2 id="recently-played" class="mb-4 text-xl font-medium">Recently played</h2>
-    <ul class:list={['grid gap-3', !Astro.props.limit && 'sm:grid-cols-2 lg:grid-cols-3']}>
+    <p data-now-playing data-key={apiKey} hidden class="mb-4 flex items-baseline gap-2 text-sm">
+      <span aria-hidden="true" class="now-dot"></span>
+      <span>Listening right now: <a class="underline underline-offset-4"></a>{' '}<span class="text-muted-foreground"></span></span>
+    </p>
+    <ul class:list={['grid gap-3', !Astro.props.limit && 'sm:grid-cols-2']}>
       {tracks.map(({ name, artist, url, art }) => (
         <li class="relative flex min-w-0 items-center gap-3">
           {art && <img src={art} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" class="size-14 shrink-0 rounded-md object-cover" />}
@@ -21,3 +25,44 @@ const tracks = (await getRecentTracks()).slice(0, Astro.props.limit)
     </ul>
   </section>
 )}
+
+<style>
+  /* The flex utility would otherwise override the hidden attribute. */
+  [data-now-playing][hidden] {
+    display: none;
+  }
+  .now-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: hsl(var(--primary));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .now-dot { animation: now-pulse 1.6s ease-in-out infinite; }
+  }
+  @keyframes now-pulse {
+    50% { opacity: 0.3; }
+  }
+</style>
+
+<script>
+  // Last.fm marks the newest track as "now playing" while it is still on; the built page cannot know that.
+  document.addEventListener('astro:page-load', async () => {
+    const line = document.querySelector<HTMLElement>('[data-now-playing]')
+    const key = line?.dataset.key
+    if (!line || !key) return
+    try {
+      const response = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=Gabek&limit=1&format=json&api_key=${key}`)
+      const track = (await response.json()).recenttracks?.track?.[0]
+      if (track?.['@attr']?.nowplaying !== 'true' || !String(track.url).startsWith('https://www.last.fm/')) return
+      const link = line.querySelector('a')!
+      link.href = track.url
+      link.textContent = track.name
+      link.nextElementSibling!.textContent = track.artist?.['#text'] ? `by ${track.artist['#text']}` : ''
+      line.hidden = false
+    } catch {
+      // Nothing to show if Last.fm cannot be reached.
+    }
+  })
+</script>

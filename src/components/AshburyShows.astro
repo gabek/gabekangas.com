@@ -6,6 +6,8 @@ const { all = false } = Astro.props
 const shows = await getShows()
 const next = shows.next
 const recent = all ? shows.history : shows.recent
+// The full history opens with the latest few; the rest wait behind a disclosure.
+const groups = [recent.slice(0, 9), recent.slice(9)].filter((group) => group.length > 0)
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const formatDate = (date: string) => dateFormat.format(new Date(date))
 ---
@@ -34,21 +36,31 @@ const formatDate = (date: string) => dateFormat.format(new Date(date))
       {recent.length > 0 && (
         <div>
           <h3 class="font-medium mb-3">Recently attended</h3>
-          <ul class:list={['grid gap-3', all ? 'sm:grid-cols-2 lg:grid-cols-3' : !next && recent.length > 1 && 'sm:grid-cols-3 lg:grid-cols-1']}>
-            {recent.map((show) => (
-              <li class="relative flex items-center gap-3 border-t pt-2">
-                {show.image && (
-                  <img src={show.image} alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer" class="size-16 shrink-0 rounded-md object-cover" />
-                )}
-                <div class="min-w-0">
-                  <time datetime={show._ashbury.event_date} class="text-sm text-muted-foreground">{formatDate(show._ashbury.event_date)}</time>
-                  <p>{show.url ? <a href={show.url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{show.title}</a> : show.title}</p>
-                  <p class="text-sm text-muted-foreground line-clamp-2">{show.content_text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <a href="https://ashbury.app/" class="mt-4 inline-block text-sm underline underline-offset-4">Track, share and discover live shows with Ashbury</a>
+          {groups.map((group, index) => {
+            const list = (
+              <ul class:list={['grid gap-3', all ? 'sm:grid-cols-2 lg:grid-cols-3' : !next && recent.length > 1 && 'sm:grid-cols-3 lg:grid-cols-1']}>
+                {group.map((show) => (
+                  <li class="relative flex items-center gap-3 border-t pt-2">
+                    {show.image && (
+                      <img src={show.image} alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer" class="size-16 shrink-0 rounded-md object-cover" />
+                    )}
+                    <div class="min-w-0">
+                      <time datetime={show._ashbury.event_date} class="text-sm text-muted-foreground">{formatDate(show._ashbury.event_date)}</time>
+                      <p>{show.url ? <a href={show.url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{show.title}</a> : show.title}</p>
+                      <p class="text-sm text-muted-foreground line-clamp-2">{show.content_text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )
+            return index === 0 ? list : (
+              <details class="mt-4">
+                <summary class="cursor-pointer text-sm underline underline-offset-4">{group.length} earlier shows</summary>
+                <div class="mt-3">{list}</div>
+              </details>
+            )
+          })}
+          <a href="https://ashbury.app/" class="mt-4 block w-fit text-sm underline underline-offset-4">Track, share and discover live shows with Ashbury</a>
         </div>
       )}
     </div>
