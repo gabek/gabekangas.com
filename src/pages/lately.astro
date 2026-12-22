@@ -11,7 +11,19 @@ import { placeholder } from "../placeholder";
 
 const { collection, wants } = await getRecords();
 const topArtists = await getTopArtists();
-const hasRecords = collection.length + wants.length > 0;
+const sources: Record<string, string> = {
+  "Last.fm": "https://www.last.fm/user/Gabek",
+  Ashbury: "https://ashbury.app/",
+  ...(collection.length + wants.length > 0 && {
+    Discogs: "https://www.discogs.com/user/gabekangas",
+  }),
+};
+// In pieces, so that reformatting this file cannot put spaces before the punctuation.
+const credits = [
+  { type: "literal", value: "From " },
+  ...new Intl.ListFormat("en-GB").formatToParts(Object.keys(sources)),
+  { type: "literal", value: "." },
+];
 const meta = {
   title: "Lately",
   description:
@@ -96,30 +108,11 @@ const meta = {
       )}
     </div>
     <p class="mt-6 text-sm text-muted-foreground">
-      From{" "}
-      <a
-        class="underline underline-offset-4"
-        href="https://www.last.fm/user/Gabek"
-      >
-        Last.fm
-      </a>
-      {hasRecords ? "," : " and"}
-      <a class="underline underline-offset-4" href="https://ashbury.app/">
-        Ashbury
-      </a>
-      {hasRecords && (
-        <>
-          {" "}
-          and{" "}
-          <a
-            class="underline underline-offset-4"
-            href="https://www.discogs.com/user/gabekangas"
-          >
-            Discogs
-          </a>
-        </>
+      {credits.map(({ type, value }) =>
+        type === "element" ? (
+          <a class="underline underline-offset-4" href={sources[value]}>{value}</a>
+        ) : value,
       )}
-      .
     </p>
   </main>
 </BaseLayout>
