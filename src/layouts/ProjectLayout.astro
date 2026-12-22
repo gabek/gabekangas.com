@@ -3,6 +3,7 @@ import type { SiteMeta } from 'astro-pure/types'
 import type { Entry } from '../content'
 import { integ } from '../site.config'
 import BaseLayout from './BaseLayout.astro'
+import '../assets/styles/project.css'
 
 interface Props {
   meta: SiteMeta
@@ -60,69 +61,3 @@ const thumbnail = cardthumbimage && !projectMedia.some((item) => item.kind === '
     </article>
   </main>
 </BaseLayout>
-
-<style>
-  .project-intro {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-block: clamp(1.25rem, 3vw, 2.5rem);
-  }
-  .project-intro h1 {
-    font-size: clamp(1.875rem, 5vw, 3.5rem);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.04em;
-    overflow-wrap: anywhere;
-  }
-  .project-icon {
-    width: clamp(3rem, 7vw, 4.5rem);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: contain;
-    border-radius: 0.5rem;
-    flex: none;
-  }
-  .project-media {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    max-width: 28rem;
-  }
-  .media-item {
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.5rem;
-    background: hsl(var(--muted));
-    scroll-margin-top: 5rem;
-  }
-  .media-wide { grid-column: 1 / -1; }
-  .media-item > a {
-    display: block;
-    outline-offset: -3px;
-  }
-  .media-item img, .media-item video, .media-item iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    border: 0;
-  }
-  .media-item:not(.media-wide) img { aspect-ratio: 4 / 5; }
-  .media-item video { background: #000; }
-  .media-item figcaption {
-    padding: 0.65rem 0.85rem;
-    font-size: 0.875rem;
-    color: hsl(var(--muted-foreground));
-  }
-  .project-story { display: grid; gap: 1.5rem; }
-  #content :global([id]) { scroll-margin-top: 5rem; }
-  @media (min-width: 48rem) {
-    .project-story.has-sidebar {
-      grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%);
-      align-items: start;
-      gap: clamp(1.5rem, 4vw, 3rem);
-    }
-  }
-</style>

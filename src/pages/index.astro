@@ -6,47 +6,40 @@ import PersonData from "../components/PersonData.astro";
 import PhotoSlideshow from "../components/PhotoSlideshow.astro";
 import PhotoTile from "../components/PhotoTile.astro";
 import ProfileLinks from "../components/ProfileLinks.tsx";
+import ProjectModal from "../components/ProjectModal.astro";
 import RecentlyPlayed from "../components/RecentlyPlayed.astro";
 import RecentlyWatched from "../components/RecentlyWatched.astro";
 import {
   Content as HomeIntro,
   frontmatter as intro,
 } from "../content/home-intro.md";
-import { getGitHubProjects } from "../github-projects.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import config from "../site.config";
-
-const { workingOn, releases } = await getGitHubProjects();
 
 const projects = [
   {
     name: "Owncast",
-    url: "https://owncast.online/",
-    detail: { url: "/project/owncast/", label: "About the project" },
+    url: "/project/owncast/",
     icon: "owncast-logo.svg",
     description:
       "An open-source server for hosting a live stream and chat on your own site.",
   },
   {
     name: "Ashbury",
-    url: "https://ashbury.app/",
+    url: "/project/ashbury/",
     icon: "ashbury-icon.png",
     description:
       "Forward your concert ticket confirmations to keep your shows in one place.",
   },
   {
     name: "Resume Rebel",
-    url: "https://resumerebel.biz/",
-    detail: {
-      url: "/project/resume-rebel/#launch-video",
-      label: "Learn more",
-    },
+    url: "/project/resume-rebel/",
     icon: "resume-rebel-icon.png",
     description: "Tailor your resume to each job using your real experience.",
   },
   {
     name: "Sweat Equity",
-    url: "https://drinksweatequity.wtf/",
+    url: "/project/sweat-equity/",
     icon: "sweat-equity.webp",
     description:
       "A lightly caffeinated citrus drink mix with electrolytes and L-theanine.",
@@ -84,40 +77,34 @@ const projects = [
         <h2 id="projects" class="text-xl font-medium mb-5">
           Things I've been working on
         </h2>
-        <ul class="grid grid-cols-2 gap-3 sm:gap-4">
-          {projects.map(({ name, url, icon, description, detail }) => (
-            <li class="relative min-w-0 rounded-md border p-3 sm:p-4">
-              <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                {icon && (
-                  <img
-                    src={`/project/${icon}`}
-                    alt=""
-                    width="48"
-                    height="48"
-                    class="size-10 shrink-0 rounded-md object-contain sm:size-12"
-                  />
-                )}
-                <h3 class="break-words text-lg font-medium sm:text-xl">
-                  <a
-                    href={url}
-                    class="item-link underline-offset-4 hover:underline focus-visible:underline"
-                  >
-                    {name}
-                  </a>
-                </h3>
-              </div>
-              <p class="mt-3 text-muted-foreground">{description}</p>
-              {detail && (
-                <a
-                  href={detail.url}
-                  class="relative z-1 inline-block mt-3 text-sm underline-offset-4 hover:underline focus-visible:underline"
-                >
-                  {detail.label}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <ProjectModal>
+          <ul class="grid grid-cols-2 gap-3 sm:gap-4">
+            {projects.map(({ name, url, icon, description }) => (
+              <li class="relative min-w-0 rounded-md border p-3 sm:p-4">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                  {icon && (
+                    <img
+                      src={`/project/${icon}`}
+                      alt=""
+                      width="48"
+                      height="48"
+                      class="size-10 shrink-0 rounded-md object-contain sm:size-12"
+                    />
+                  )}
+                  <h3 class="break-words text-lg font-medium sm:text-xl">
+                    <a
+                      href={url}
+                      class="item-link underline-offset-4 hover:underline focus-visible:underline"
+                    >
+                      {name}
+                    </a>
+                  </h3>
+                </div>
+                <p class="mt-3 text-muted-foreground">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </ProjectModal>
         <a
           href="/project/"
           class="inline-block mt-4 text-sm underline underline-offset-4"
@@ -147,62 +134,13 @@ const projects = [
 
       <ProfileLinks />
 
-      <PhotoTile file="gabe-next.webp" order={9} />
+      <PhotoTile file="gabe-dj.webp" order={11} />
     </div>
 
     <div class="home-col">
       <NowPlaying />
       <AshburyShows />
-
-      {(workingOn.length > 0 || releases.length > 0) && (
-        <section
-          id="github-activity"
-          aria-label="GitHub activity"
-          class="border-t pt-7 pb-10"
-        >
-          <div class="grid gap-6">
-            {workingOn.length > 0 && (
-              <div>
-                <h2 class="mb-2 font-medium">Working on</h2>
-                <ul class="space-y-2">
-                  {workingOn.map(({ nameWithOwner, url, description }) => (
-                    <li class="relative break-words">
-                      <a
-                        href={url}
-                        class="item-link underline-offset-4 hover:underline focus-visible:underline"
-                      >
-                        {nameWithOwner}
-                      </a>
-                      {description && (
-                        <p class="text-sm text-muted-foreground">
-                          {description}
-                        </p>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {releases.length > 0 && (
-              <div>
-                <h2 class="mb-2 font-medium">Recent releases</h2>
-                <ul class="space-y-2">
-                  {releases.map(({ nameWithOwner, url, tag }) => (
-                    <li class="relative break-words">
-                      <a
-                        href={url}
-                        class="item-link underline-offset-4 hover:underline focus-visible:underline"
-                      >
-                        {nameWithOwner} {tag}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
+      <RecentlyPlayed limit={6} />
     </div>
 
     <div class="home-col">
@@ -210,9 +148,7 @@ const projects = [
 
       <RecentlyWatched />
 
-      <PhotoTile file="gabe-dj.webp" order={11} />
-
-      <RecentlyPlayed limit={6} />
+      <PhotoTile file="gabe-next.webp" order={9} />
     </div>
     <div class="home-col home-full">
       <DrumMachine client:visible />
@@ -298,9 +234,6 @@ const projects = [
     .home-col > astro-island > section {
       order: 30;
     }
-    .home-col > #github-activity {
-      order: 12;
-    }
   }
   /* The drum machine's steps are too small for fingers on a phone. */
   @media (max-width: 47.999rem) {
@@ -312,6 +245,15 @@ const projects = [
     .home-layout {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: start;
+    }
+    /* The project cards grow to line up with the bottom of the photo beside them. */
+    .home-wide > section {
+      display: flex;
+      flex-direction: column;
+    }
+    .home-wide [data-project-links] {
+      display: grid;
+      flex: 1;
     }
     .home-layout > .home-wide {
       grid-column: span 2;

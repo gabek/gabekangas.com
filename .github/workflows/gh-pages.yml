@@ -32,7 +32,6 @@ jobs:
       - run: npm run check
       - run: npm run build
         env:
-          GITHUB_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN || github.token }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
       - run: npm test
@@ -48,8 +47,6 @@ jobs:
           find_section lately/index.html 'aria-labelledby="records-wanted"' 'The wishlist' || complete=false
           find_section lately/index.html 'aria-labelledby="shows"' 'Live events' || complete=false
           find_section index.html 'aria-labelledby="recently-watched"' 'Recently watched' || complete=false
-          # This one can be empty for good reason, so it does not hold anything back.
-          find_section index.html 'id="github-activity"' 'GitHub activity' || true
           echo "complete=$complete" >> "$GITHUB_OUTPUT"
       # An hourly build with something missing is skipped, which leaves the last complete site up.
       - name: Deploy

@@ -2,12 +2,12 @@
 title: Ashbury
 description: Forward your concert ticket confirmations to keep your shows in one place.
 featured: 2
-years: '2026–present'
+years: "2026–present"
 cardthumbimage: /project/ashbury-icon.png
-projectLink: { label: Visit Ashbury, url: 'https://ashbury.app/' }
+projectLink: { label: Visit Ashbury, url: "https://ashbury.app/" }
 projectMedia:
   - kind: video
-    label: Ashbury launch video
+    label: Ashbury promo video
     anchor: launch-video
     src: /project/ashbury-launch.mp4
     poster: /project/ashbury-launch-thumbnail.png

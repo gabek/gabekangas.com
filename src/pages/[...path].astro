@@ -9,6 +9,7 @@ import EntryTags from '../components/EntryTags.tsx'
 import PersonData from '../components/PersonData.astro'
 import ProfileLinks from '../components/ProfileLinks.tsx'
 import ProjectGallery from '../components/ProjectGallery.tsx'
+import ProjectModal from '../components/ProjectModal.astro'
 import SoundCloudTracks from '../components/SoundCloudTracks.astro'
 import { archivePath, archives, entries, entryImage, entryPath, entrySummary, isListed, listedArchives, pageSize, projectStatus, routeParam } from '../content'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -127,7 +128,7 @@ const meta = {
       ) : (
         <>
           {isProjectArchive
-            ? <ProjectGallery entries={archiveEntries!} />
+            ? <ProjectModal><ProjectGallery entries={archiveEntries!} /></ProjectModal>
             : <EntryList entries={archiveEntries!} />}
           {archive.entries.length > pageSize && (
             <nav aria-label="Pagination" class="mt-8 flex flex-wrap gap-5">
