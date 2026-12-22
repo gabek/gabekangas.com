@@ -1,3 +1,0 @@
-# Ruby on Rails, .NET and other Frameworks in life
-
-People say that working within restrictive frameworks give them freedom.  Is it true?

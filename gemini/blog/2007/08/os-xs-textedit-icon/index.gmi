@@ -1,5 +1,0 @@
-# OS X's TextEdit icon
-
-This is why I love Macs.
-
-![](http://nslog.com/imgs/mac/textedit_icon_enlarged.jpg)

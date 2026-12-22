@@ -1,0 +1,73 @@
+# Gabe Kangas
+
+> Gabe Kangas is a San Francisco software engineer at VSCO and the founder of Owncast, the open-source live streaming server. His background, career and projects.
+
+## About
+
+- [About Gabe](https://gabekangas.com/about/): His background and career history
+- [Appearances](https://gabekangas.com/appearances/): Interviews, podcasts and talks
+- [Lately](https://gabekangas.com/lately/): Music he has been playing, live shows he has been to, and his record collection
+- [Music](https://gabekangas.com/music/): Tracks he has made
+
+## Current projects
+
+- [Owncast](https://gabekangas.com/project/owncast/): Owncast is a self-hosted live video and web chat server for use with existing popular broadcasting software. Point your live stream at a server you personally control and regain ownership over your content.
+- [Ashbury](https://gabekangas.com/project/ashbury/): Forward your concert ticket confirmations to keep your shows in one place.
+- [Resume Rebel](https://gabekangas.com/project/resume-rebel/): Tailor your resume to each job using your real experience.
+- [Sweat Equity](https://gabekangas.com/project/sweat-equity/): A lightly caffeinated citrus drink mix with electrolytes and L-theanine.
+- [FediFunding](https://gabekangas.com/project/fedifunding/): Track funding goals and monthly expenses for open-source Fediverse projects.
+
+## Past projects
+
+- [Longtail Music](https://gabekangas.com/project/longtail-music/): Longtail Music was a loosely connected network of independent internet radio stations.
+- [node-internet-radio](https://gabekangas.com/project/node-internet-radio/): Get internet radio stream details via Node.js.
+- [The Bat Station](https://gabekangas.com/project/the-bat-station/): Gothy and dancy, with a 90s twist.
+- [The Bat Player for AppleTV](https://gabekangas.com/project/thebatplayer/): The Bat Player is an internet radio application for the AppleTV
+- [#TheCabin](https://gabekangas.com/project/thecabin/): Web, iOS, and Android clients for an IRC community that started in 1995.
+
+## Profiles and contact
+
+- [Email](mailto:gabek@real-ity.com): gabek@real-ity.com
+- [Fediverse](https://social.gabekangas.com/gabek): @gabek@social.gabekangas.com
+- [GitHub](https://github.com/gabek): gabek
+- [LinkedIn](https://www.linkedin.com/in/gabek/): Gabe Kangas
+- [SoundCloud](https://soundcloud.com/gabekangas): gabekangas
+- [Last.fm](https://www.last.fm/user/Gabek): Gabek
+- [Letterboxd](https://letterboxd.com/gabekangas/): gabekangas
+
+## Blog posts
+
+- [I miss Twitter](https://gabekangas.com/blog/2026/09/i-miss-twitter/): 2026. The title is a bit click-bait-y, but let me explain. Let's discuss The Fediverse.
+- [Owncasts for iOS and tvOS get updates!](https://gabekangas.com/blog/2026/08/owncasts-for-ios-and-tvos-get-updates/): 2026. Against all odds, there is now a native iOS and tvOS way for you to watch Owncast-powered live video streams if that is something that appeals to you. See why this application exists, what it is, what it is not, and just a little bit about why Apple sucks.
+- [Five Years of Owncast](https://gabekangas.com/blog/2025/05/five-years-of-owncast/): 2025
+- [Today marks four years of Owncast](https://gabekangas.com/blog/2024/05/today-marks-four-years-of-owncast/): 2024. May 23rd, 2024 marks the 4th anniversary of the first commit of Owncast
+- [Owncasts - A new iOS and tvOS application for viewing Owncast-powered live video streams](https://gabekangas.com/blog/2024/01/owncasts-a-new-ios-and-tvos-application-for-viewing-owncast-powered-live-video-streams/): 2024. Against all odds, there is now a native iOS and tvOS way for you to watch Owncast-powered live video streams if that is something that appeals to you. See why this application exists, what it is, what it is not, and just a little bit about why Apple sucks.
+- [Thank you for making Owncast a success in 2023](https://gabekangas.com/blog/2024/01/thank-you-for-making-owncast-a-success-in-2023/): 2024. You can define success any way you like. But I'm happy with the direction of the project, and I'm thankful for everyone who has helped make it happen.
+- [Upcoming Owncast features](https://gabekangas.com/blog/2023/04/upcoming-owncast-features/): 2023. When the housekeeping rewrite and refactoring is done, I'm looking forward to building some new features.
+- [Owncast v0.1.0 Retrospective - Frontend Web Rewrite](https://gabekangas.com/blog/2023/02/owncast-v0.1.0-retrospective-frontend-web-rewrite/): 2023. One of the high level goals for Owncast since day one was hackibility, but this created downsides. It was time for a change.
+- [Owncast v0.1.0 Retrospective - Redesign](https://gabekangas.com/blog/2023/02/owncast-v0.1.0-retrospective-redesign/): 2023. Some behind the scenes discussion design challenges of the new release.
+- [Common sense doesn't scale](https://gabekangas.com/blog/2022/12/common-sense-doesnt-scale/): 2022
+- [Decentralized discovery](https://gabekangas.com/blog/2022/08/decentralized-discovery/): 2022. Discussion and brainstorming around exploring decentralized discovery.
+- [Ship software, not code](https://gabekangas.com/blog/2022/06/ship-software-not-code/): 2022. Software and code are different things. I want to discuss why this matters and why we need to get more software in more people's hands.
+- [Being a part of a team](https://gabekangas.com/blog/2022/05/being-a-part-of-a-team/): 2022
+- [An exciting update about Owncast](https://gabekangas.com/blog/2021/06/an-exciting-update-about-owncast/): 2021. Some news to share about Owncast
+- [A personal update about career and the future](https://gabekangas.com/blog/2021/04/a-personal-update-about-career-and-the-future/): 2021. It's time for me to find work. Easier said than done.
+- [A brief update on Owncast](https://gabekangas.com/blog/2020/12/a-brief-update-on-owncast/): 2020. I haven't made an update about Owncast on my own site for a while, so I wanted to do that. In short, things are super exciting!
+- [Apple Has Shut Down The Bat Player](https://gabekangas.com/blog/2020/08/apple-has-shut-down-the-bat-player/): 2020
+- [Owncast: A project to take control over your own live streaming](https://gabekangas.com/blog/2020/06/owncast-a-project-to-take-control-over-your-own-live-streaming/): 2020. With the explosion of live streaming due to the 2020 COVID-19 Pandemic people are flocking to the large internet service companies. Maybe there can be an alternative.
+- [Some recent projects for my DJ mix hobby](https://gabekangas.com/blog/2020/05/some-recent-projects-for-my-dj-mix-hobby/): 2020. I picked up a hobby of streaming and sharing DJ mixes. Here is some tooling I built to simplify and add functionality to some of that.
+- [When work becomes life: A Pandemic story](https://gabekangas.com/blog/2020/03/when-work-becomes-life-a-pandemic-story/): 2020. When everything is taken away except for your job, you better really, really love your job.
+- [Goodbye Longtail Music](https://gabekangas.com/blog/2019/12/goodbye-longtail-music/): 2019
+- [It's time a for change: I'm trying Linux on the desktop](https://gabekangas.com/blog/2019/05/its-time-a-for-change-im-trying-linux-on-the-desktop/): 2019. I felt the need to do something different on my personal machine, and spend more time in Linux. Here are my observations.
+- [I'm discontinuing work on Mastochist for Mastodon](https://gabekangas.com/blog/2019/04/im-discontinuing-work-on-mastochist-for-mastodon/): 2019. I spent a whole lot of time building something, so let me explain why I will not be releasing it.
+- [A journey through my music tastes](https://gabekangas.com/blog/2019/03/a-journey-through-my-music-tastes/): 2019. Where I look back at how I ended up with my current music preferences.
+- [Working with others on personal projects](https://gabekangas.com/blog/2019/02/working-with-others-on-personal-projects/): 2019. How do you emulate the feeling of working with others when you're working alone?
+- [Can we encourage Facebook employees to go elsewhere?](https://gabekangas.com/blog/2019/02/can-we-encourage-facebook-employees-to-go-elsewhere/): 2019. They're talented, so why not put that talent to good use?
+- [New web site for 2019](https://gabekangas.com/blog/2019/01/new-web-site-for-2019/): 2019. For the first time in a long time, a new personal home page! I talk a bit about why, and the tools I used.
+- [My 2018 in review](https://gabekangas.com/blog/2018/12/my-2018-in-review/): 2018. A recap of the past year, including projects, products, and my usage of social networks past, present and future.
+- [Your internet sucks.](https://gabekangas.com/blog/2018/07/your-internet-sucks./): 2018. My thoughts on mainstream corporate internet products and putting new coats of paint on top of internet standards.
+- [Why your tech stack matters (It's not why you think)](https://gabekangas.com/blog/2018/02/why-your-tech-stack-matters-its-not-why-you-think/): 2018. My thoughts on cross-platform development solutions given the rise in popularity of React Native.
+- [Introducing Longtail Music](https://gabekangas.com/blog/2017/04/introducing-longtail-music/): 2017. I talk about internet radio and my attempt to bring it in front of a new audience.
+- [Why I love developing for the Apple TV](https://gabekangas.com/blog/2016/07/why-i-love-developing-for-the-apple-tv/): 2016
+- [Goodbye, Rdio](https://gabekangas.com/blog/2015/11/goodbye-rdio/): 2015. I chronicle my time as a user and employee of the much-loved music streaming service.
+- [Launching The Bat Player on the Roku Store and its aftermath](https://gabekangas.com/blog/2015/07/launching-the-bat-player-on-the-roku-store-and-its-aftermath/): 2015

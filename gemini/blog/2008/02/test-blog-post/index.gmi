@@ -1,3 +1,0 @@
-# Test blog post
-
-Just a test blog post to see if RSS parsing in \#TheCabin is working.

@@ -1,5 +1,0 @@
-# The New Pornographers - Bleeding Heart Show
-
-I\'m in the audience somewhere. From the Pitchfork festival this past summer.
-
-<object width="400" height="325">{=html}<param name="movie" value="http://media.imeem.com/v/_whIurEM7d/aus=false/pv=2">{=html} <param name="allowFullScreen" value="true">{=html} <embed src="http://media.imeem.com/v/_whIurEM7d/aus=false/pv=2" type="application/x-shockwave-flash" width="400" height="325" allowfullscreen="true">{=html}</embed>{=html}</object>{=html}

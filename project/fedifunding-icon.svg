@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#783e30"/>
+  <!-- Connected projects, each with its own funded share of a budget. -->
+  <path d="M140 148L256 100L372 148" fill="none" stroke="#fff3dd" stroke-width="14" stroke-linecap="round"/>
+  <g fill="#edbc66" stroke="#783e30" stroke-width="10">
+    <circle cx="140" cy="148" r="25"/>
+    <circle cx="256" cy="100" r="25"/>
+    <circle cx="372" cy="148" r="25"/>
+  </g>
+  <g fill="#edbc66">
+    <rect x="112" y="316" width="56" height="76" rx="12"/>
+    <rect x="228" y="220" width="56" height="172" rx="12"/>
+    <rect x="344" y="268" width="56" height="124" rx="12"/>
+  </g>
+  <g fill="none" stroke="#fff3dd" stroke-width="14">
+    <rect x="112" y="208" width="56" height="184" rx="14"/>
+    <rect x="228" y="160" width="56" height="232" rx="14"/>
+    <rect x="344" y="208" width="56" height="184" rx="14"/>
+  </g>
+</svg>
