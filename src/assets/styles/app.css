@@ -79,7 +79,7 @@ header-component a[href='/search'] {
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: #141414ed;
+  background: #141414b3;
   color: #fff;
 }
 .play-icon::before {

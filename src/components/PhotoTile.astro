@@ -1,0 +1,49 @@
+---
+// A photo that opens the slideshow, and that PhotoSlideshow swaps for others while it is in view.
+import { getImage } from 'astro:assets'
+import { photos } from '../photos'
+
+interface Props { file: string; order: number; eager?: boolean }
+const { file, order, eager = false } = Astro.props
+const index = photos.findIndex((photo) => photo.file === file)
+const { image, alt } = photos[index]
+const tile = await getImage({ src: image, widths: [400, 800, 1100], format: 'webp' })
+---
+
+<figure class="home-photo" style={`--o: ${order}`}>
+  <button type="button" class="photo-tile" data-photo-tile={index} aria-label={`Open photo: ${alt}`} style={`aspect-ratio: ${image.width} / ${image.height}`}>
+    <img src={tile.src} srcset={tile.srcSet.attribute} sizes="(min-width: 64rem) 21rem, 100vw" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="countdown" aria-hidden="true" hidden></span>
+  </button>
+</figure>
+
+<style>
+  .photo-tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+  }
+  .photo-tile:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: -2px; }
+  /* The tile keeps the shape of its own photo, whatever is in it. */
+  .photo-tile :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    backface-visibility: hidden;
+  }
+  /* Fills up until the photo changes. PhotoSlideshow moves it once a second, and this smooths the steps. */
+  .countdown {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    height: 2px;
+    background: hsl(var(--primary) / 0.6);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s linear;
+  }
+  .countdown[hidden] { display: none; }
+</style>

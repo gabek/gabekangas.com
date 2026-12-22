@@ -1,5 +1,5 @@
-import { copyFile, mkdir } from 'node:fs/promises'
-import { join, dirname } from 'node:path'
+import { copyFile, mkdir, readdir, rm } from 'node:fs/promises'
+import { dirname, join, parse } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import AstroPure from 'astro-pure'
 import react from '@astrojs/react'
@@ -36,6 +36,23 @@ export default defineConfig({
             const decoded = join(root, pathname.replaceAll('%23', '#'), 'index.html')
             await mkdir(dirname(decoded), { recursive: true })
             await copyFile(encoded, decoded)
+          }
+        }
+      }
+    },
+    {
+      name: 'unpublish-original-photos',
+      hooks: {
+        // Astro publishes the originals beside the resized copies that pages use. Those can carry
+        // where a photo was taken, so only the copies, which have that stripped, go online.
+        'astro:build:done': async ({ dir }) => {
+          const assets = fileURLToPath(new URL('./_astro/', dir))
+          const originals = (await readdir(new URL('./src/photos/', import.meta.url))).map(parse)
+          for (const file of await readdir(assets)) {
+            // An original is "name.hash.ext"; a copy is "name.hash_settings.webp".
+            const isOriginal = originals.some(({ name, ext }) =>
+              file.startsWith(`${name}.`) && file.endsWith(ext) && file.length === name.length + ext.length + 9)
+            if (isOriginal) await rm(join(assets, file))
           }
         }
       }
