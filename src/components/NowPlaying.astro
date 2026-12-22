@@ -1,0 +1,112 @@
+---
+import { apiKey } from '../lastfm.mjs'
+import ArtPlayButton from './ArtPlayButton.astro'
+
+interface Props { large?: boolean }
+const { large = false } = Astro.props
+---
+
+{/* Filled in and shown by the browser, only while something is playing. */}
+{apiKey && (
+  <section data-now-playing data-key={apiKey} hidden aria-labelledby="now-playing" class="border-t pt-7 pb-10">
+    <div class:list={['relative flex items-center', large ? 'gap-5' : 'gap-4']}>
+      {/* Above the title link, which covers the rest of the card. */}
+      <div class:list={['relative z-1 shrink-0 rounded-md bg-muted', large ? 'size-24 sm:size-36' : 'size-24']}>
+        <img data-fallback alt="" width="250" height="250" referrerpolicy="no-referrer" class="size-full rounded-md object-cover" />
+        <ArtPlayButton label="Play a preview" hidden />
+      </div>
+      <div class="min-w-0 break-words">
+        <h2 id="now-playing" class="flex items-center gap-2 text-sm font-medium text-primary">
+          <span aria-hidden="true" class="now-dot"></span>Gabe is listening right now
+        </h2>
+        <a class:list={['item-link mt-1 block font-medium underline-offset-4 hover:underline focus-visible:underline', large ? 'text-2xl sm:text-3xl' : 'text-xl']}></a>
+        <p class="mt-1 text-muted-foreground"></p>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .now-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .now-dot { animation: now-pulse 1.6s ease-in-out infinite; }
+  }
+  @keyframes now-pulse {
+    50% { opacity: 0.3; }
+  }
+</style>
+
+<script>
+  import { albumSearchUrl, findArtistPhoto, findTrack, trackSearchUrl } from '../deezer.mjs'
+  import { songTitle, searchDeezer } from '../deezer-browser'
+  import { placeholder } from '../placeholder'
+  import { PLAY_EVENT, STATE_EVENT, playback, type Track } from '../soundcloud'
+
+  let current: Track | undefined
+  // Preview links last 15 minutes, so a track that is still on gets looked up again before that.
+  const lookupLifetime = 10 * 60_000
+  let lookedUp = 0
+
+  // Last.fm marks the newest track as "now playing" while it is still on; the built page cannot know that.
+  async function update() {
+    const card = document.querySelector<HTMLElement>('[data-now-playing]')
+    if (!card || document.hidden) return
+    try {
+      const response = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=Gabek&limit=1&format=json&api_key=${card.dataset.key}`)
+      const track = (await response.json()).recenttracks?.track?.[0]
+      if (track?.['@attr']?.nowplaying !== 'true' || !String(track.url).startsWith('https://www.last.fm/')) {
+        card.hidden = true
+        return
+      }
+      if (card.dataset.track === track.url && Date.now() - lookedUp < lookupLifetime) {
+        card.hidden = false
+        return
+      }
+      const artist: string = track.artist?.['#text'] ?? ''
+      const album: string = track.album?.['#text'] ?? ''
+      const cover: string = track.image?.at(-1)?.['#text'] ?? ''
+      const { photo, preview } = findTrack(await searchDeezer(trackSearchUrl(artist, track.name)), artist, track.name)
+      const picture = photo ||
+        (album && findArtistPhoto(await searchDeezer(albumSearchUrl(artist, album)), artist, album)) || cover
+
+      card.querySelector('img')!.src = picture.startsWith('https://') ? picture : placeholder
+      const link = card.querySelector('a')!
+      link.href = track.url
+      link.textContent = track.name
+      card.querySelector('p')!.textContent = artist
+      card.querySelector('button')!.hidden = !preview
+      current = { url: track.url, title: songTitle(track.name, artist), artwork: picture || undefined, clip: preview, list: 'Gabe is listening right now', page: '/lately/' }
+      card.dataset.track = track.url
+      showState()
+      lookedUp = Date.now()
+      card.hidden = false
+    } catch {
+      // Leave the card as it is if Last.fm cannot be reached.
+    }
+  }
+
+  function showState() {
+    const card = document.querySelector<HTMLElement>('[data-now-playing]')
+    if (!card) return
+    const playing = playback.playing && playback.url === card.dataset.track
+    const button = card.querySelector('button')!
+    button.toggleAttribute('data-playing', playing)
+    button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} a preview of ${card.querySelector('a')!.textContent}`)
+  }
+
+  document.addEventListener(STATE_EVENT, showState)
+  document.addEventListener('astro:page-load', () => {
+    document.querySelector('[data-now-playing] button')?.addEventListener('click', () => {
+      if (current) document.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: { track: current, queue: [] } }))
+    })
+    void update()
+  })
+  document.addEventListener('visibilitychange', update)
+  setInterval(update, 60_000)
+</script>

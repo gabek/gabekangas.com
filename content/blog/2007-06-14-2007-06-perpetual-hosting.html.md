@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/06/perpetual-hosting/"
 layout: post
 title: Perpetual Hosting
 categories:

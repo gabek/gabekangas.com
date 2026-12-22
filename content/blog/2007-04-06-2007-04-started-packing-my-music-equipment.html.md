@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/04/started-packing-my-music-equipment/"
 layout: post
 title: Started packing my music equipment
 categories:

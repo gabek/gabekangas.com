@@ -1,11 +1,11 @@
 ---
+permalink: "/blog/2024/01/owncasts-a-new-ios-and-tvos-application-for-viewing-owncast-powered-live-video-streams/"
 title: "Owncasts - A new iOS and tvOS application for viewing Owncast-powered live video streams"
 description: "Against all odds, there is now a native iOS and tvOS way for you to watch Owncast-powered live video streams if that is something that appeals to you. See why this application exists, what it is, what it is not, and just a little bit about why Apple sucks."
 date: 2024-01-14T09:46:12-08:00
 images: ["/blog/images/owncasts-logo.jpeg"]
 draft: false
 ---
-
 ## Owncast is server software. That's it
 
 First off, I want to clarify: [Owncast](https://owncast.online) is server software for anybody to run their own, independent, decentralized, completely standalone video streams. It provides some additional features that streamers and their viewers can use, but at its core it's a piece of video server software. That's what I, personally, care about, and that's primarily the value I want the project to offer you. Everything else is secondary.

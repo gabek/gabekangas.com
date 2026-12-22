@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2023/02/owncast-v0.1.0-retrospective-frontend-web-rewrite/"
 title: Owncast v0.1.0 Retrospective - Frontend Web Rewrite
 description: One of the high level goals for Owncast since day one was hackibility, but this created downsides. It was time for a change.
 date: "2023-02-17"
@@ -11,7 +12,6 @@ tags:
   - web development
 author: "Gabe Kangas"
 ---
-
 This post is a continuation of posts leading up to Owncast v0.1.0 that discusses some of the high level goals for the release. Read the first post about a [Owncast redesign](/blog/2023/02/owncast-v0.1.0-retrospective-redesign/) for part 1.
 
 ## Hack the planet!

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/01/so-im-working-on-music/"
 layout: post
 title: So i'm working on music
 categories:

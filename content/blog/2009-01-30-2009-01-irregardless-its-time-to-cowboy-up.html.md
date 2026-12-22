@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/01/irregardless-its-time-to-cowboy-up/"
 layout: post
 title: Irregardless, it's time to cowboy up
 categories:

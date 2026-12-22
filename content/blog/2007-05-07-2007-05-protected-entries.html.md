@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/05/protected-entries/"
 layout: post
 title: Protected entries
 categories:

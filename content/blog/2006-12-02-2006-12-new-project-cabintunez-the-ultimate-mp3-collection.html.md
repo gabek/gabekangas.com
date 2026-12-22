@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2006/12/new-project-cabintunez.-the-ultimate-mp3-collection./"
 layout: post
 title: 'New project: CabinTunez.  The ultimate mp3 collection.'
 categories:

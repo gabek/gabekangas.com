@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/02/help-me-pick-out-new-prescription-glasses/"
 layout: post
 title: Help me pick out new prescription glasses
 categories:

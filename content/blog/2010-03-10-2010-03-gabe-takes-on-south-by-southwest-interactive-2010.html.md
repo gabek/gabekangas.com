@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/03/gabe-takes-on-south-by-southwest-interactive-2010/"
 layout: post
 title: Gabe takes on South by Southwest Interactive 2010
 categories:

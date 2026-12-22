@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/04/gabes-smart-shuffle.-one-playlist-to-rule-them-all./"
 layout: post
 title: Gabe's Smart Shuffle.  One playlist to rule them all.
 categories:

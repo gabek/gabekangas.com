@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2020/03/when-work-becomes-life-a-pandemic-story/"
 title: 'When work becomes life: A Pandemic story'
 description: 'When everything is taken away except for your job, you better really, really love your job.'
 date: '2020-03-23'
@@ -22,7 +23,6 @@ images: ["/blog/images/at-least-we-have-our-job-and-can-work-from-home.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 There's no lack of thinkpieces around the lockdowns and global work from home changes taking place.  But I wanted to discuss a different angle that people don't seem to be discussing, at least publicly.
 
 Right now the internet is flooded with screenshots of Zoom video conferences, everyone smiling, talking about their cute background images and how comfortable it is to be home.  They're talking about how they're working more efficient than ever, how they can just roll out of bed and immediately start working.  Others are saying that it's like nothing changed.  Everyone quietly implying that **there's nothing more to life than work and as long as you can be productive things are great**.

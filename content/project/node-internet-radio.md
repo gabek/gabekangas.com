@@ -1,4 +1,5 @@
 ---
+permalink: "/project/node-internet-radio/"
 title: 'node-internet-radio'
 description: 'Get internet radio stream details via Node.js.'
 # cardthumbimage: '/images/default-small.jpg' #optional: default solid color if unset
@@ -12,7 +13,6 @@ tags:
   - 'internet radio'
   - 'project'
 ---
-
 Node.js module to get Now Playing information from an internet radio stream in the form of the following object:
 
 ```

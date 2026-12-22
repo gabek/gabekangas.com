@@ -1,0 +1,21 @@
+---
+// Covers the artwork in the nearest positioned parent. Set data-playing on the button to show pause.
+interface Props { label: string; hidden?: boolean }
+const { label, hidden } = Astro.props
+---
+
+<button type="button" aria-label={label} {hidden}>
+  <span class="play-icon" aria-hidden="true"></span>
+</button>
+
+<style>
+  button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-radius: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+  button[hidden] { display: none; }
+</style>

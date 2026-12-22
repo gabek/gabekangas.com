@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/rasputina-last-night/"
 layout: post
 title: Rasputina last night
 categories:

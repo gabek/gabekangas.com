@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2016/07/why-i-love-developing-for-the-apple-tv/"
 layout: post
 title: Why I love developing for the Apple TV
 categories: []

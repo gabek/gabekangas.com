@@ -1,4 +1,4 @@
-.vercel/
-public/
-resources/
-.hugo_build.lock
+.astro/
+dist/
+node_modules/
+!/static/

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/06/the-world-of-stupid-man-the-comic-book/"
 layout: post
 title: The World of Stupid Man, the Comic Book
 categories:

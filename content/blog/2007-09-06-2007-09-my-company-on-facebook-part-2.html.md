@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/09/my-company-on-facebook-part-2/"
 layout: post
 title: My company on Facebook part 2
 categories:

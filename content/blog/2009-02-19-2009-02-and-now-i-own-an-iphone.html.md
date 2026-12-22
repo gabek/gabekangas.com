@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/02/and-now-i-own-an-iphone/"
 layout: post
 title: And now I own an iPhone
 categories:

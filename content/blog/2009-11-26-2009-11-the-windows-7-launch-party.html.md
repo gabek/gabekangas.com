@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/11/the-windows-7-launch-party/"
 layout: post
 title: The Windows 7 Launch Party
 categories:

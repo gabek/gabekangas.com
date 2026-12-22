@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/should-i-create-a-work-category/"
 layout: post
 title: Should I create a work category?
 categories:

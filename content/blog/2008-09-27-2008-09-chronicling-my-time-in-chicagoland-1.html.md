@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/09/chronicling-my-time-in-chicagoland-%231/"
 layout: post
 title: 'Chronicling my time in Chicagoland #1'
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/02/working-with-others-on-personal-projects/"
 title: 'Working with others on personal projects'
 description: "How do you emulate the feeling of working with others when you're working alone?"
 date: '2019-02-16'
@@ -23,7 +24,6 @@ images: ["/blog/images/working-with-others-on-personal-projects.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 I like working with other people.  I like having people to throw ideas off of, and having sanity checks for approaches I'm taking with things.  I like the additional creativity that happens when you have another voice in the conversation and I like learning from people who know more about a topic than I do.
 
 This is generally pretty difficult with personal projects.  And for whatever reason many of my projects start with me using a technology I've never used before.  So I wanted to write a bit about my experiences, and my attempts to try to add other voices to something that at it's core is only my thing.

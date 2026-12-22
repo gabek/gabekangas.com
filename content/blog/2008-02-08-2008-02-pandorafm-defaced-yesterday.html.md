@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/02/pandorafm-defaced-yesterday/"
 layout: post
 title: PandoraFM defaced yesterday
 categories:

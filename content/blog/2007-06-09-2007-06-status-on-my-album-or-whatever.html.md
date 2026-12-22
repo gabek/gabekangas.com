@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/06/status-on-my-album-or-whatever/"
 layout: post
 title: Status on my album, or whatever
 categories:

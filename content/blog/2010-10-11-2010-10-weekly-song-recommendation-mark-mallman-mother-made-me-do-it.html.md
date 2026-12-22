@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/10/weekly-song-recommendation-mark-mallman-mother-made-me-do-it/"
 layout: post
 title: 'Weekly Song Recommendation: Mark Mallman - Mother Made Me Do It'
 categories:

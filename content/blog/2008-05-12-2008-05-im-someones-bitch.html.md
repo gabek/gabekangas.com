@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/05/im-someones-bitch/"
 layout: post
 title: I'm someone's bitch
 categories:

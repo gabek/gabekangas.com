@@ -1,0 +1,128 @@
+---
+import type { SiteMeta } from 'astro-pure/types'
+import type { Entry } from '../content'
+import { integ } from '../site.config'
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+  meta: SiteMeta
+  project: Entry['data']
+  status: 'active' | 'retired'
+}
+
+const { meta, project, status } = Astro.props
+const { projectMedia = [], projectLink, cardthumbimage, title, description, years } = project
+const thumbnail = cardthumbimage && !projectMedia.some((item) => item.kind === 'image' && item.src === cardthumbimage)
+  ? cardthumbimage
+  : undefined
+---
+
+<BaseLayout {meta}>
+  <main class="project-page">
+    <a href="/project/" class="text-sm underline underline-offset-4">← All projects</a>
+    <article>
+      <header class="project-intro">
+        {thumbnail && <img class="project-icon" src={thumbnail} alt="" width="72" height="72" />}
+        <div class="min-w-0">
+          <h1>{title}</h1>
+          <p class="mt-1 text-sm text-muted-foreground">
+            {status === 'active' ? 'Active project' : 'Retired project'}{years && ` · ${years}`}
+          </p>
+          {description && <p class="mt-2 max-w-prose text-muted-foreground">{description}</p>}
+          {projectLink && <a class="mt-3 inline-block font-medium underline underline-offset-4" href={projectLink.url}>{projectLink.label}</a>}
+        </div>
+      </header>
+      <div class:list={['project-story', projectMedia.length > 0 && 'has-sidebar']}>
+        <div id="content" class:list={[integ.typography.class, 'min-w-0 overflow-x-auto', !projectMedia.length && 'max-w-none']}>
+          <slot />
+        </div>
+        {projectMedia.length > 0 && (
+          <aside class="project-media" aria-label="Project media">
+            {projectMedia.map((item, index) => (
+              <figure class:list={['media-item', (index === 0 || item.kind !== 'image') && 'media-wide']} id={item.anchor}>
+                {item.kind === 'image' ? (
+                  <a href={item.src} aria-label={`View full size: ${item.label}`}>
+                    <img src={item.src} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  </a>
+                ) : item.kind === 'video' ? (
+                  <video src={item.src} poster={item.poster} controls playsinline preload="none" aria-label={item.label}>
+                    <a href={item.src}>Download {item.label}</a>
+                  </video>
+                ) : (
+                  <iframe src={`https://player.vimeo.com/video/${item.id}`} title={item.label} loading="lazy" allowfullscreen></iframe>
+                )}
+                <figcaption>{item.label}</figcaption>
+              </figure>
+            ))}
+          </aside>
+        )}
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .project-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-block: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .project-intro h1 {
+    font-size: clamp(1.875rem, 5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  .project-icon {
+    width: clamp(3rem, 7vw, 4.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    flex: none;
+  }
+  .project-media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: 28rem;
+  }
+  .media-item {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.5rem;
+    background: hsl(var(--muted));
+    scroll-margin-top: 5rem;
+  }
+  .media-wide { grid-column: 1 / -1; }
+  .media-item > a {
+    display: block;
+    outline-offset: -3px;
+  }
+  .media-item img, .media-item video, .media-item iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border: 0;
+  }
+  .media-item:not(.media-wide) img { aspect-ratio: 4 / 5; }
+  .media-item video { background: #000; }
+  .media-item figcaption {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .project-story { display: grid; gap: 1.5rem; }
+  #content :global([id]) { scroll-margin-top: 5rem; }
+  @media (min-width: 48rem) {
+    .project-story.has-sidebar {
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%);
+      align-items: start;
+      gap: clamp(1.5rem, 4vw, 3rem);
+    }
+  }
+</style>

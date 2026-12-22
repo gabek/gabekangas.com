@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/07/mourning-the-loss-of-an-office/"
 layout: post
 title: Mourning the loss of an office
 categories:

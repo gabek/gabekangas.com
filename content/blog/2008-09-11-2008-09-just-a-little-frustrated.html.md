@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/09/just-a-little-frustrated/"
 layout: post
 title: Just a little frustrated
 categories:

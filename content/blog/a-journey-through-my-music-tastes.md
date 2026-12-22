@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/03/a-journey-through-my-music-tastes/"
 title: 'A journey through my music tastes'
 description: 'Where I look back at how I ended up with my current music preferences.'
 date: 2019-03-09
@@ -23,7 +24,6 @@ images: ["/blog/images/a-journey-through-my-music-tastes.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 *I've had this blog post as a draft for a couple months now.  And who knows how long it would have stayed as a draft, but [Keith Flint of The Prodigy died this week](https://consequenceofsound.net/2019/03/the-prodigy-keith-flint-dead/), and given how much I owe to The Prodigy being one of my earliest electronic loves, I felt I should actually publish it.*
 
 <hr>
@@ -50,7 +50,7 @@ Admittedly my music taste didn't start forming in earnest until I left High Scho
 
 Another rare High School discovery was The Prodigy's Fat of the Land.  I mentioned above how the Hackers soundtrack was my first taste of the band, but Fat of the Land changed everything for The Prodigy, and for me as well.  One of my friends had recently put one of those crazy 90s sound systems in his car and loved showing off the subwoofer. That was the first time I had heard The Prodigy's "Breathe".  **It was electronic, dancable, but with a hard punk edge to it**.  I was primed to soon dig deep into their discography and have a long-lasting favorite.
 
-{{< youtube 6_PAHbqq-o4 >}}
+<iframe src="https://www.youtube-nocookie.com/embed/6_PAHbqq-o4" title="YouTube video" width="560" height="315" loading="lazy" allowfullscreen></iframe>
 
 <p>
 
@@ -68,7 +68,7 @@ While sometimes I discovered music through explicit recommendations and listenin
 
 I started going to concerts seriously when I was around 20. The first band I started to see live was [Kill Hannah](https://en.wikipedia.org/wiki/Kill_Hannah).  They were still a local Chicago band at the time and hadn't yet released their major label debut so they were playing a lot of shows nearby, often opening for larger touring acts. One notable show was seeing them open for Shiny Toy Guns. Shiny Toy Guns wasn't huge at the time, but they were touring. And this show they did in Chicago was horrible. To this day I don't know what the problem was, since I'm now a fan of the band and have seen them probably 5 times at this point. But they sounded so bad when I was first introduced to them that the crowd was laughing.
 
-{{< youtube ncWKerhpx_o >}}
+<iframe src="https://www.youtube-nocookie.com/embed/ncWKerhpx_o" title="YouTube video" width="560" height="315" loading="lazy" allowfullscreen></iframe>
 
 <p><br>
 
@@ -88,7 +88,7 @@ I was a late in life Nine Inch Nails fan.  I liked them, but I wasn't a real fan
 
 You can say I became a Nine Inch Nails fan around the "With Teeth" era, and that's kind of a rebirth of Nine Inch Nails, so it was appropriate.  It was six years since their last album, so I was on board for the new stuff.  But it was ["Year Zero"](https://en.wikipedia.org/wiki/With_Teeth), the next album that changed everything for me.  It is to this day one of the greatest beginning to end albums I've ever heard.  I almost think Trent Reznor sat around thinking "What would Gabe want?  A concept album about a dystopian future?  Done.  Glitchy drums?  Done.  A song that ends with [a crazy squealing synth solo?](https://youtu.be/yhXlyvPom64?t=245)?  Let's do it."  Everybody has one of those albums that got them through some dark places in life, and this is that album for me.
 
-{{< youtube BRCR6onaASU >}}
+<iframe src="https://www.youtube-nocookie.com/embed/BRCR6onaASU" title="YouTube video" width="560" height="315" loading="lazy" allowfullscreen></iframe>
 
 <p><br>
 

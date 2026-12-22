@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2018/07/your-internet-sucks./"
 layout: post
 title: Your internet sucks.
 description: My thoughts on mainstream corporate internet products and putting new coats of paint on top of internet standards.

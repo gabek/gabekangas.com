@@ -1,0 +1,88 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import type { SiteMeta } from 'astro-pure/types'
+import config from 'virtual:config'
+
+export type Props = SiteMeta & { noindex?: boolean }
+
+const { articleDate, description, noindex, ogImage, title } = Astro.props
+
+const siteTitle = title === config.title ? title : `${title} ${config.titleDelimiter} ${config.title}`
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.site ?? Astro.url).href
+const socialImageAlt = ogImage ? title : `${config.title}: ${config.description}`
+---
+
+<meta charset='utf-8' />
+<meta
+  content='width=device-width, initial-scale=1.0, shrink-to-fit=no, viewport-fit=cover'
+  name='viewport'
+/>
+<meta content='IE=edge' http-equiv='X-UA-Compatible' />
+<title>{siteTitle}</title>
+
+{/* Icons / Favicon */}
+<link rel='icon' type={config.favicon.type} href={config.favicon.href} />
+<link rel='shortcut icon' type={config.favicon.type} href={config.favicon.href} />
+<link rel='icon' type='image/png' sizes='32x32' href='/favicon/favicon-32x32.png' />
+<link rel='icon' type='image/png' sizes='16x16' href='/favicon/favicon-16x16.png' />
+
+{/* Canonical URL */}
+<link rel='canonical' href={canonicalURL} />
+
+{/* Primary Meta Tags */}
+<meta content={siteTitle} name='title' />
+<meta content={description} name='description' />
+<meta content={config.author} name='author' />
+{noindex && <meta content='noindex' name='robots' />}
+
+{/* Theme Color */}
+{/* <meta content='' name='theme-color' /> */}
+<meta name='color-scheme' content='light dark' />
+
+{/* Open Graph / Facebook */}
+<meta content={articleDate ? 'article' : 'website'} property='og:type' />
+<meta content={title} property='og:title' />
+<meta content={description} property='og:description' />
+<meta content={canonicalURL} property='og:url' />
+<meta content={config.title} property='og:site_name' />
+<meta content={config.locale.attrs} property='og:locale' />
+<meta content={socialImageURL} property='og:image' />
+<meta content={socialImageAlt} property='og:image:alt' />
+{!ogImage && (
+  <>
+    <meta content='1200' property='og:image:width' />
+    <meta content='630' property='og:image:height' />
+  </>
+)}
+{
+  articleDate && (
+    <>
+      <meta content={config.author} property='article:author' />
+      <meta content={articleDate} property='article:published_time' />
+    </>
+  )
+}
+
+{/* Twitter / X and others that read these names */}
+<meta content='summary_large_image' name='twitter:card' />
+<meta content={title} name='twitter:title' />
+<meta content={description} name='twitter:description' />
+<meta content={socialImageURL} name='twitter:image' />
+<meta content={socialImageAlt} name='twitter:image:alt' />
+
+{/* Sitemap */}
+<link href='/sitemap.xml' rel='sitemap' />
+
+{/* RSS auto-discovery */}
+<link
+  rel='alternate'
+  type='application/rss+xml'
+  title={config.title}
+  href='/index.xml'
+/>
+
+<meta content={Astro.generator} name='generator' />
+
+{/* Client-side navigation, so the music player keeps playing between pages */}
+<ClientRouter />

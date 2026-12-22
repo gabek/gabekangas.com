@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/05/my-big-post-on-bigomaha/"
 layout: post
 title: My BIG post on BIGOmaha
 categories:

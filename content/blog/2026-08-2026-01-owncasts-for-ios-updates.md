@@ -1,11 +1,11 @@
 ---
+permalink: "/blog/2026/08/owncasts-for-ios-and-tvos-get-updates/"
 title: "Owncasts for iOS and tvOS get updates!"
 description: "Against all odds, there is now a native iOS and tvOS way for you to watch Owncast-powered live video streams if that is something that appeals to you. See why this application exists, what it is, what it is not, and just a little bit about why Apple sucks."
 date: 2026-08-16T00:00:00-08:00
 images: ["/blog/images/owncasts-logo.jpeg"]
 draft: false
 ---
-
 In 2024 "Owncasts" for iOS was released as a side project to give a native interface on the iPhone and AppleTV. I highly recommend you read the first post in this series: [Owncasts for iOS and tvOS](/blog/2024/01/owncasts-a-new-ios-and-tvos-application-for-viewing-owncast-powered-live-video-streams/). It will detail what the goal with the application were, and how it came to life.
 
 It was something that wasn't directly connected to or maintained by the Owncast project. And it hadn't been touched much since then. But I did have a list of things I wished it could do. But I just never got to them.

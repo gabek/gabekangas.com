@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/06/how-to-get-divorced-using-a-mac/"
 layout: post
 title: How to get divorced using a mac
 categories:

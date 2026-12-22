@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/08/you-are-being-judged/"
 layout: post
 title: You are being judged
 categories:

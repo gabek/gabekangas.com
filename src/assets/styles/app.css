@@ -1,0 +1,101 @@
+/* Theme */
+:root {
+  /* Primary */
+  --primary: 268 48% 39%;
+  /* Foreground */
+  --foreground: 240 10% 3.9%;
+  --muted-foreground: 240 3.8% 28.1%;
+  /* Background */
+  --background: 268 42% 98%;
+  --muted: 268 28% 95%;
+  --card: 0 0% 90%;
+
+  /* Basic */
+  --border: 268 20% 87%;
+  --input: 240 5.9% 90%;
+  --ring: var(--primary);
+  --radius: 0.5rem;
+}
+.dark {
+  /* Primary */
+  --primary: 270 62% 76%;
+  /* Foreground */
+  --foreground: 0 0% 98%;
+  --muted-foreground: 240 5% 74.9%;
+  /* Background */
+  --background: 268 23% 7%;
+  --muted: 268 18% 14%;
+  --card: 240 3.7% 24.9%;
+
+  /* Basic */
+  --border: 268 16% 24%;
+  --input: 240 3.7% 17.9%;
+}
+:root {
+  --un-default-border-color: hsl(var(--border) / 1);
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Global */
+a {
+  transition: color 0.2s ease;
+  &:hover,
+  &:focus-visible {
+    color: hsl(var(--primary) / var(--un-text-opacity, 1));
+  }
+}
+
+::selection {
+  background: hsl(var(--primary));
+  color: hsl(var(--background));
+}
+
+#content :where(iframe, video, audio, object, embed) {
+  max-width: 100%;
+}
+
+.dark pre.astro-code {
+  background-color: var(--shiki-dark-bg) !important;
+}
+.dark pre.astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+/* The theme's header always renders these; the site is dark only and has no search. */
+#toggleDarkMode,
+header-component a[href='/search'] {
+  display: none;
+}
+
+/* The round play/pause mark on artwork, inside a button that gets data-playing while its track is on. */
+.play-icon {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #141414b3;
+  color: #fff;
+}
+.play-icon::before {
+  content: '';
+  border-block: .3125rem solid transparent;
+  border-inline-start: .5rem solid currentColor;
+  margin-inline-start: .125rem;
+}
+button[data-playing] .play-icon::before {
+  width: .5rem;
+  height: .625rem;
+  margin: 0;
+  border: 0;
+  border-inline: .1875rem solid currentColor;
+}
+button:hover .play-icon, button:focus-visible .play-icon {
+  background: hsl(var(--primary));
+  color: hsl(var(--background));
+}

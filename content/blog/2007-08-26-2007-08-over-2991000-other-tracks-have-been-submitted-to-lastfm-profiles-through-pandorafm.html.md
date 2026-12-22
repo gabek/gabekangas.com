@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/08/over-2991000-other-tracks-have-been-submitted-to-last.fm-profiles-through-pandorafm./"
 layout: post
 title: Over 2,991,000 other tracks have been submitted to Last.FM profiles through
   PandoraFM.

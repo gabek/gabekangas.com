@@ -1,4 +1,5 @@
 ---
+permalink: "/mixes/shelter-in-place-at-the-bat-station-mix-apri-24-2020/shelter-in-place-at-the-bat-station-mix-apri-24-2020/"
 title: Shelter in Place at The Bat Station Mix
 description: For the first time I wanted to only do a mix with songs I've purchased
   directly, and not using any streaming services.  It has a fun mix of harder EBM

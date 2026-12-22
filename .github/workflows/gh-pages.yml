@@ -1,30 +1,66 @@
-name: Hugo Build to GitHub Pages
+name: Astro Build to GitHub Pages
 
 on:
   push:
     branches:
       - "master"
+  # Builds and tests without publishing.
+  pull_request:
+  # Picks up new plays, shows, records and films. Off the hour, when GitHub is less likely to delay it.
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+# One at a time, so an older build can never publish over a newer one.
+concurrency:
+  group: pages-${{ github.ref }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          submodules: true # Fetch Hugo themes (true OR recursive)
-          fetch-depth: 0 # Fetch all history for .GitInfo and .Lastmod
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
-        with:
-          hugo-version: "0.129.0"
-          extended: true
-
-      - name: Build
-        run: git submodule update --init --recursive && hugo --minify
-
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN || github.token }}
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
+      - run: npm test
+      # A section is left out of the page when the service behind it cannot be reached.
+      - name: Look for missing sections
+        id: sections
+        run: |
+          find_section() { grep -q "$2" "dist/$1" || { echo "::warning::$3 is missing from $1"; return 1; }; }
+          complete=true
+          find_section lately/index.html 'aria-labelledby="recently-played"' 'Recently played' || complete=false
+          find_section lately/index.html 'aria-labelledby="most-played"' 'Most played' || complete=false
+          find_section lately/index.html 'aria-labelledby="records"' 'The record crate' || complete=false
+          find_section lately/index.html 'aria-labelledby="records-wanted"' 'The wishlist' || complete=false
+          find_section lately/index.html 'aria-labelledby="shows"' 'Live events' || complete=false
+          find_section index.html 'aria-labelledby="recently-watched"' 'Recently watched' || complete=false
+          # This one can be empty for good reason, so it does not hold anything back.
+          find_section index.html 'id="github-activity"' 'GitHub activity' || true
+          echo "complete=$complete" >> "$GITHUB_OUTPUT"
+      # An hourly build with something missing is skipped, which leaves the last complete site up.
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+        if: github.event_name != 'pull_request' && (github.event_name != 'schedule' || steps.sections.outputs.complete == 'true')
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
+          publish_dir: ./dist
+      # GitHub switches schedules off after 60 days without activity in the repository; this restarts the count.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/gh-pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

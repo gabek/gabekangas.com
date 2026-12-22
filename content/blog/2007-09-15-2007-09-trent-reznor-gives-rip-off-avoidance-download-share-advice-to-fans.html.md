@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/09/trent-reznor-gives-rip-off-avoidance-download-share-advice-to-fans/"
 layout: post
 title: Trent Reznor gives Rip-off Avoidance, Download & Share advice to fans
 categories:

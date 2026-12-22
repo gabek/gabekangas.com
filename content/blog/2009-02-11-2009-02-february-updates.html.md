@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/02/february-updates/"
 layout: post
 title: February updates
 categories:

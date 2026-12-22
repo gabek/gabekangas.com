@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2023/02/owncast-v0.1.0-retrospective-redesign/"
 title: Owncast v0.1.0 Retrospective - Redesign
 description: Some behind the scenes discussion design challenges of the new release.
 summary: With Owncast v0.1.0 in a bug fixing and early testing phase now, I thought I’d write some blog posts about what it’s been like to work on the project. A lot of projects don’t go into depth about how the sausage is made, but I still think people are interested in what’s going on even though they don't go out of their way to ask.
@@ -12,7 +13,6 @@ tags:
   - design
 author: "Gabe Kangas"
 ---
-
 With Owncast v0.1.0 starting a bug fixing and a super early testing phase now, I thought I’d write some blog posts about what it’s been like to get this far in this rather large release. A lot of projects don’t go into depth about how the sausage is made, and Owncast is no exception. I’m generally an open book if you ask or are involved with contributing to the project, but I usually don’t go out of my way to share every little thing with people who aren’t involved.
 
 For this first post I thought I’d start with a goal that I was very passionate about for this release, a redesign. And while I'm trying to be both respectful and honest it might seem like I'm being too much of one or another. Keep in mind that I appreciate every person who has been involved with Owncast in any capacity, and I respect their thoughts and any amount of energy they've put into the project.

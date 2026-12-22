@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/06/a-request-to-put-some-life-into-pandorafm/"
 layout: post
 title: A request to put some life into PandoraFM
 categories:

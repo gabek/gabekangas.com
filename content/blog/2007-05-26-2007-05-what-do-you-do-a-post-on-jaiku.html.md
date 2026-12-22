@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/05/what-do-you-do-a-post-on-jaiku./"
 layout: post
 title: What do you do?  A post on Jaiku.
 categories:

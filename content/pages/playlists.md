@@ -1,9 +1,9 @@
 ---
+permalink: "/playlists/"
 title: 'Playlists'
 date: 2018-12-29T19:31:34-08:00
 draft: true
 ---
-
 Anybody who knows me knows I love to share music with people, especially people who may not be familiar with the type of stuff I enjoy.
 
 So I'm keeping this page as a reference to playlists that are either historical or ones that I may update over time.

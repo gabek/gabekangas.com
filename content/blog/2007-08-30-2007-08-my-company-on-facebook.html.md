@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/08/my-company-on-facebook/"
 layout: post
 title: My company on facebook
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/08/i-owe-you-all-an-update/"
 layout: post
 title: I owe you all an update
 categories:

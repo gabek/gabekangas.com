@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/10/my-thoughts-on-the-mophie-juicepack/"
 layout: post
 title: My thoughts on the Mophie Juicepack
 categories:

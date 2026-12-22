@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/04/saturday-night-@-mannequin-nightclub/"
 layout: post
 title: Saturday Night @ Mannequin Nightclub
 categories:

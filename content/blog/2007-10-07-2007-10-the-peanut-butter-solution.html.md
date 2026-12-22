@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/10/the-peanut-butter-solution/"
 layout: post
 title: The Peanut Butter Solution
 categories:

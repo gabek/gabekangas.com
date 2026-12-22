@@ -1,0 +1,142 @@
+---
+import { embedUrl } from '../soundcloud'
+import ArtPlayButton from './ArtPlayButton.astro'
+
+interface Props {
+  tracks: { title: string; url: string; artwork?: string }[]
+  compact?: boolean
+}
+const { tracks, compact = false } = Astro.props
+---
+
+<ul class:list={['track-list', { compact }]} aria-label={compact ? 'Older SoundCloud tracks' : 'SoundCloud tracks'}>
+  {tracks.map(({ title, url, artwork }) => (
+    <li data-soundcloud-track data-title={title} data-url={url}>
+      <div class="cover">
+        <img data-fallback class="artwork" src={artwork} alt="" width="500" height="500" hidden={!artwork} />
+        <ArtPlayButton label={`Play ${title}`} />
+      </div>
+      <div class="track-info">
+        <a href={url}>{title}</a>
+        <p class="track-description" hidden></p>
+      </div>
+      {/* Never plays: it only supplies the track's notes and artwork. Playback is the site player's. */}
+      <iframe title={`${title} SoundCloud details`} data-src={embedUrl(url, false)} tabindex="-1" hidden></iframe>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .track-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(.75rem, 3vw, 1.5rem);
+  }
+  .track-list > li {
+    min-width: 0;
+    margin: 0;
+  }
+  @media (min-width: 48rem) {
+    .track-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .track-list.compact {
+    display: block;
+    max-width: 42rem;
+  }
+  .compact > li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: .875rem;
+    padding-block: .625rem;
+  }
+  .compact > li + li { border-top: 1px solid hsl(var(--border)); }
+  .compact .cover { grid-row: span 2; align-self: start; }
+  .compact .track-info { margin-top: 0; }
+  .compact :global(.play-icon) { inset: 0; margin: auto; }
+  .cover {
+    position: relative;
+    aspect-ratio: 1;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(var(--muted));
+  }
+  .track-info { margin-top: .6rem; overflow-wrap: anywhere; }
+  .track-info a { font-weight: 600; text-underline-offset: 3px; }
+  .track-info a:hover, .track-info a:focus-visible { text-decoration: underline; }
+  .track-info .track-description {
+    margin: .2rem 0 0;
+    color: hsl(var(--muted-foreground));
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .artwork {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .artwork[hidden] { display: none; }
+</style>
+
+<script>
+  import { placeholder } from '../placeholder'
+  import { PLAY_EVENT, STATE_EVENT, headingAbove, playback, soundCloud } from '../soundcloud'
+
+  const rows = () => document.querySelectorAll<HTMLElement>('[data-soundcloud-track]')
+
+  function markPlaying() {
+    for (const row of rows()) {
+      const playing = playback.playing && playback.url === row.dataset.url
+      const button = row.querySelector('button')!
+      button.toggleAttribute('data-playing', playing)
+      button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${row.dataset.title}`)
+    }
+  }
+
+  const track = (row: HTMLElement) => ({
+    url: row.dataset.url!,
+    title: row.dataset.title!,
+    artwork: row.querySelector('img')!.getAttribute('src') ?? undefined,
+    list: headingAbove(row)
+  })
+
+  function setUp(row: HTMLElement) {
+    const artwork = row.querySelector<HTMLImageElement>('img')!
+    const description = row.querySelector<HTMLParagraphElement>('.track-description')!
+    const frame = row.querySelector<HTMLIFrameElement>('iframe')!
+    artwork.addEventListener('load', () => { artwork.hidden = false })
+    row.querySelector('button')!.addEventListener('click', () => {
+      // The whole page's tracks ride along so the player can step through them.
+      const detail = { track: track(row), queue: [...rows()].map(track) }
+      document.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail }))
+    })
+
+    frame.src = frame.dataset.src!
+    void soundCloud().then((createWidget) => {
+      const widget = createWidget(frame)
+      widget.bind(createWidget.Events.READY, () => {
+        widget.getCurrentSound((sound) => {
+          if (!artwork.hasAttribute('src')) artwork.src = sound?.artwork_url ?? placeholder
+          const notes = sound?.description?.trim()
+          if (notes) {
+            description.textContent = notes
+            description.hidden = false
+          }
+        })
+      })
+    })
+  }
+
+  // Runs on first load and after every client-side navigation; each page brings fresh rows.
+  document.addEventListener('astro:page-load', () => {
+    for (const row of rows()) setUp(row)
+    markPlaying()
+  })
+  document.addEventListener(STATE_EVENT, markPlaying)
+</script>

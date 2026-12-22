@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/06/happy-friday-internet/"
 layout: post
 title: Happy Friday, Internet!
 categories:

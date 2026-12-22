@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2021/04/a-personal-update-about-career-and-the-future/"
 title: A personal update about career and the future
 description: It's time for me to find work. Easier said than done.
 date: '2021-04-12'
@@ -11,7 +12,6 @@ tags:
   - 'blog'
   - work
 ---
-
 Before COVID hit I was about three years into working at a pretty cool company as an iOS engineer.  I joined the company before the product launched and had a great time. But like things do, sometimes you grow apart when the company gets bigger and priorities change.  So at the point everyone started working from home full time it became increasingly more difficult and I decided to leave the company.  My plan was the lockdown would only last a few months, and once people started going back to their offices I'd get a new role somewhere.
 
 **We all know that didn't happen.**

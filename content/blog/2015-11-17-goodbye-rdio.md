@@ -1,13 +1,13 @@
-\-\-- layout: post title: Goodbye, Rdio description: I chronicle my time
-as a user and employee of the much-loved music streaming service.
-categories: - San Francisco tags: - rdio - pandora - featured status:
-publish type: post published: true date: 2015-11-17 17:41:12.000000000
-+00:00 cardthumbimage: \'/blog/images/rdio-retro-image.jpg\'
-cardheaderimage: \'/blog/images/rdio-retro-image.jpg\' meta:
-\_thumbnail\_id: \'289\' author: name: Gabe Kangas website:
-http://gabekangas email: gabek\@real-ity.com github:
-https://github.com/gabek image: \'/images/avatar-64x64.png\' \-\--
-
+---
+permalink: "/blog/1/01/"
+# The same post is at /blog/2015/11/goodbye-rdio/. This one only keeps an old address working.
+unlisted: true
+title: Goodbye, Rdio
+description: I chronicle my time as a user and employee of the much-loved music streaming service.
+date: "2015-11-17T17:41:12Z"
+categories: [San Francisco]
+tags: [rdio, pandora, featured]
+---
 Like everybody else, I felt like I had heard every song on Pandora by
 the time I discovered Rdio.  I was user number 4075, a paid unlimited
 user, signing up on June 6, 2010.  I was really happy to hear anything I

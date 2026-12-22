@@ -1,4 +1,5 @@
 ---
+permalink: "/mixes/owncast-test-stream-2020-07-07/owncast-test-stream-2020-07-07/"
 title: Owncast Test Stream
 description: On July 7th, 2020 I did a live video stream to test Owncast.  This is the audio recording from that video.
 summary: On July 7th, 2020 I did a live video stream to test Owncast.  This is the audio recording from that video.  It was cool to have people drop by, listen to some music, and help test out the server.  I really appreciate the time anybody spends to help me test things, since when it comes to things like Owncast it needs to be used to be tested.  And people need to tune in for me to get any useful data out of it.

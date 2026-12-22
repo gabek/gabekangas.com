@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/12/followup-on-ingestion-tactics/"
 layout: post
 title: Followup on ingestion tactics
 categories:

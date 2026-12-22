@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2017/04/introducing-longtail-music/"
 layout: post
 title: Introducing Longtail Music
 description: I talk about internet radio and my attempt to bring it in front of a new audience.
@@ -21,7 +22,6 @@ author:
   github: https://github.com/gabek
   image: "/images/avatar-64x64.png"
 ---
-
 <iframe src="https://player.vimeo.com/video/214576527?wmode=opaque&amp;api=1" width="640" height="360" frameborder="0" title="Longtail Music Promo" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 
 It\'s no secret I\'ve been frustrated with music discovery for a while.  Ever since [Rdio shut down](http://gabekangas.com/blog/goodbye-rdio) I\'ve listened to less music on mainstream services.  While I do have a [Spotify account](https://open.spotify.com/user/gabek), I tend to only use it to listen to old playlists and comfort music.

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/08/the-best-survey-ever/"
 layout: post
 title: The Best Survey Ever
 categories:

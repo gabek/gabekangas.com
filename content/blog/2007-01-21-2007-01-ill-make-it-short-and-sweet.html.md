@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/01/go-bears/"
 layout: post
 title: Go Bears!
 categories:

@@ -1,0 +1,29 @@
+---
+import { getRecentTracks, lookUpTrack } from '../lastfm.mjs'
+import PreviewArt from './PreviewArt.astro'
+
+interface Props { limit?: number }
+const tracks = await Promise.all((await getRecentTracks()).slice(0, Astro.props.limit)
+  .map(async (track) => {
+    // Preview links expire, so this only settles whether there is one; the browser looks it up again to play it.
+    const { cover, preview } = await lookUpTrack(track.artist, track.name)
+    return { ...track, cover, playable: !!preview }
+  }))
+---
+
+{tracks.length > 0 && (
+  <section aria-labelledby="recently-played" class="border-t pt-7 pb-10">
+    <h2 id="recently-played" class="mb-4 text-xl font-medium">Recently played by Gabe</h2>
+    <ul class:list={['grid gap-3', !Astro.props.limit && 'sm:grid-cols-2']}>
+      {tracks.map(({ name, artist, url, art, cover, playable }) => (
+        <li class="relative flex min-w-0 items-center gap-3">
+          <PreviewArt {artist} art={art ?? cover} spareArt={cover} song={playable ? { name, url } : undefined} />
+          <div class="min-w-0 break-words">
+            <a href={url} class="item-link underline-offset-4 hover:underline focus-visible:underline">{name}</a>
+            <p class="text-sm text-muted-foreground">{artist}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

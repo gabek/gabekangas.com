@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/12/radvent-dec-3-sexy-notes-to-yourself/"
 layout: post
 title: Radvent Dec 3 - Sexy notes to yourself
 categories:

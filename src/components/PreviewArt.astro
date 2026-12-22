@@ -1,0 +1,71 @@
+---
+// Small artwork that plays a song's preview in the site player. Every one in the same section is queued with it.
+import { placeholder } from '../placeholder'
+import ArtPlayButton from './ArtPlayButton.astro'
+
+interface Props {
+  artist: string
+  art?: string
+  /** Shown if the artwork fails to load. */
+  spareArt?: string
+  /** Only when there is a clip to play. */
+  song?: { name: string; url: string }
+  size?: string
+}
+const { artist, art, spareArt, song, size = 'size-14' } = Astro.props
+---
+
+<div class:list={['cover relative shrink-0 rounded-md bg-muted', size]} data-preview={song?.url} data-name={song?.name} data-artist={artist}>
+  <img data-fallback={spareArt ?? ''} src={art ?? placeholder} alt="" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" class="size-full rounded-md object-cover" />
+  {song && <ArtPlayButton label={`Play a preview of ${song.name} by ${artist}`} />}
+</div>
+
+<style>
+  /* Above the title link, which covers the rest of the row. */
+  .cover { z-index: 1; }
+  .cover :global(.play-icon) {
+    inset: 0;
+    margin: auto;
+  }
+</style>
+
+<script>
+  import { findPreview, songTitle } from '../deezer-browser'
+  import { PLAY_EVENT, STATE_EVENT, headingAbove, playback, type Track } from '../soundcloud'
+
+  const covers = (within: ParentNode = document) => [...within.querySelectorAll<HTMLElement>('[data-preview]')]
+
+  function toTrack(cover: HTMLElement): Track {
+    const name = cover.dataset.name!
+    const artist = cover.dataset.artist!
+    return {
+      url: cover.dataset.preview!,
+      title: songTitle(name, artist),
+      artwork: cover.querySelector('img')?.src,
+      clip: () => findPreview(artist, name),
+      list: headingAbove(cover),
+      page: '/lately/'
+    }
+  }
+
+  function markPlaying() {
+    for (const cover of covers()) {
+      const playing = playback.playing && playback.url === cover.dataset.preview
+      const button = cover.querySelector('button')!
+      button.toggleAttribute('data-playing', playing)
+      button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} a preview of ${cover.dataset.name} by ${cover.dataset.artist}`)
+    }
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    for (const cover of covers()) {
+      cover.querySelector('button')!.addEventListener('click', () => {
+        // A song can be there twice, say for a band seen twice; the player needs each only once.
+        const queue = [...new Map(covers(cover.closest('section')!).map((each) => [each.dataset.preview, toTrack(each)])).values()]
+        document.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: { track: toTrack(cover), queue } }))
+      })
+    }
+    markPlaying()
+  })
+  document.addEventListener(STATE_EVENT, markPlaying)
+</script>

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2014/12/developing-for-roku/"
 layout: post
 title: Developing for Roku
 categories:

@@ -1,10 +1,10 @@
 ---
+permalink: "/blog/2026/09/i-miss-twitter/"
 title: "I miss Twitter"
 description: "The title is a bit click-bait-y, but let me explain. Let's discuss The Fediverse."
 date: 2026-09-16T00:00:00-08:00
 draft: false
 ---
-
 It's not uncommon for people to feel generally nostalgic about Twitter "before it sucked". But that's not what I want to talk about. I want to talk about something more specific.
 
 I'm on The Fediverse. It's decentralized, independent, flexible, and awesome. There are so many people from all kinds of backgrounds and interests and we're all part of something that legitimately makes the internet a better place instead of worse. The assorted microblogging software of The Fediverse allows people to communicate using all kinds of different tools, platforms and software. It's how the internet should work.

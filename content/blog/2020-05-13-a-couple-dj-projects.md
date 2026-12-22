@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2020/05/some-recent-projects-for-my-dj-mix-hobby/"
 title: 'Some recent projects for my DJ mix hobby'
 description: 'I picked up a hobby of streaming and sharing DJ mixes.  Here is some tooling I built to simplify and add functionality to some of that.'
 date: '2020-05-13'

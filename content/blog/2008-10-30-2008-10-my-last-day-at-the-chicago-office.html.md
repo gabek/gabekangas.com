@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/10/my-last-day-at-the-chicago-office/"
 layout: post
 title: My last day at the Chicago office
 categories:

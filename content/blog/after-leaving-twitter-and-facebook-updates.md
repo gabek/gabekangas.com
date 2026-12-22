@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/04/its-been-a-while-since-ive-left-facebook-and-twitter.-so-how-has-it-been/"
 title: "It's been a while since I've left Facebook and Twitter. So how has it been?"
 description: 'Blog post description'
 date: '2019-04-10'
@@ -19,5 +20,4 @@ images: ["/images/default.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 I mentioned in my 2018 recap video that I had left Twitter and Facebook.  It was a long time coming.

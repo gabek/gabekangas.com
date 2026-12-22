@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/06/happy-friday-friends/"
 layout: post
 title: Happy Friday, Friends
 categories:

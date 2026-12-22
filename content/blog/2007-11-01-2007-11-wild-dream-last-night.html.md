@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/11/wild-dream-last-night/"
 layout: post
 title: Wild dream last night
 categories:

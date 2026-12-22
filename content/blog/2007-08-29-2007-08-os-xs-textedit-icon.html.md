@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/08/os-xs-textedit-icon/"
 layout: post
 title: OS X's TextEdit icon
 categories:

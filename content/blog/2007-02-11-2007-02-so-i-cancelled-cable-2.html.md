@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/02/so-i-cancelled-cable/"
 layout: post
 title: So I cancelled cable
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/cool-my-phone-thing-works/"
 layout: post
 title: Cool my phone thing works
 categories:

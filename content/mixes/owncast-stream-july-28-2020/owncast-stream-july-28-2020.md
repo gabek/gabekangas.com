@@ -1,4 +1,5 @@
 ---
+permalink: "/mixes/owncast-stream-july-28-2020/owncast-stream-july-28-2020/"
 title: Owncast Stream July 28, 2020
 description: More Owncast testing!  Had a fantastic time streaming some tunes for
   friends.  Everyone seemed to enjoy themselves.  Here’s an audio recording of the

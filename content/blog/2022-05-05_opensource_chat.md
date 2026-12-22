@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2022/05/being-a-part-of-a-team/"
 title: Being a part of a team
 description: 
 date: '2022-05-18'
@@ -12,7 +13,6 @@ tags:
   - pandemic
   - covid
 ---
-
 Growing up I was never a sports person, so I didn't spend a lot of time on what you'd call "typical" teams.  But I was heavily into the performing arts all throughout my youth. This included different organized groups such as choirs, theater performances, and both competitive and non-competitive bands of all kinds, including the stereotypical high school garage band. This continued on even after high school, where I took part in a couple competitive Drum & Bugle corps. I remember real gratification being a part of something special with people who are on the same page as you, working on a common
 goal.
 

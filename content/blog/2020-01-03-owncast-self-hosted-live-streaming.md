@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2020/06/owncast-a-project-to-take-control-over-your-own-live-streaming/"
 title: 'Owncast: A project to take control over your own live streaming'
 description: 'With the explosion of live streaming due to the 2020 COVID-19 Pandemic people are flocking to the large internet service companies.  Maybe there can be an alternative.'
 date: 2020-06-04
@@ -21,7 +22,6 @@ images: ["/blog/images/2020-01-03-owncast-self-hosted-live-streaming.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 ### Backstory.
 
 In 2020 the world changed when everyone become stuck in their homes, looking for creative outlets to share their art, skills and themselves from inside their bedroom.

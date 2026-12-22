@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/01/new-web-site-for-2019/"
 title: 'New web site for 2019'
 description: 'For the first time in a long time, a new personal home page!  I talk a bit about why, and the tools I used.'
 type: post
@@ -23,7 +24,6 @@ images: ["/blog/images/new-web-site.jpg"]
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 If you look back at my recent [2018 Year in Review](/blog/2018/12/my-2018-in-review/) you know I was toying with the idea of updating my web site to use a [static site generator](https://www.staticgen.com/). As you can see, I went through with it. Let me explain a bit of the process, and my rationalization behind it all.
 
 I last did a major refresh of my web site about 6 years ago where I went from self-hosting a Wordpress blog to moving everything over to Squarespace. With that I lost a ton of flexibility, **but also lost a ton of hassle**.
@@ -43,16 +43,14 @@ Once I had content I thought I'd test to see if I could render it within a basic
 
 Out of curiosity I hit up the Wayback Machine to look at some old websites of mine. I forgot how fully featured they were. Before Facebook was a daily part of our lives my personal website was **really cool**. It tied into Netflix, iTunes, LastFM, Vimeo, Twitter, Twitpic, and more. I wasn't limited by what Facebook offered me, I just built whatever I wanted.  You can see how each version of my site gets progressively more lame over time.
 
-{{< gallery>}}
 <a href="/blog/images/old-website-1.png">
-{{< figure src="/blog/images/old-website-1.png" title="My site until 2009" >}}
+<img src="/blog/images/old-website-1.png" alt="My site until 2009" loading="lazy">
 </a>
 <a href="/blog/images/old-website-2.png">
-{{< figure src="/blog/images/old-website-2.png" title="2009 - 2013" >}}
+<img src="/blog/images/old-website-2.png" alt="2009 - 2013" loading="lazy">
 </a>
 <a href="/blog/images/old-website-3.png">
-{{< figure src="/blog/images/old-website-3.png" title="2013 - 2019" >}}
+<img src="/blog/images/old-website-3.png" alt="2013 - 2019" loading="lazy">
 </a>
-{{</ gallery>}}
 
 So here we are. A new web site that I _think_ accomplishes all the requirements above. It's not the most advanced, or novel, but if nothing else you can tell it's mine. I own the content, I can move it anywhere, and I'm no longer paying Squarespace. And not to be overlooked, I've now officially changed the background image on my web site **for the first time in 10 years**. Let me know what you think over on [Mastodon](https://mastodon.social/@gabek).

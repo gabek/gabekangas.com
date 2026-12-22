@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/05/a-goodbye-to-an-old-friend/"
 layout: post
 title: A goodbye to an old friend
 categories:

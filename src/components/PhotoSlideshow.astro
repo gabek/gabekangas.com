@@ -1,0 +1,281 @@
+---
+// Every photo at full size, opened from the tiles, and the script that rotates what the tiles show.
+import { getImage } from 'astro:assets'
+import { photos } from '../photos'
+
+const slides = await Promise.all(photos.map(async ({ image, alt, aim }) => ({
+  alt,
+  aim,
+  ratio: image.width / image.height,
+  full: await getImage({ src: image, width: Math.min(image.width, 1800), format: 'webp' }),
+  tile: await getImage({ src: image, widths: [400, 800, 1100], format: 'webp' })
+})))
+---
+
+<dialog id="photos" aria-label="Photos">
+  <div class="strip" tabindex="-1">
+    {slides.map(({ alt, aim, ratio, full, tile }) => (
+      <div class="slide" data-ratio={ratio} data-aim={aim} data-src={tile.src} data-srcset={tile.srcSet.attribute}>
+        <img src={full.src} width={full.attributes.width} height={full.attributes.height} {alt} loading="lazy" decoding="async" />
+      </div>
+    ))}
+  </div>
+  <button type="button" class="previous" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+  <button type="button" class="next" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+  <button type="button" class="close" aria-label="Close"><span aria-hidden="true">×</span></button>
+</dialog>
+
+<style>
+  dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(10 8 12 / 0.98);
+    color: #fff;
+  }
+  /* Scroll snapping gives swiping for free. */
+  .strip {
+    display: flex;
+    height: 100%;
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .slide {
+    display: grid;
+    flex: 0 0 100%;
+    place-items: center;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .slide img {
+    width: auto;
+    height: auto;
+    max-width: min(100vw, 112rem);
+    max-height: 100dvh;
+    cursor: pointer;
+  }
+  @media (min-width: 48rem) {
+    .slide img {
+      max-width: calc(100vw - 10rem);
+      max-height: calc(100dvh - 4rem);
+      border-radius: 0.5rem;
+    }
+  }
+  button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #141414b3;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  button:hover, button:focus-visible { background: hsl(var(--primary)); color: hsl(var(--background)); }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .previous, .next { top: calc(50% - 1.375rem); }
+  .previous { left: 1rem; }
+  .next { right: 1rem; }
+  .close { top: 1rem; right: 1rem; }
+</style>
+
+<script>
+  /** Seconds a tile has to have been in view before its photo changes. */
+  const viewingTime = 15
+  /** Seconds before a change that the next photo starts downloading, to be ready in time. */
+  const headStart = 5
+  /** Seconds between changes anywhere, so that tiles do not all change at once. */
+  const calmTime = 6
+  /** How much a photo's shape may differ from a tile's; less than this would crop too much of it. */
+  const likeness = 0.85
+  /** The same for photos whose crop has been aimed by hand. */
+  const aimedLikeness = 0.75
+
+  function setUp() {
+    const dialog = document.querySelector<HTMLDialogElement>('#photos')
+    if (!dialog) return
+    const strip = dialog.querySelector<HTMLElement>('.strip')!
+    const slides = [...dialog.querySelectorAll<HTMLElement>('.slide')]
+
+    // The slideshow
+    let at = 0
+    let settling: number | undefined
+    const stillness = matchMedia('(prefers-reduced-motion: reduce)')
+
+    function show(index: number, jump = false) {
+      at = (index + slides.length) % slides.length
+      // Going round from the last to the first would otherwise race past everything between.
+      const instant = jump || at !== index || stillness.matches
+      strip.scrollTo({ left: at * strip.clientWidth, behavior: instant ? 'instant' : 'smooth' })
+    }
+    strip.addEventListener('scroll', () => {
+      clearTimeout(settling)
+      settling = window.setTimeout(() => { at = Math.round(strip.scrollLeft / strip.clientWidth) }, 150)
+    })
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+      event.preventDefault()
+      show(at + (event.key === 'ArrowRight' ? 1 : -1))
+    })
+    dialog.addEventListener('click', ({ target }) => {
+      const element = target as HTMLElement
+      if (element.closest('.previous')) show(at - 1)
+      else if (element.closest('.next, .slide img')) show(at + 1)
+      else dialog.close()
+    })
+    const keepPlace = () => { if (dialog.open) show(at, true) }
+    addEventListener('resize', keepPlace)
+
+    // The tiles
+    const tiles = [...document.querySelectorAll<HTMLElement>('[data-photo-tile]')].map((button) => {
+      const home = Number(button.dataset.photoTile)
+      return {
+        button,
+        home,
+        shown: home,
+        /** Picked for this tile's next turn, and kept from the other tiles until then. */
+        next: undefined as number | undefined,
+        /** Waiting for a photo that is still downloading. */
+        busy: false,
+        inView: false,
+        seen: 0,
+        /** When this tile last showed each photo, as a count of changes; never is 0. */
+        history: slides.map((_, index): number => index === home ? 1 : 0),
+        original: button.querySelector('img')!,
+        countdown: button.querySelector<HTMLElement>('.countdown')!
+      }
+    })
+    // The same for all tiles together, and a new order each visit for photos that are otherwise equal.
+    const lastShown = slides.map((_, index): number => tiles.some(({ home }) => home === index) ? 1 : 0)
+    const luck = slides.map(() => Math.random())
+    let changes = 1
+    let sinceChange = calmTime
+
+    for (const tile of tiles) {
+      tile.button.addEventListener('click', () => {
+        dialog.showModal()
+        show(tile.shown, true)
+      })
+    }
+
+    const loaded = new Map<number, Promise<HTMLImageElement>>()
+
+    /** Downloads and decodes a photo to show in a tile other than its own, once. */
+    function load(index: number) {
+      const known = loaded.get(index)
+      if (known) return known
+      const { src, srcset, aim } = slides[index].dataset
+      const image = new Image()
+      image.sizes = tiles[0].original.sizes
+      image.srcset = srcset!
+      image.src = src!
+      image.alt = ''
+      if (aim) image.style.objectPosition = `50% ${aim}`
+      const ready = image.decode().then(() => image)
+      loaded.set(index, ready)
+      ready.catch(() => loaded.delete(index))
+      return ready
+    }
+
+    async function change(tile: (typeof tiles)[number], index: number) {
+      const slide = slides[index]
+      const alt = slide.querySelector('img')!.alt
+      const before = tile.button.querySelector('img')!
+      let image = tile.original
+      tile.busy = true
+      try {
+        if (index !== tile.home) image = await load(index)
+        tile.shown = index
+      } catch {
+        return
+      } finally {
+        tile.next = undefined
+        tile.busy = false
+      }
+      tile.button.setAttribute('aria-label', `Open photo: ${alt}`)
+      tile.button.append(image)
+      // Turns the tile over like a print, with the new photo on its back.
+      const turn = (from: number, to: number) =>
+        [from, to].map((angle) => ({ transform: `perspective(60rem) rotateY(${angle}deg)` }))
+      const timing: KeyframeAnimationOptions = { duration: 900, easing: 'ease-in-out', fill: 'backwards' }
+      const leaving = before.animate(turn(0, -180), { ...timing, fill: 'forwards' })
+      await image.animate(turn(180, 0), timing).finished
+      before.remove()
+      // The photo is used again later, and would otherwise still be facing away.
+      leaving.cancel()
+    }
+
+    /** The photo this tile has gone longest without, out of those that suit its shape and are not in another tile. */
+    function pickFor(tile: (typeof tiles)[number]) {
+      const shape = Number(slides[tile.home].dataset.ratio)
+      return slides.map((_, index) => index).filter((index) => {
+        const { ratio: own, aim } = slides[index].dataset
+        const ratio = Number(own)
+        return Math.min(ratio / shape, shape / ratio) >= (aim ? aimedLikeness : likeness) &&
+          tiles.every(({ shown, next }) => shown !== index && next !== index)
+      }).sort((a, b) => tile.history[a] - tile.history[b] || lastShown[a] - lastShown[b] || luck[a] - luck[b])[0]
+    }
+
+    function showCountdown({ countdown, seen }: (typeof tiles)[number], hasNext: boolean) {
+      if (countdown.hidden && hasNext) {
+        // A bar that was hidden has no position to move from, so give it one: empty when it is just starting.
+        countdown.style.transform = `scaleX(${seen > 1 ? seen / viewingTime : 0})`
+        countdown.hidden = false
+        countdown.getBoundingClientRect()
+      }
+      countdown.hidden = !hasNext
+      // Heads for where it should be when the next second is up, so it is full right as the photo changes.
+      countdown.style.transform = `scaleX(${Math.min(1, (seen + 1) / viewingTime)})`
+    }
+
+    function tick() {
+      if (document.hidden || dialog!.open || stillness.matches) return
+      sinceChange++
+      for (const tile of tiles) {
+        if (!tile.inView || tile.busy || tile.button.matches(':hover, :focus-visible')) continue
+        tile.seen++
+        const next = tile.next ??= pickFor(tile)
+        showCountdown(tile, next !== undefined)
+        if (next !== undefined && next !== tile.home && tile.seen >= viewingTime - headStart) load(next).catch(() => {})
+      }
+      if (sinceChange < calmTime) return
+      const due = tiles.filter(({ inView, busy, seen }) => inView && !busy && seen >= viewingTime).sort((a, b) => b.seen - a.seen)
+      for (const tile of due) {
+        const index = tile.next
+        if (index === undefined) continue
+        tile.history[index] = lastShown[index] = ++changes
+        tile.seen = 0
+        tile.countdown.hidden = true
+        tile.countdown.style.transform = 'scaleX(0)'
+        sinceChange = 0
+        void change(tile, index)
+        return
+      }
+    }
+
+    const watcher = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        tiles.find(({ button }) => button === target)!.inView = isIntersecting
+      }
+    }, { threshold: 0.5 })
+    for (const { button } of tiles) watcher.observe(button)
+    const clock = setInterval(tick, 1000)
+
+    document.addEventListener('astro:before-swap', () => {
+      clearInterval(clock)
+      watcher.disconnect()
+      removeEventListener('resize', keepPlace)
+    }, { once: true })
+  }
+
+  document.addEventListener('astro:page-load', setUp)
+</script>

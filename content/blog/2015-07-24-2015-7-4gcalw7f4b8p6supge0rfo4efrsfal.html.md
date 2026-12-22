@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2015/07/launching-the-bat-player-on-the-roku-store-and-its-aftermath/"
 layout: post
 title: Launching The Bat Player on the Roku Store and its aftermath
 categories:

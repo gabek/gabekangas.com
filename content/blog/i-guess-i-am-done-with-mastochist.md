@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/04/im-discontinuing-work-on-mastochist-for-mastodon/"
 title: "I'm discontinuing work on Mastochist for Mastodon"
 description: 'I spent a whole lot of time building something, so let me explain why I will not be releasing it.'
 date: '2019-04-27'
@@ -22,7 +23,6 @@ images: ['/blog/images/mastochist.png']
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 <img src='/blog/images/mastochist.png' width="30%">
 
 **I'm no longer going to continue work on my Mastodon client, Mastochist.**  And even though it doesn't really impact anybody but myself, I felt I owed people a detailed explanation and apology since people have heard me talk about the work I've put in it for quite a while.

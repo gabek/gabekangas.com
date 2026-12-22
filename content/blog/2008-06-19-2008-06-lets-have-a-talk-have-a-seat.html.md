@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/06/lets-have-a-talk.-have-a-seat./"
 layout: post
 title: Let's have a talk.  Have a seat.
 categories:

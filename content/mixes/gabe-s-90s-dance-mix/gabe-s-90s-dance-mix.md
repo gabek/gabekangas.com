@@ -1,4 +1,5 @@
 ---
+permalink: "/mixes/gabe-s-90s-dance-mix/gabe-s-90s-dance-mix/"
 title: Gabe's 90s Dance Mix
 description: For fun I wanted to do a little mix with some 90s dance tracks.  I unapologetically
   love that stuff.  I still don’t know how to DJ or mix tracks properly, but I’m enjoying

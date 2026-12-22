@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/02/im-going-to-make-a-thing-for-twitter/"
 layout: post
 title: I'm going to make a thing for twitter
 categories:

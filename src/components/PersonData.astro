@@ -1,0 +1,41 @@
+---
+// Tells search engines and agents who this site is about, in schema.org's vocabulary. Not visible on the page.
+import config, { profileLinks } from '../site.config'
+
+/** On the page that is about Gabe, rather than one that only belongs to him. */
+interface Props { profile?: boolean }
+const { profile = false } = Astro.props
+const at = (path: string) => new URL(path, Astro.site).href
+const person = { '@id': at('/#gabe') }
+
+const graph = [
+  {
+    '@type': 'Person',
+    ...person,
+    name: config.author,
+    url: at('/'),
+    image: at('/images/gabe-street.webp'),
+    description: 'Software engineer and the founder and maintainer of Owncast, the open-source live streaming server.',
+    jobTitle: 'Software engineer',
+    worksFor: { '@type': 'Organization', name: 'VSCO', url: 'https://www.vsco.co/' },
+    homeLocation: { '@type': 'City', name: 'San Francisco' },
+    sameAs: [
+      ...profileLinks.map(({ url }) => url).filter((url) => url.startsWith('https://')),
+      'https://www.discogs.com/user/gabekangas'
+    ]
+  },
+  {
+    '@type': 'SoftwareApplication',
+    name: 'Owncast',
+    url: 'https://owncast.online',
+    applicationCategory: 'MultimediaApplication',
+    description: 'A self-hosted, open-source live video streaming and chat server.',
+    creator: person
+  },
+  { '@type': 'WebSite', '@id': at('/#site'), name: config.title, url: at('/'), author: person, about: person },
+  ...(profile ? [{ '@type': 'ProfilePage', url: at(Astro.url.pathname), mainEntity: person }] : [])
+]
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

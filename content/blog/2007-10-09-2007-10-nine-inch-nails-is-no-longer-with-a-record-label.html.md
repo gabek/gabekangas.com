@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/10/nine-inch-nails-is-no-longer-with-a-record-label/"
 layout: post
 title: Nine Inch Nails is no longer with a record label
 categories:

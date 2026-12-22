@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/05/its-time-a-for-change-im-trying-linux-on-the-desktop/"
 title: "It's time a for change: I'm trying Linux on the desktop"
 description: 'I felt the need to do something different on my personal machine, and spend more time in Linux.  Here are my observations.'
 date: '2019-05-20'
@@ -21,7 +22,6 @@ images: ['/blog/images/linuxdesktop.jpeg']
   github: 'https://github.com/gabek'
   image: '/images/avatar-64x64.png'
 ---
-
 I've felt lousy about the internet, software, computers and technology lately.  Recently I've abandoned a project of mine and that made me feel pretty bad.  It made me think about my relationship with my personal computer and the things I use it for.  I realized once I removed macOS and iOS software development from things I use my computer for I'm not really tied to a Mac.  And though I love macOS, Macintosh computers, and the entire Apple ecosystem, I just needed to look at something else for a while and rekindle that passion I have for my computer.
 
 So I purchased a brand new computer, a Lenovo Thinkpad X1 Carbon.  Before I ever was a Mac user I had an IBM Thinkpad and I have such great memories of it.  Plus when I polled people on The Fediverse a lot of people suggested that there's good compatibility with Linux and the X1 hardware.  So I went to Central Computers in San Francisco, a real, physical computer store, and came out with a new laptop.

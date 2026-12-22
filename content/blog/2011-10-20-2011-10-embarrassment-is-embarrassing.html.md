@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2011/10/embarrassment-is-embarrassing./"
 layout: post
 title: Embarrassment is embarrassing.
 categories:

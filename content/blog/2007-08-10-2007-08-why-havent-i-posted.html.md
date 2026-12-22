@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/08/why-havent-i-posted/"
 layout: post
 title: Why haven't I posted?
 categories:

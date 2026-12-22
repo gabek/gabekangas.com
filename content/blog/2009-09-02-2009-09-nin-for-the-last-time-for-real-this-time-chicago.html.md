@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/09/nin-for-the-last-time.-for-real-this-time.-chicago./"
 layout: post
 title: NIN for the last time.  For real this time.  Chicago.
 categories:

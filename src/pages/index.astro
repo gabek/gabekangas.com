@@ -1,0 +1,336 @@
+---
+import AshburyShows from "../components/AshburyShows.astro";
+import DrumMachine from "../components/DrumMachine.tsx";
+import NowPlaying from "../components/NowPlaying.astro";
+import PersonData from "../components/PersonData.astro";
+import PhotoSlideshow from "../components/PhotoSlideshow.astro";
+import PhotoTile from "../components/PhotoTile.astro";
+import ProfileLinks from "../components/ProfileLinks.tsx";
+import RecentlyPlayed from "../components/RecentlyPlayed.astro";
+import RecentlyWatched from "../components/RecentlyWatched.astro";
+import {
+  Content as HomeIntro,
+  frontmatter as intro,
+} from "../content/home-intro.md";
+import { getGitHubProjects } from "../github-projects.mjs";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import config from "../site.config";
+
+const { workingOn, releases } = await getGitHubProjects();
+
+const projects = [
+  {
+    name: "Owncast",
+    url: "https://owncast.online/",
+    detail: { url: "/project/owncast/", label: "About the project" },
+    icon: "owncast-logo.svg",
+    description:
+      "An open-source server for hosting a live stream and chat on your own site.",
+  },
+  {
+    name: "Ashbury",
+    url: "https://ashbury.app/",
+    icon: "ashbury-icon.png",
+    description:
+      "Forward your concert ticket confirmations to keep your shows in one place.",
+  },
+  {
+    name: "Resume Rebel",
+    url: "https://resumerebel.biz/",
+    detail: {
+      url: "/project/resume-rebel/#launch-video",
+      label: "Learn more",
+    },
+    icon: "resume-rebel-icon.png",
+    description: "Tailor your resume to each job using your real experience.",
+  },
+  {
+    name: "Sweat Equity",
+    url: "https://drinksweatequity.wtf/",
+    icon: "sweat-equity.webp",
+    description:
+      "A lightly caffeinated citrus drink mix with electrolytes and L-theanine.",
+  },
+];
+---
+
+<BaseLayout meta={{ title: config.title }}>
+  <PersonData />
+  <main class="home-layout">
+    <div class="home-col">
+      <section class="home-hero" aria-labelledby="home-title">
+        <img
+          src={config.logo.src}
+          alt={config.logo.alt}
+          width="112"
+          height="112"
+          class="rounded-xl"
+        />
+        <div>
+          <h1 id="home-title" class="text-4xl font-medium tracking-tight">
+            {config.title}
+          </h1>
+          <p class="mt-3 text-muted-foreground max-w-prose">
+            {config.description}
+          </p>
+        </div>
+      </section>
+
+      <PhotoTile file="gabe-portrait.webp" order={2} eager />
+    </div>
+
+    <div class="home-col home-wide">
+      <section aria-labelledby="projects" class="border-t pt-7 pb-10">
+        <h2 id="projects" class="text-xl font-medium mb-5">
+          Things I've been working on
+        </h2>
+        <ul class="grid grid-cols-2 gap-3 sm:gap-4">
+          {projects.map(({ name, url, icon, description, detail }) => (
+            <li class="relative min-w-0 rounded-md border p-3 sm:p-4">
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                {icon && (
+                  <img
+                    src={`/project/${icon}`}
+                    alt=""
+                    width="48"
+                    height="48"
+                    class="size-10 shrink-0 rounded-md object-contain sm:size-12"
+                  />
+                )}
+                <h3 class="break-words text-lg font-medium sm:text-xl">
+                  <a
+                    href={url}
+                    class="item-link underline-offset-4 hover:underline focus-visible:underline"
+                  >
+                    {name}
+                  </a>
+                </h3>
+              </div>
+              <p class="mt-3 text-muted-foreground">{description}</p>
+              {detail && (
+                <a
+                  href={detail.url}
+                  class="relative z-1 inline-block mt-3 text-sm underline-offset-4 hover:underline focus-visible:underline"
+                >
+                  {detail.label}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <a
+          href="/project/"
+          class="inline-block mt-4 text-sm underline underline-offset-4"
+        >
+          All projects
+        </a>
+      </section>
+    </div>
+
+    <div class="home-col">
+      <section aria-labelledby="about-me" class="border-t pt-7">
+        <h2 id="about-me" class="mb-3 text-xl font-medium">
+          {intro.title}
+        </h2>
+        <div class="space-y-3 text-muted-foreground [&_a]:underline [&_a]:underline-offset-4">
+          <HomeIntro />
+        </div>
+        <a
+          href={intro.linkUrl}
+          class="mt-3 inline-block text-sm underline underline-offset-4"
+        >
+          {intro.linkLabel}
+        </a>
+      </section>
+
+      <PhotoTile file="gabe-kitchen.webp" order={5} />
+
+      <ProfileLinks />
+
+      <PhotoTile file="gabe-dj.webp" order={11} />
+    </div>
+
+    <div class="home-col">
+      <NowPlaying />
+      <AshburyShows />
+      <RecentlyPlayed limit={6} />
+
+      {(workingOn.length > 0 || releases.length > 0) && (
+        <section
+          id="github-activity"
+          aria-label="GitHub activity"
+          class="border-t pt-7 pb-10"
+        >
+          <div class="grid gap-6">
+            {workingOn.length > 0 && (
+              <div>
+                <h2 class="mb-2 font-medium">Working on</h2>
+                <ul class="space-y-2">
+                  {workingOn.map(({ nameWithOwner, url, description }) => (
+                    <li class="relative break-words">
+                      <a
+                        href={url}
+                        class="item-link underline-offset-4 hover:underline focus-visible:underline"
+                      >
+                        {nameWithOwner}
+                      </a>
+                      {description && (
+                        <p class="text-sm text-muted-foreground">
+                          {description}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {releases.length > 0 && (
+              <div>
+                <h2 class="mb-2 font-medium">Recent releases</h2>
+                <ul class="space-y-2">
+                  {releases.map(({ nameWithOwner, url, tag }) => (
+                    <li class="relative break-words">
+                      <a
+                        href={url}
+                        class="item-link underline-offset-4 hover:underline focus-visible:underline"
+                      >
+                        {nameWithOwner} {tag}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+    </div>
+
+    <div class="home-col">
+      <PhotoTile file="gabe-drums.webp" order={7} />
+
+      <RecentlyWatched />
+
+      <PhotoTile file="gabe-next.webp" order={9} />
+    </div>
+    <div class="home-col home-full">
+      <DrumMachine client:visible />
+    </div>
+    <PhotoSlideshow />
+  </main>
+</BaseLayout>
+
+<style is:global>
+  /* Three stacked columns on desktop; photos live only in the outer two, so none sit side by side. */
+  .home-layout,
+  .home-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-content: start;
+  }
+  .home-col > * {
+    min-width: 0;
+  }
+  /* A hydrated component arrives wrapped in an astro-island element. */
+  .home-col > section,
+  .home-col > astro-island > section {
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    background: hsl(var(--muted) / 0.12);
+    scroll-margin-top: 5rem;
+  }
+  .home-col > .home-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: hsl(var(--muted) / 0.24);
+  }
+  .home-col > .home-photo {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+  }
+  .home-layout .item-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.375rem;
+  }
+  .home-layout .item-link:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  /* Below desktop the columns dissolve and tiles take a reading order: intro, projects, then the rest. */
+  @media (max-width: 63.999rem) {
+    .home-col {
+      display: contents;
+    }
+    .home-col > .home-hero {
+      order: 1;
+    }
+    .home-col > .home-photo {
+      order: var(--o, 20);
+    }
+    .home-col > section[aria-labelledby="about-me"] {
+      order: 3;
+    }
+    .home-col > section[aria-labelledby="projects"] {
+      order: 4;
+    }
+    .home-col > section[aria-labelledby="elsewhere"] {
+      order: 6;
+    }
+    .home-col > section[aria-labelledby="now-playing"],
+    .home-col > section[aria-labelledby="shows"] {
+      order: 8;
+    }
+    .home-col > section[aria-labelledby="recently-watched"] {
+      order: 10;
+    }
+    .home-col > section[aria-labelledby="recently-played"] {
+      order: 13;
+    }
+    .home-col > astro-island > section {
+      order: 30;
+    }
+    .home-col > #github-activity {
+      order: 12;
+    }
+  }
+  /* The drum machine's steps are too small for fingers on a phone. */
+  @media (max-width: 47.999rem) {
+    .home-layout > .home-full {
+      display: none;
+    }
+  }
+  @media (min-width: 64rem) {
+    .home-layout {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+    .home-layout > .home-wide {
+      grid-column: span 2;
+      align-self: stretch;
+      grid-template-rows: 1fr;
+    }
+    .home-layout > .home-full {
+      grid-column: 1 / -1;
+    }
+  }
+  /* The pixel portrait nods along while the site player is playing. Two stepped frames keep it 8-bit. */
+  @keyframes nod {
+    to {
+      transform: translateY(4px) rotate(2deg);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-playing .home-hero img {
+      transform-origin: bottom center;
+      animation: nod 0.48s steps(2, jump-none) infinite alternate;
+    }
+  }
+</style>

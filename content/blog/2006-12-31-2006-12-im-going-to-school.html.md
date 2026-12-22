@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2006/12/im-going-to-school./"
 layout: post
 title: I'm going to school.
 categories:

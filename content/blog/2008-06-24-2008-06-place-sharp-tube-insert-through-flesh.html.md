@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/06/place-sharp-tube.-insert-through-flesh./"
 layout: post
 title: Place sharp tube.  Insert through flesh.
 categories:

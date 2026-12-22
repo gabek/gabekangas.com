@@ -1,4 +1,5 @@
 ---
+permalink: "/mixes/gabe-owncast-stream-sept-17-2020/gabe-owncast-stream-sept-17-2020/"
 title: Gabe @ Owncast Stream Sept 17, 2020
 description: ""
 date: "2020-09-18"

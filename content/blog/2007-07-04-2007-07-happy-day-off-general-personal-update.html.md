@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2007/07/happy-day-off-/-general-personal-update/"
 layout: post
 title: Happy Day Off / General personal update
 categories:

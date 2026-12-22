@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2010/12/radvent-dec-5-%23radvent-tunage/"
 layout: post
 title: 'Radvent Dec 5 - #Radvent tunage'
 categories:

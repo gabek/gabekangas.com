@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/09/music-recommendations/"
 layout: post
 title: Music recommendations
 categories:

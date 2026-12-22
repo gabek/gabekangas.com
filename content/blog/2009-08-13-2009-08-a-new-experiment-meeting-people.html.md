@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/08/a-new-social-experiment/"
 layout: post
 title: A new social experiment
 categories:

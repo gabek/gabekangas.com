@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/05/six-months-of-being-an-omahan-%23bigomaha/"
 layout: post
 title: 'Six months of being an Omahan ( #bigomaha )'
 categories:

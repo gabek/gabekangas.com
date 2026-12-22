@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/04/the-amount-of-time-ive-listened-to-music/"
 layout: post
 title: The amount of time i've listened to music
 categories:

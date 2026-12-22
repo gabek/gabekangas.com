@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/02/the-new-pornographers-bleeding-heart-show/"
 layout: post
 title: The New Pornographers - Bleeding Heart Show
 categories:

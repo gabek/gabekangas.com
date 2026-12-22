@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2008/03/damnit.-im-one-of-them/"
 layout: post
 title: Damnit.  I'm one of *them*
 categories:

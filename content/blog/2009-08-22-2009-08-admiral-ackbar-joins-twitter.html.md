@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/08/admiral-ackbar-joins-twitter/"
 layout: post
 title: Admiral Ackbar joins Twitter
 categories:

@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2019/12/goodbye-longtail-music/"
 title: "Goodbye Longtail Music"
 date: 2019-12-04 00:21:06.000000000 +00:00
 draft: false
@@ -20,7 +21,6 @@ author:
   github: https://github.com/gabek
   image: '/images/avatar-64x64.png'
 ---
-
 A few weeks ago I shut down Longtail Music, my internet radio discovery platform.  I wanted to give a bit of a postmortem to talk about what I sent out to do, what it did, and why I think things never worked out.
 
 I originally built Longtail Music as a spinoff from my time with [The Bat Player](https://apps.apple.com/us/app/the-bat-player-radio/id1050517930), an internet radio client for the TV.  I thought if The Bat Player was a client for people who already love internet radio and know what they want to listen to, then **I want to build something on the web for people to discover internet radio for the first time and discover a station they would love**.

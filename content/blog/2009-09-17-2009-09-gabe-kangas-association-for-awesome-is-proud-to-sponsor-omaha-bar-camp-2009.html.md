@@ -1,4 +1,5 @@
 ---
+permalink: "/blog/2009/09/gabe-kangas-association-for-awesome-is-proud-to-sponsor-omaha-bar-camp-2009/"
 layout: post
 title: Gabe Kangas Association for Awesome is proud to sponsor Omaha Bar Camp 2009
 categories:
